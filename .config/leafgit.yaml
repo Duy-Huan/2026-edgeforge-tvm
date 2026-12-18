@@ -1,0 +1,12 @@
+version: 1
+name: 2026-edgeforge-tvm
+main_tex: main.tex
+engine: pdflatex
+language: en
+protect_main_branch: true
+overleaf:
+  id: ''
+  title: ''
+notebooklm:
+  id: ''
+  title: ''
