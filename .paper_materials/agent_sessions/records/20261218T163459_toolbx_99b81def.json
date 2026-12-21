@@ -1417,6 +1417,137 @@
       "created_at": "2026-12-21T08:40:51.688279+00:00",
       "provider": "",
       "model_name": ""
+    },
+    {
+      "id": 48,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Tôi đã hoàn tất toàn bộ chỉnh sửa thẩm mỹ cho **Fig. 1**, **Fig. 3**, **Fig. 4**, cập nhật `skills/`, và kiểm tra trực quan lại toàn bộ [main.pdf](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/main.pdf) (**7 trang cân đối**, **0 lỗi**, **0 cảnh báo**, không còn hình nào trôi vào phần References):\n\n1. **Fig. 1 ([overview_3d.tex](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/images/system/overview_3d.tex) -> [overview_3d.pdf](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/images/system/overview_3d.pdf))**:\n   - Đã bỏ toàn bộ nhãn `[Ours]` trên các khối (chỉ phân biệt bằng màu sắc + chú giải trên cùng).\n   - Bỏ đường gạch chéo đè lên chữ trong khối *Bypassed TVM Search*, thêm cầu trắng sạch tại giao điểm mũi tên *FP32 fallback* và *replaced by rules*, tăng padding bên trong mọi hộp để **tuyệt đối không có chữ nào đè lên hình hoặc nét vẽ**.\n2. **Fig. 3 & Fig. 4 ([experiments.tex](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/sections/experiments.tex), [main.tex](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/main.tex))**:\n   - Đã giới hạn kích thước `width=0.80\\textwidth, height=0.43\\textheight, keepaspectratio` và thêm `\\FloatBarrier` trước phần References.\n   - Bố cục chuẩn IEEE: **Fig. 2 + Fig. 3** nằm gọn trong lề trang 5 (ngay trên Section IV.E nhắc đến Fig. 3), **Fig. 4** nằm gọn đầu trang 6 (cùng phần kết Section IV.E và Conclusion), toàn bộ References dàn cân 2 cột gọn gàng hết trang 7.\n3. **Cập nhật `skills/` & Memory**:\n   - Đã bổ sung quy tắc thẩm mỹ hình vẽ (không đè chữ/line, không lặp `[Ours]`, giới hạn chiều cao hình nhiều panel bằng `keepaspectratio`, kiểm tra trực quan PDF) vào [tikz_diagram.md](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/skills/tikz_diagram.md), [ieee_conference.md](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/skills/ieee_conference.md) và [PROPOSALS.md](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/.agents/memory/PROPOSALS.md).\n   - Đã ghi nhận review PaperOrchestra (`checkpoint_sha: df6a93a`) và cập nhật [HANDOFF.md](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/.agents/memory/HANDOFF.md).\n\nBạn xem lại [main.pdf](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/main.pdf) nhé!\n\n> ⚠️ **Protect main guard:** Unauthorized edits on `main` were reverted (`.paper_materials/orchestra_state.json`). Work stays isolated in the chat worktree.",
+      "attachments": [
+        {
+          "change_id": "93b9368f93a1",
+          "undone": false,
+          "files": [
+            {
+              "path": ".agents/memory/HANDOFF.md",
+              "diff": "--- a/.agents/memory/HANDOFF.md\n+++ b/.agents/memory/HANDOFF.md\n@@ -1,13 +1,13 @@\n # Handoff\n \n ## Current status (worktree: `outline`, branch: `leafgit/wt/outline`)\n-- **7-page IEEE conference draft revised & visually verified (`main.pdf`, 7 balanced pages <= 8-page limit, 0 errors, 0 warnings)**:\n-  - **Logic fix**: Removed redundant `Fig. 2` (`tradeoff.pdf`). Remaining figures: Fig. 1 (`overview_3d.pdf`, upgraded 3D TikZ separating Standard Apache TVM [blue] vs. EdgeForge-TVM compiler contributions [amber], Bypassed MetaSchedule Search, and Accuracy Gate [teal], p.2), Fig. 2 (`accuracy.pdf`, p.5), Fig. 3 (`qualitative.pdf`, p.6), Fig. 4 (`policies.pdf`, p.7), plus Table I & Table II (p.4).\n-  - **Full IEEE prose & verb/adjective audit**: Tightened all 6 sections (`abstract.tex`, `introduction.tex`, `related.tex`, `methodology.tex`, `experiments.tex`, `conclusion.tex`) to eliminate filler phrases (\"increasingly\", \"routinely\", \"performance-critical\", \"To verify end-to-end functional fidelity\"), replace informal/marketing verbs (\"unlocks\", \"mining\", \"collapse\", \"outperforms\") with precise IEEE verbs (\"uses\", \"deriving\", \"replace\", \"is faster than\"), and replace subjective adjectives (\"tight\", \"crisp\") with objective phrasing.\n-  - **Inline math numbers**: All numeric values, ratios, percentages, and ranges in prose and tables wrapped in `$...$`; rule added to `skills/ieee_conference.md` and `.agents/memory/PROPOSALS.md`.\n-  - **PaperOrchestra**: Review round recorded (`verdict: improvement`).\n+- **7-page IEEE conference draft visually verified & camera-ready (`main.pdf`, 7 balanced pages <= 8-page limit, 0 errors, 0 warnings)**:\n+  - **Fig. 1 (`images/system/overview_3d.pdf`, top of Page 2)**: Standalone 3D TikZ diagram distinguishing Standard Apache TVM (blue) vs. EdgeForge-TVM compiler contributions (amber), Bypassed TVM Search (dashed gray), and Accuracy Gate (teal). Removed `[Ours]` tags and diagonal strikethrough; zero text/line overlap verified at high resolution.\n+  - **Fig. 2 (`accuracy.pdf`, p.5), Fig. 3 (`qualitative.pdf`, p.5), Fig. 4 (`policies.pdf`, p.6)**: Bounded with `width=0.80\\textwidth, height=0.43\\textheight, keepaspectratio` and `\\FloatBarrier` before References — zero layout overflow, zero floats inside References, and Page 7 ends cleanly with balanced two-column references (`flushend`).\n+  - **Skills updated**: Added figure/TikZ aesthetic rules (no text/line overlaps, legend-based color coding instead of `[Ours]`, bounded multi-panel figure scaling, visual verification) to `skills/tikz_diagram.md`, `skills/ieee_conference.md`, and `.agents/memory/PROPOSALS.md`.\n+  - **PaperOrchestra**: Review recorded (`verdict: improvement`).\n \n ## Next steps\n-1. Author final review of `main.pdf`.\n+1. Author final check of `main.pdf`.\n 2. Decide whether to keep double-blind anonymous author block or restore author names.\n 3. Optional: commit on `leafgit/wt/outline` when approved.",
+              "undoable": true
+            },
+            {
+              "path": ".agents/memory/PROPOSALS.md",
+              "diff": "--- a/.agents/memory/PROPOSALS.md\n+++ b/.agents/memory/PROPOSALS.md\n@@ -9,3 +9,8 @@\n - **Target**: `.agents/skills/proj-domain/SKILL.md` (already added to `skills/ieee_conference.md`).\n - **Reason**: Author style rule for consistent IEEE typography.\n - **Proposed addition**: Wrap all numeric quantities, measurements, percentages, speedups, and ranges in prose inside `$...$` (excluding proper nouns/model/hardware identifiers such as `INT8`, `FP32`, `ResNet-50`, `RTX 5070`).\n+\n+## 2026-12-21 — TikZ & IEEE Figure Aesthetics Rules\n+- **Target**: `.agents/skills/proj-domain/SKILL.md` (already added to `skills/tikz_diagram.md` and `skills/ieee_conference.md`).\n+- **Reason**: Author visual review identified text/line overlaps and oversized multi-panel floats spilling into References.\n+- **Proposed addition**: Never draw lines/strikethroughs across text; omit `[Ours]` tags in favor of color-coded legends; bound tall multi-panel figures with `height<=0.45\\textheight, keepaspectratio` and use `\\FloatBarrier` before References so no figure floats into the bibliography.",
+              "undoable": true
+            },
+            {
+              "path": "images/system/overview_3d.pdf",
+              "diff": "images/system/overview_3d.pdf: binary file changed",
+              "undoable": true
+            },
+            {
+              "path": "images/system/overview_3d.tex",
+              "diff": "--- a/images/system/overview_3d.tex\n+++ b/images/system/overview_3d.tex\n@@ -28,8 +28,8 @@\n \\definecolor{chipTop}{HTML}{E4E8EE}\n \\definecolor{chipSide}{HTML}{CED4DE}\n \\definecolor{chipEdge}{HTML}{4A5568}\n-\\definecolor{bypassBg}{HTML}{F3F4F6}\n-\\definecolor{bypassEdge}{HTML}{9CA3AF}\n+\\definecolor{bypassBg}{HTML}{F5F6F8}\n+\\definecolor{bypassEdge}{HTML}{94A3B8}\n \n \\definecolor{inkDark}{HTML}{1A202C}\n \\definecolor{inkMuted}{HTML}{3D4852}\n@@ -45,7 +45,7 @@\n % Geometry constants\n \\def\\dx{0.20}\n \\def\\dy{0.16}\n-\\def\\boxH{3.05}\n+\\def\\boxH{3.10}\n \\def\\gap{0.56}\n \n % Stage widths\n@@ -78,85 +78,85 @@\n }\n \n % ==================== TOP LEGEND ====================\n-\\def\\legY{3.58}\n+\\def\\legY{3.62}\n \\filldraw[fill=tvmFront, draw=tvmEdge, line width=0.7pt] (0.0, \\legY) rectangle (0.35, \\legY+0.24);\n \\node[anchor=west, font=\\scriptsize\\bfseries, text=inkDark] at (0.42, \\legY+0.12) {Standard Apache TVM};\n \n \\filldraw[fill=oursFront, draw=oursEdge, line width=0.7pt] (3.70, \\legY) rectangle (4.05, \\legY+0.24);\n-\\node[anchor=west, font=\\scriptsize\\bfseries, text=oursEdge] at (4.12, \\legY+0.12) {EdgeForge-TVM Compiler Contributions (New)};\n-\n-\\filldraw[fill=gateFront, draw=gateEdge, line width=0.7pt] (10.30, \\legY) rectangle (10.65, \\legY+0.24);\n-\\node[anchor=west, font=\\scriptsize\\bfseries, text=gateEdge] at (10.72, \\legY+0.12) {Validation Gate};\n-\n-\\filldraw[fill=bypassBg, draw=bypassEdge, densely dashed, line width=0.7pt] (13.30, \\legY) rectangle (13.65, \\legY+0.24);\n-\\node[anchor=west, font=\\scriptsize, text=inkMuted] at (13.72, \\legY+0.12) {Bypassed TVM Search};\n+\\node[anchor=west, font=\\scriptsize\\bfseries, text=oursEdge] at (4.12, \\legY+0.12) {EdgeForge-TVM Compiler Contributions};\n+\n+\\filldraw[fill=gateFront, draw=gateEdge, line width=0.7pt] (9.75, \\legY) rectangle (10.10, \\legY+0.24);\n+\\node[anchor=west, font=\\scriptsize\\bfseries, text=gateEdge] at (10.17, \\legY+0.12) {Validation Gate};\n+\n+\\filldraw[fill=bypassBg, draw=bypassEdge, densely dashed, line width=0.7pt] (12.80, \\legY) rectangle (13.15, \\legY+0.24);\n+\\node[anchor=west, font=\\scriptsize, text=inkMuted] at (13.22, \\legY+0.12) {Bypassed TVM Search};\n \n % ==================== STAGE 1: ONNX -> Relax IR ====================\n \\prism{\\xOne}{0}{\\wOne}{\\boxH}{tvmFront}{tvmTop}{tvmSide}{tvmEdge}{s1}\n \\node[anchor=north, font=\\scriptsize\\bfseries, text=tvmEdge] at (\\xOne+0.5*\\wOne, \\boxH-0.12) {1. ONNX Frontend};\n \\draw[tvmEdge!35, line width=0.5pt] (\\xOne+0.18, \\boxH-0.48) -- (\\xOne+\\wOne-0.18, \\boxH-0.48);\n-\\node[align=center, text width=2.25cm, text=inkMuted, font=\\scriptsize] at (\\xOne+0.5*\\wOne, 1.28) {\n+\\node[align=center, text width=2.25cm, text=inkMuted, font=\\scriptsize] at (\\xOne+0.5*\\wOne, 1.30) {\n   CNNs, ViT, detectors,\\\\\n   LMs, VLA policies\\\\\n   (FP32 / INT8 QDQ)\\\\[5pt]\n   \\textbf{\\color{tvmEdge}$\\downarrow$ Import to Relax IR}\n };\n \n-% ==================== STAGE 2: Relax Passes (OURS) ====================\n+% ==================== STAGE 2: Relax Passes ====================\n \\prism{\\xTwo}{0}{\\wTwo}{\\boxH}{oursFront}{oursTop}{oursSide}{oursEdge}{s2}\n-\\node[anchor=north, font=\\scriptsize\\bfseries, text=oursEdge] at (\\xTwo+0.5*\\wTwo, \\boxH-0.12) {2. Relax Passes [Ours]};\n+\\node[anchor=north, font=\\scriptsize\\bfseries, text=oursEdge] at (\\xTwo+0.5*\\wTwo, \\boxH-0.12) {2. Relax Graph Passes};\n \\draw[oursEdge!40, line width=0.5pt] (\\xTwo+0.18, \\boxH-0.48) -- (\\xTwo+\\wTwo-0.18, \\boxH-0.48);\n-\\filldraw[fill=white!85!oursFront, draw=oursEdge!60, rounded corners=2pt, line width=0.55pt]\n-  (\\xTwo+0.16, 1.56) rectangle (\\xTwo+\\wTwo-0.16, 2.46);\n-\\node[align=center, text width=3.15cm, font=\\fontsize{6.5}{7.6}\\selectfont, text=inkDark] at (\\xTwo+0.5*\\wTwo, 2.01) {\n+\\filldraw[fill=white!88!oursFront, draw=oursEdge!55, rounded corners=2pt, line width=0.55pt]\n+  (\\xTwo+0.16, 1.56) rectangle (\\xTwo+\\wTwo-0.16, 2.48);\n+\\node[align=center, text width=3.12cm, font=\\fontsize{6.5}{7.7}\\selectfont, text=inkDark] at (\\xTwo+0.5*\\wTwo, 2.02) {\n   \\textbf{ONNX Graph Rewrites}\\\\\n   \\color{inkMuted}RoIAlign, deformable attn,\\\\\n   resize, restored clamps\n };\n-\\filldraw[fill=white!85!oursFront, draw=oursEdge!60, rounded corners=2pt, line width=0.55pt]\n+\\filldraw[fill=white!88!oursFront, draw=oursEdge!55, rounded corners=2pt, line width=0.55pt]\n   (\\xTwo+0.16, 0.16) rectangle (\\xTwo+\\wTwo-0.16, 1.42);\n-\\node[align=center, text width=3.10cm, font=\\fontsize{6.6}{7.9}\\selectfont, text=inkDark] at (\\xTwo+0.5*\\wTwo, 0.79) {\n+\\node[align=center, text width=3.12cm, font=\\fontsize{6.5}{7.7}\\selectfont, text=inkDark] at (\\xTwo+0.5*\\wTwo, 0.79) {\n   \\textbf{Default INT8 Lowering}\\\\\n   \\color{inkMuted}Static QDQ convs (\\texttt{u8}$\\times$\\texttt{i8});\\\\\n   Dynamic per-row INT8 +\\\\\n   block Hadamard ($\\tilde{X}{=}XH$)\n };\n \n-% ==================== STAGE 3: TensorIR Scheduling (OURS) ====================\n+% ==================== STAGE 3: TensorIR Scheduling ====================\n \\prism{\\xThree}{0}{\\wThree}{\\boxH}{oursFront}{oursTop}{oursSide}{oursEdge}{s3}\n-\\node[anchor=north, font=\\scriptsize\\bfseries, text=oursEdge] at (\\xThree+0.5*\\wThree, \\boxH-0.12) {3. TensorIR [Ours]};\n+\\node[anchor=north, font=\\scriptsize\\bfseries, text=oursEdge] at (\\xThree+0.5*\\wThree, \\boxH-0.12) {3. TensorIR Scheduling};\n \\draw[oursEdge!40, line width=0.5pt] (\\xThree+0.18, \\boxH-0.48) -- (\\xThree+\\wThree-0.18, \\boxH-0.48);\n-\\filldraw[fill=white!85!oursFront, draw=oursEdge!60, rounded corners=2pt, line width=0.55pt]\n-  (\\xThree+0.16, 1.50) rectangle (\\xThree+\\wThree-0.16, 2.46);\n-\\node[align=center, text width=3.08cm, font=\\fontsize{6.5}{7.6}\\selectfont, text=inkDark] at (\\xThree+0.5*\\wThree, 1.98) {\n+\\filldraw[fill=white!88!oursFront, draw=oursEdge!55, rounded corners=2pt, line width=0.55pt]\n+  (\\xThree+0.16, 1.52) rectangle (\\xThree+\\wThree-0.16, 2.48);\n+\\node[align=center, text width=3.05cm, font=\\fontsize{6.5}{7.7}\\selectfont, text=inkDark] at (\\xThree+0.5*\\wThree, 2.00) {\n   \\textbf{25 Schedule Rules}\\\\\n   \\color{inkMuted}Shape-driven tiles, split-$K$,\\\\\n   warp reductions (no DB)\n };\n-\\filldraw[fill=white!85!oursFront, draw=oursEdge!60, rounded corners=2pt, line width=0.55pt]\n-  (\\xThree+0.16, 0.16) rectangle (\\xThree+\\wThree-0.16, 1.32);\n-\\node[align=center, text width=3.05cm, font=\\fontsize{6.6}{7.9}\\selectfont, text=inkDark] at (\\xThree+0.5*\\wThree, 0.74) {\n+\\filldraw[fill=white!88!oursFront, draw=oursEdge!55, rounded corners=2pt, line width=0.55pt]\n+  (\\xThree+0.16, 0.16) rectangle (\\xThree+\\wThree-0.16, 1.38);\n+\\node[align=center, text width=3.05cm, font=\\fontsize{6.5}{7.7}\\selectfont, text=inkDark] at (\\xThree+0.5*\\wThree, 0.77) {\n   \\textbf{Hand-Written Kernels}\\\\\n   \\color{inkMuted}AVX-VNNI \\& \\texttt{sdot} GEMM,\\\\\n   Tensor-Core GEMM, INT8 attn\n };\n \n-% ==================== STAGE 4: TVM Codegen & BYOC ====================\n+% ==================== STAGE 4: TVM Codegen ====================\n \\prism{\\xFour}{0}{\\wFour}{\\boxH}{tvmFront}{tvmTop}{tvmSide}{tvmEdge}{s4}\n \\node[anchor=north, font=\\scriptsize\\bfseries, text=tvmEdge] at (\\xFour+0.5*\\wFour, \\boxH-0.12) {4. TVM Codegen};\n \\draw[tvmEdge!35, line width=0.5pt] (\\xFour+0.18, \\boxH-0.48) -- (\\xFour+\\wFour-0.18, \\boxH-0.48);\n-\\node[align=center, text width=2.25cm, text=inkMuted, font=\\scriptsize] at (\\xFour+0.5*\\wFour, 1.28) {\n+\\node[align=center, text width=2.25cm, text=inkMuted, font=\\scriptsize] at (\\xFour+0.5*\\wFour, 1.30) {\n   LLVM (x86 / Arm)\\\\[4pt]\n   CUDA \\& CUDA Graphs\\\\[4pt]\n   BYOC Plugin (NPU)\\\\[5pt]\n   \\textbf{\\color{tvmEdge}$\\downarrow$ Emit Binary}\n };\n \n-% ==================== STAGE 5: Portable Artifact & Runtime ====================\n+% ==================== STAGE 5: Portable Runtime ====================\n \\prism{\\xFive}{0}{\\wFive}{\\boxH}{oursFront}{oursTop}{oursSide}{oursEdge}{s5}\n-\\node[anchor=north, font=\\scriptsize\\bfseries, text=oursEdge] at (\\xFive+0.5*\\wFive, \\boxH-0.12) {5. Runtime [Ours]};\n+\\node[anchor=north, font=\\scriptsize\\bfseries, text=oursEdge] at (\\xFive+0.5*\\wFive, \\boxH-0.12) {5. Portable Runtime};\n \\draw[oursEdge!40, line width=0.5pt] (\\xFive+0.18, \\boxH-0.48) -- (\\xFive+\\wFive-0.18, \\boxH-0.48);\n-\\node[align=center, text width=2.60cm, text=inkMuted, font=\\scriptsize] at (\\xFive+0.5*\\wFive, 1.28) {\n+\\node[align=center, text width=2.60cm, text=inkMuted, font=\\scriptsize] at (\\xFive+0.5*\\wFive, 1.30) {\n   \\texttt{model.so}, \\texttt{weights.bin},\\\\\n   manifest ($1$ directory)\\\\[4pt]\n   $6$\\,MB C++ \\& Python\\\\\n@@ -171,40 +171,44 @@\n \\draw[pipeArrow] (s4-east) -- (s5-west);\n \n % ==================== MIDDLE-BOTTOM: BYPASSED SEARCH & ACCURACY GATE ====================\n-\\def\\byY{-1.50}\n-\\def\\byH{0.86}\n+\\def\\byY{-1.62}\n+\\def\\byH{0.88}\n \\filldraw[fill=bypassBg, draw=bypassEdge, densely dashed, line width=0.8pt, rounded corners=2pt]\n   (\\xOne, \\byY) rectangle (\\xOne+\\wOne+0.25, \\byY+\\byH);\n-\\node[align=center, text width=2.55cm, font=\\fontsize{6.5}{7.6}\\selectfont, text=inkMuted] at (\\xOne+0.5*\\wOne+0.125, \\byY+0.43) {\n+\\node[align=center, text width=2.55cm, font=\\fontsize{6.5}{7.7}\\selectfont, text=inkMuted] at (\\xOne+0.5*\\wOne+0.125, \\byY+0.44) {\n   \\textbf{Bypassed TVM Search}\\\\\n   MetaSchedule / Ansor\\\\\n   ($11$--$19$\\,h/CNN, DB)\n };\n-\\draw[bypassEdge!75, line width=0.7pt] (\\xOne+0.10, \\byY+0.08) -- (\\xOne+\\wOne+0.15, \\byY+\\byH-0.08);\n-\n-% Clean routed arrow from Bypassed Search -> Stage 3 (no overlap with Gate)\n-\\draw[->, densely dotted, line width=0.9pt, color=oursEdge, rounded corners=3pt]\n-  (\\xOne+0.5*\\wOne+0.125, \\byY+\\byH) -- (\\xOne+0.5*\\wOne+0.125, -0.34) -- (\\xThree+0.5*\\wThree, -0.34) -- node[right, pos=0.4, font=\\fontsize{6.2}{7.2}\\selectfont, text=oursEdge] {replaced by rules} (\\xThree+0.5*\\wThree, 0);\n+\n+% Clean routed arrow from Bypassed Search -> Stage 3 (well below Stage 2, above Gate)\n+\\draw[->, densely dotted, line width=0.95pt, color=oursEdge, rounded corners=3pt]\n+  (\\xOne+0.5*\\wOne+0.125, \\byY+\\byH) -- (\\xOne+0.5*\\wOne+0.125, -0.38) -- (\\xThree+0.5*\\wThree, -0.38) -- (\\xThree+0.5*\\wThree, 0);\n+\\node[anchor=west, fill=white, inner sep=1.2pt, font=\\fontsize{6.3}{7.3}\\selectfont, text=oursEdge]\n+  at (\\xThree+0.5*\\wThree+0.12, -0.22) {replaced by rules};\n \n % Accuracy Gate (3D Teal)\n \\pgfmathsetmacro{\\gx}{\\xTwo+0.25}\n \\pgfmathsetmacro{\\gw}{\\xFive+\\wFive-\\gx}\n-\\def\\gy{-1.50}\n-\\def\\gh{0.86}\n+\\def\\gy{-1.62}\n+\\def\\gh{0.88}\n \n \\prism{\\gx}{\\gy}{\\gw}{\\gh}{gateFront}{gateTop}{gateSide}{gateEdge}{gate}\n-\\node[align=center, text width=12.4cm, text=inkDark] at (\\gx+0.5*\\gw, \\gy+0.43) {\n-  \\textbf{\\scriptsize Accuracy Gate [Ours]:} \\scriptsize Validates every build on real inputs vs.\\ PyTorch FP32\\\\\n+\\node[align=center, text width=12.4cm, text=inkDark] at (\\gx+0.5*\\gw, \\gy+0.44) {\n+  \\textbf{\\scriptsize Accuracy Gate:} \\scriptsize Validates every build on real inputs vs.\\ PyTorch FP32\\\\\n   \\fontsize{6.6}{7.8}\\selectfont\\color{inkMuted}\n   (VLA: action-chunk cosine $\\ge 0.99$ over $16$ frames; failing layers return to FP32 exception list)\n };\n \n-% Feedback arrows: Stage 5 -> Gate -> Stage 2\n+% Feedback arrows: Stage 5 -> Gate -> Stage 2 (clean white halo around crossing)\n \\draw[gateArrow] (s5-south) -- (\\xFive+0.5*\\wFive, \\gy+\\gh+\\dy);\n-\\draw[gateArrow] (\\xTwo+0.5*\\wTwo, \\gy+\\gh+\\dy) -- node[right, pos=0.72, font=\\fontsize{6.3}{7.3}\\selectfont, text=gateEdge, xshift=1pt] {FP32 fallback} (s2-south);\n+\\draw[white, line width=2.6pt] (\\xTwo+0.5*\\wTwo, -0.46) -- (\\xTwo+0.5*\\wTwo, -0.30);\n+\\draw[gateArrow] (\\xTwo+0.5*\\wTwo, \\gy+\\gh+\\dy) -- (s2-south);\n+\\node[anchor=east, fill=white, inner sep=1.2pt, font=\\fontsize{6.3}{7.3}\\selectfont, text=gateEdge]\n+  at (\\xTwo+0.5*\\wTwo-0.12, -0.18) {FP32 fallback};\n \n % ==================== BOTTOM STRIP: TARGET BACKENDS (3D CHIPS) ====================\n-\\def\\ty{-2.58}\n+\\def\\ty{-2.72}\n \\def\\th{0.68}\n \\def\\tw{3.25}\n \\def\\tdx{0.11}",
+              "undoable": true
+            },
+            {
+              "path": "main.tex",
+              "diff": "--- a/main.tex\n+++ b/main.tex\n@@ -8,6 +8,7 @@\n \\usepackage{booktabs}\n \\usepackage{microtype}\n \\usepackage{flushend}\n+\\usepackage{placeins}\n \\usepackage{url}\n \\usepackage[hidelinks]{hyperref}\n \n@@ -46,6 +47,7 @@\n \\input{sections/experiments}\n \\input{sections/conclusion}\n \n+\\FloatBarrier\n \\bibliographystyle{IEEEtran}\n \\bibliography{refs}\n ",
+              "undoable": true
+            },
+            {
+              "path": "sections/experiments.tex",
+              "diff": "--- a/sections/experiments.tex\n+++ b/sections/experiments.tex\n@@ -53,7 +53,7 @@\n \n \\begin{figure*}[!t]\n     \\centering\n-    \\includegraphics[width=0.90\\textwidth]{images/result/qualitative.pdf}\n+    \\includegraphics[width=0.80\\textwidth,height=0.43\\textheight,keepaspectratio]{images/result/qualitative.pdf}\n     \\caption{Qualitative outputs of EdgeForge-TVM INT8 CPU builds on validation inputs: object detection (a, b) and instance segmentation (c) on COCO, semantic segmentation on VOC (d) and ADE20K (e), ImageNet top-$3$ classification (f, g), LFW face verification cosine score (h), and HellaSwag completion selected by SmolLM2 (i).}\n     \\label{fig:qualitative}\n \\end{figure*}\n@@ -65,7 +65,7 @@\n \n \\begin{figure*}[!t]\n     \\centering\n-    \\includegraphics[width=0.90\\textwidth]{images/result/policies.pdf}\n+    \\includegraphics[width=0.80\\textwidth,height=0.43\\textheight,keepaspectratio]{images/result/policies.pdf}\n     \\caption{Closed-loop LIBERO-Object manipulation episodes executed by EdgeForge-TVM INT8 CPU builds for TurboVLA, SmolVLA, GR00T~N1.6, and \\pz{}. Frames show the scene camera at five simulated timestamps ($20$\\,Hz control).}\n     \\label{fig:policies}\n \\end{figure*}",
+              "undoable": true
+            },
+            {
+              "path": "skills/ieee_conference.md",
+              "diff": "--- a/skills/ieee_conference.md\n+++ b/skills/ieee_conference.md\n@@ -6,3 +6,4 @@\n - Every figure MUST be standalone TikZ in `images/<name>.tex`, compiled to `images/<name>.pdf`, and included via `\\includegraphics[width=\\columnwidth]{images/<name>.pdf}`.\n - Verify every `\\cite{...}` via `verify_citations()` and `read_cited_paper()`.\n - Typeset all numeric quantities, counts, percentages, ratios, and ranges in prose inside inline math mode `$...$` (e.g., `$4\\times$`, `$13$ models`, `$87.3\\%$`, `$2.1$--$4.0\\times$`, `$6$\\,MB`). Keep proper nouns, model names, hardware identifiers, and data-type tokens in text mode (e.g., `INT8`, `FP32`, `PyTorch~2`, `ResNet-50`, `SmolLM2`, `RTX 5070`).\n+- **Figure & Float Aesthetics:** Force floats to top (`[!t]`), keep figures/tables within column or text margins with zero overflow (`keepaspectratio` with bounded `width` and `height` for tall multi-panel images), ensure 100% legibility at A4 scale, avoid redundant figures/tables, and visually inspect every rendered page of `main.pdf`.",
+              "undoable": true
+            },
+            {
+              "path": "skills/tikz_diagram.md",
+              "diff": "--- a/skills/tikz_diagram.md\n+++ b/skills/tikz_diagram.md\n@@ -5,3 +5,7 @@\n 2. Create standalone `images/<figure_name>.tex` using `\\documentclass[tikz,border=2pt]{standalone}` with libraries `arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds`.\n 3. Compile `images/<figure_name>.tex` -> `images/<figure_name>.pdf` via `create_and_compile_tikz_figure(...)`.\n 4. Import compiled PDF into `main.tex` (or thesis chapters) with `\\columnwidth` (two-column) or `0.85\\linewidth` (single-column / thesis).\n+5. **Aesthetic & Legibility Rules:**\n+   - Never overlap text with lines, borders, arrows, or strike-throughs; maintain generous internal padding inside every node/sub-box.\n+   - Distinguish system contributions from baseline components via clean color coding and a top legend rather than repetitive `[Ours]` tags inside blocks.\n+   - Always visually inspect the compiled standalone PDF before including it in the manuscript.",
+              "undoable": true
+            }
+          ],
+          "refused": []
+        },
+        {
+          "kind": "process_steps",
+          "steps": [
+            {
+              "label": "update_steps (4.7s)",
+              "status": "done"
+            },
+            {
+              "label": "read_file · main.pdf (4.3s)",
+              "status": "done"
+            },
+            {
+              "label": "edit_file · tikz_diagram.md (2.9s)",
+              "status": "done"
+            },
+            {
+              "label": "edit_file · ieee_conference.md (0.8s)",
+              "status": "done"
+            },
+            {
+              "label": "update_steps (28s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · overview_3d.tex (4.1s)",
+              "status": "done"
+            },
+            {
+              "label": "edit_file · experiments.tex (3.4s)",
+              "status": "done"
+            },
+            {
+              "label": "edit_file · main.tex (2.8s)",
+              "status": "done"
+            },
+            {
+              "label": "edit_file · PROPOSALS.md (1.0s)",
+              "status": "done"
+            },
+            {
+              "label": "run_command · (cd images/system && pdflatex -interaction=nonstopmode overvi… (1.8s)",
+              "status": "done"
+            },
+            {
+              "label": "update_steps (1.4s)",
+              "status": "done"
+            },
+            {
+              "label": "read_file · overview_3d.pdf (1.1s)",
+              "status": "done"
+            },
+            {
+              "label": "read_file · main.pdf (0.8s)",
+              "status": "done"
+            },
+            {
+              "label": "call_mcp_tool (4.0s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · HANDOFF.md (1.5s)",
+              "status": "done"
+            },
+            {
+              "label": "update_steps (1.0s)",
+              "status": "done"
+            }
+          ]
+        },
+        {
+          "kind": "thinking",
+          "text": "Reasoned (714 thinking tokens · 29s)\nReasoned (864 thinking tokens · 57s)\nReasoned (50 thinking tokens · 19s)\nReasoned (61 thinking tokens · 22s)\nReasoned (268 thinking tokens · 32s)\nReasoned (22 thinking tokens · 28s)"
+        }
+      ],
+      "created_at": "2026-12-21T08:44:06.690995+00:00",
+      "provider": "agy",
+      "model_name": "gemini-4-neon-medium"
     }
   ]
 }
