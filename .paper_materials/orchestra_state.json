@@ -1,0 +1,146 @@
+{
+  "current_stage": "plotting_and_lit",
+  "outline_json": {
+    "bib_issues": [
+      "jacob, quarot, triton are cited in the Claude draft but absent from refs.bib; not cited in the new text",
+      "key black$p_0$VisionLanguageActionFlow2026 contains $",
+      "pi0 entry year 2026 and AWQ year 2026 look wrong (arXiv 2024 / MLSys 2024)"
+    ],
+    "research_graph": {
+      "evidence": "13 models, laptop CPU/GPU and Jetson AGX Orin CPU/GPU, vs ORT FP32, torch.compile, PyTorch FP32; geomean speed-up 2.61x/1.23x (laptop CPU/GPU), 2.68x/2.41x (Orin CPU/GPU)",
+      "gap": [
+        "PyTorch 2 paper reports float32/float16 only [NLM]",
+        "QNN in Relay runs models already quantized elsewhere; no Tensor Core schedules, int16 upcast on ARMv8 [NLM]",
+        "outlier-aware LLM quantization (LLM.int8, SmoothQuant, ZeroQuant, SpinQuant) targets language models; GPTQ/AWQ keep activations FP16 [NLM]",
+        "search-based compilers tie results to operator, shape, hardware; AutoTVM ResNet-50 39,250 s [NLM: Ansor]"
+      ],
+      "method": [
+        "static QDQ INT8 convolutions",
+        "dynamic per-row INT8 matmul with block Hadamard rotation",
+        "hand-written VNNI/sdot/tensor-core kernels",
+        "graph rewrites",
+        "25 schedule rules",
+        "single-folder artifact and accuracy gate"
+      ],
+      "problem": "INT8 on edge for CNNs, LMs and VLA policies is left to the user; TVM needs hours of search per model and machine",
+      "research_question": "Can one compiler make INT8 the default for CNNs, a language model and robot policies on x86 CPUs, Arm CPUs and NVIDIA GPUs, without a tuning database and with accuracy close to float32?"
+    },
+    "section_plan": {
+      "Abstract": {
+        "budget": "<200 words",
+        "content": "problem, approach, 4 geomean speed-ups, energy/RAM/size ranges, accuracy bound, limitation",
+        "status": "todo"
+      },
+      "Conclusion": {
+        "budget": "~0.2 page",
+        "status": "todo"
+      },
+      "Experiments": {
+        "budget": "~2.1 pages",
+        "content": "setup; latency/energy (tab:speed, fig:summary); memory and size (tab:size); accuracy (fig:accuracy); limitations",
+        "status": "todo"
+      },
+      "Introduction": {
+        "budget": "~0.7 page",
+        "paragraphs": [
+          "P1 heterogeneous edge networks; batch-1 memory-bound; pi0 13 GB; INT8 4x traffic [pi0, wu]",
+          "P2 four gaps with cited evidence [pt2, tvmqnn, llmint8, smoothquant, zeroquant, spinquant, gptq, awq, ansor, chen, tvm]",
+          "P3 research question and EdgeForge-TVM in six components [relax, tvm]",
+          "P4 three contributions",
+          "P5 headline results with scope, limitations, roadmap"
+        ],
+        "status": "drafted"
+      },
+      "Method": {
+        "budget": "~1.4 pages",
+        "content": "overview + fig:overview; static INT8 conv; dynamic INT8 matmul with equations from draft; kernels; graph rewrites; 25 rules; runtime and accuracy gate",
+        "status": "todo"
+      },
+      "Related Work": {
+        "budget": "~0.8 page",
+        "status": "drafted",
+        "subsections": [
+          "tensor compilers and schedule search [tvm, autotvm, ansor, metaschedule, tensorir, relax, roller, pt2]",
+          "edge engines and quantized compilation [mnn, tvmqnn]",
+          "integer quantization [wu, nagel, llmint8, smoothquant, zeroquant, spinquant, gptq, awq, fqvit, ptq4vit, sage, flashattn]",
+          "efficient robot policies [pi0, gr00t, smolvla, turbovla, openvla, tinyvla, deer, libero]",
+          "benchmarking [mlperf]"
+        ]
+      }
+    },
+    "title": "EdgeForge-TVM: One TVM-based Compiler for Edge Inference of CNNs, Language Models and Robot Policies on Edge CPUs and GPUs",
+    "venue_constraints": {
+      "class": "IEEEtran conference",
+      "double_blind": true,
+      "max_pages": 6,
+      "open_issue": "main.tex is [journal] and lists author names; guideline says double-blind. Author to decide."
+    },
+    "visualization_plan": [
+      {
+        "file": "images/system/overview.pdf",
+        "id": "fig:overview",
+        "purpose": "Pipeline: ONNX, rewrites, INT8, rules, artifact, gate",
+        "section": "Method"
+      },
+      {
+        "file": "images/result/summary.pdf",
+        "id": "fig:summary",
+        "purpose": "Latency, energy, RAM, size, accuracy, LIBERO on four processors",
+        "section": "Experiments"
+      },
+      {
+        "file": "images/result/accuracy.pdf",
+        "id": "fig:accuracy",
+        "purpose": "Benchmark deltas and LIBERO-Object success",
+        "section": "Experiments"
+      },
+      {
+        "id": "tab:speed",
+        "purpose": "Per-model latency and energy gains on four processors (values printed in result figures)",
+        "section": "Experiments"
+      },
+      {
+        "id": "tab:size",
+        "purpose": "Per-model artifact-size gain",
+        "section": "Experiments"
+      }
+    ],
+    "writing_plan": {
+      "Abstract": "<200 words, numbers from 02_experimental_log.md",
+      "Conclusion": "~0.2 page",
+      "Experiments": "~2.1 pages",
+      "Introduction": "motivation, gaps, approach, contributions, headline results (~0.7 page)",
+      "Method": "~1.4 pages",
+      "Related Work": "five subsections (~0.8 page)"
+    }
+  },
+  "figures": [
+    {
+      "path": "images/system/overview.pdf",
+      "caption": "EdgeForge-TVM pipeline.",
+      "source_script": null,
+      "added_at": "2026-12-18T16:54:20.968874+00:00"
+    },
+    {
+      "path": "images/result/summary.pdf",
+      "caption": "Ratios to EdgeForge-TVM INT8 on four processors.",
+      "source_script": null,
+      "added_at": "2026-12-18T16:54:21.021867+00:00"
+    },
+    {
+      "path": "images/result/accuracy.pdf",
+      "caption": "Accuracy on benchmarks and LIBERO-Object.",
+      "source_script": null,
+      "added_at": "2026-12-18T16:54:21.049208+00:00"
+    },
+    {
+      "path": "images/system/overview_3d.pdf",
+      "caption": "EdgeForge-TVM 3D compilation pipeline and runtime architecture.",
+      "source_script": "images/system/overview_3d.tex",
+      "added_at": "2026-12-21T08:08:10.625431+00:00"
+    }
+  ],
+  "review_history": [],
+  "last_good_checkpoint": null,
+  "updated_at": "2026-12-21T08:08:10.625492+00:00"
+}

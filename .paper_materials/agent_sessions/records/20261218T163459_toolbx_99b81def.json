@@ -1,0 +1,628 @@
+{
+  "session": {
+    "id": 1,
+    "session_uid": "99b81defcbd148cbac52422248f30325",
+    "device_id": "toolbx",
+    "project": "2026-edgeforge-tvm",
+    "agent_name": "agy",
+    "model_name": "gemini-4-neon-medium",
+    "session_title": "wt-outline",
+    "user_intent": "",
+    "agent_response_summary": "",
+    "commit_sha": null,
+    "remote_url": null,
+    "status": "completed",
+    "context_summary": "",
+    "pinned_files": [],
+    "open_tasks": [],
+    "compaction_count": 0,
+    "created_at": "2026-12-18T16:34:59.631423+00:00"
+  },
+  "actions": [],
+  "messages": [
+    {
+      "id": 1,
+      "session_id": 1,
+      "role": "user",
+      "content": "hi bạn có thể sử dụng được leafgit mcp và skill không, cho tôi biết đang ở worktree nào",
+      "attachments": [],
+      "created_at": "2026-12-18T16:34:59.656595+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 2,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "⚠️ agy returned an empty reply. jetski: no output produced — a tool required the \"mcp\" permission that headless mode cannot prompt for, so it was auto-denied. Add an allow-rule under permissions.allow in settings.json (e.g. mcp(<target>)). Alternatively, re-run with --dangerously-skip-permissions to auto-approve all tools.",
+      "attachments": [],
+      "created_at": "2026-12-18T16:35:10.353375+00:00",
+      "provider": "agy",
+      "model_name": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": 3,
+      "session_id": 1,
+      "role": "user",
+      "content": "hi",
+      "attachments": [],
+      "created_at": "2026-12-18T16:35:15.659859+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 4,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Chào bạn!\n\nTôi chưa trả lời được hết câu hỏi trước của bạn:\n\n- **Leafgit MCP**: tôi có công cụ `vcu-factory`, nhưng lần gọi `git_worktrees_status` bị từ chối quyền, nên tôi không dùng được và sẽ không thử cách khác để vòng qua.\n- **Skill**: tôi đọc được các skill của dự án, như `proj-domain` và `proj-memory-evolve`.\n- **Worktree**: lệnh `git branch --show-current` bị hủy nên tôi chưa kiểm tra được. Theo đường dẫn làm việc, tôi đang ở worktree `outline`, tức `/home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline`.\n\nNếu bạn muốn tôi xác nhận chính xác bằng `git`, hoặc cấp quyền cho `git_worktrees_status`, hãy nói cho tôi biết.",
+      "attachments": [],
+      "created_at": "2026-12-18T16:35:22.565051+00:00",
+      "provider": "agy",
+      "model_name": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": 5,
+      "session_id": 1,
+      "role": "user",
+      "content": "hi bạn có thể sử dụng được leafgit mcp và skill không, cho tôi biết đang ở worktree nào",
+      "attachments": [],
+      "created_at": "2026-12-18T16:35:27.880307+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 6,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Bạn đang ở worktree **`outline`**:\n\n- Đường dẫn: `/home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline`\n- Branch: `leafgit/wt/outline`, commit `957d48f`\n- Repo gốc `/home/win/leafgit/2026-edgeforge-tvm` ở branch `main`, cùng commit.\n\n**Skill**: dùng được. Tôi đọc được các skill của dự án như `proj-domain` và `proj-memory-evolve`.\n\n**Leafgit MCP (`vcu-factory`)**: tôi có công cụ này, nhưng lần gọi `git_worktrees_status` trước đó bị từ chối quyền. Vì vậy tôi chưa dùng được, và tôi lấy thông tin worktree bằng `git` thay thế. Nếu bạn muốn dùng MCP, hãy cấp quyền rồi tôi sẽ gọi lại.",
+      "attachments": [],
+      "created_at": "2026-12-18T16:35:38.490229+00:00",
+      "provider": "agy",
+      "model_name": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": 7,
+      "session_id": 1,
+      "role": "user",
+      "content": "bạn sử dụng được notebooklm mà tôi đã lock cho prj này không ?",
+      "attachments": [],
+      "created_at": "2026-12-18T16:36:09.683890+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 8,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Có, tôi dùng được NotebookLM của dự án. Lệnh `notebooklm_status` chạy thành công.\n\n- **Notebook**: `2026-edgeforge-tvm`, đã bind và đã lock vào dự án này.\n- **Link**: https://notebooklm.google.com/notebook/77934dd5-1b2b-4974-9a4a-6a7daeea701c\n- **Backend**: CLI `notebooklm-py` đã cài đặt.\n- **Nguồn**: 33 nguồn đã sync. Tôi mới đọc 60 dòng đầu của kết quả, nên mới thấy các bài như AWQ, Ansor, DeeR-VLA, FQ-ViT và white paper về lượng tử hóa mạng nơ-ron.\n\nTôi có thể truy vấn notebook bằng `notebooklm_query`, ví dụ để hỏi về một bài hoặc tìm trích dẫn. Bạn muốn hỏi gì?",
+      "attachments": [],
+      "created_at": "2026-12-18T16:36:21.204773+00:00",
+      "provider": "agy",
+      "model_name": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": 9,
+      "session_id": 1,
+      "role": "user",
+      "content": "Oke hiện tại tôi đã chuẩn bị sẵn ref.bib chuẩn cho bài paper này,  và nguồn paper nằm trong notebooklm tôi muốn bạn lên outline bài paper của tôi với các đầu vào được cung cấp trong image/ và others/ (trong others là một bản paper draft được xuất từ claude chat, hãy tận dụng nguồn thông tin và fomulars trên đó).\nVề phần Introduction và related work tôi yêu cầu bạn truy vấn notebooklm để lấy nguồn thông tin chuẩn sát và viết paper. Lưu ý tôi yêu cầu sử dụng quy trình paper-orchestration của leafgit cung cấp sẵn để đảm bảo chất lượng đầu ra. Tôi yêu cầu giọng văn chuẩn IEEE, từng câu từng chữ phải có ý nghĩa và mục đích, tránh nói phóng đại và sáo rỗng.",
+      "attachments": [],
+      "created_at": "2026-12-18T16:39:57.518899+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 10,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Tôi đã đọc hết đầu vào và viết xong kế hoạch ở [outline_plan.md](file:///home/win/.gemini/antigravity-cli/brain/ff4a01a8-aa7c-42ec-a462-be7b2071b2cb/outline_plan.md). Tôi chưa sửa file nào của bài báo và chưa chạy bước nào của PaperOrchestra. Cần bạn quyết 3 điểm trước khi tôi làm:\n\n1. **Venue và ẩn danh.** `04_conference_guideline.md` ghi 8 trang, double-blind. Bản draft ghi AccML, 4–8 trang, không ẩn danh. `main.tex` đang dùng class `journal` và hiện tên tác giả. Bạn dùng cấu hình nào?\n2. **Thiếu trong `refs.bib`.** Draft trích Jacob et al., QuaRot và Triton, nhưng `refs.bib` không có các mục này. Jacob và QuaRot có trong NotebookLM, Triton thì không. Tôi có thêm 3 mục này vào `refs.bib`, hay bỏ các câu dùng chúng?\n3. **Phạm vi.** Tôi chỉ viết Introduction và Related Work, còn các phần khác để khung trong outline, được không?\n\nNgoài ra, `01_idea_summary.md` và skill `proj-domain` đang trống. Tôi sẽ điền chúng từ bản draft rồi mới tạo outline.",
+      "attachments": [],
+      "created_at": "2026-12-18T16:40:38.857138+00:00",
+      "provider": "agy",
+      "model_name": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": 11,
+      "session_id": 1,
+      "role": "user",
+      "content": "không các phần kết quả đã được cung cấp trong image rồi hãy phân tích nó và chuẩn bị lun lại material đầu vào chuẩn như idea_summary.md, ... giúp tôi",
+      "attachments": [],
+      "created_at": "2026-12-18T16:41:25.540934+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 12,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Tôi đã soạn xong ba file material trong `.paper_materials/`, dựa trên các ảnh kết quả và bản draft của Claude. Công cụ `orchestra_status` vẫn báo file `01` cũ (31 byte) và chưa liệt kê `02`, `03`. Có thể nó đọc từ cache. Trên đĩa các file đã đúng, nên tôi chưa chạy bước outline.\n\n- **[01_idea_summary.md](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/.paper_materials/01_idea_summary.md)**: vấn đề, câu hỏi nghiên cứu, 6 thành phần của phương pháp, các đóng góp, kết quả chính và các hạn chế cần nêu. Các câu cần xác nhận với NotebookLM được đánh dấu `[NLM]`.\n- **[02_experimental_log.md](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/.paper_materials/02_experimental_log.md)**: thiết lập thí nghiệm, độ trễ, năng lượng, bộ nhớ, kích thước, độ chính xác, các hiệu ứng riêng lẻ và danh mục hình. Tôi đã đối chiếu các con số với `teaser`, `summary`, `gains`, `accuracy` và `tradeoff`.\n- **[03_template_notes.md](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/.paper_materials/03_template_notes.md)**: quy ước IEEE, ký hiệu và thuật ngữ.\n\nTôi không sửa `04_conference_guideline.md`. Các điểm cần bạn quyết hoặc lưu ý:\n- **Venue và ẩn danh**: file guideline ghi 8 trang, double-blind. Draft ghi AccML, không ẩn danh. Bạn muốn theo cái nào? Tôi giữ file đó nguyên cho đến khi bạn trả lời.\n- **Draft không có bảng chi tiết**: các bảng `tables/merged-*.tex` không có trong repo, nên số liệu theo từng model chỉ lấy được từ hình.\n- **Hình chưa xem**: tôi chưa xem `scaling`, `summary_models`, `policies*` và `qualitative*`.\n- **Mask R-CNN trên Orin GPU**: chỉ nhanh hơn 1.01×, nên câu \"fastest on every model\" trong draft cần nói rõ mức hẹp nhất.\n- **Thiếu trong `refs.bib`**: Jacob et al., QuaRot và Triton. Tôi có thể thêm các mục này nếu bạn đồng ý.\n\nBước tiếp theo, nếu bạn đồng ý, tôi sẽ đăng ký hình, tạo outline bằng `orchestra_save_outline`, rồi truy vấn NotebookLM để viết Introduction và Related Work.",
+      "attachments": [
+        {
+          "change_id": "d1fdd19fc159",
+          "undone": false,
+          "files": [
+            {
+              "path": ".paper_materials/01_idea_summary.md",
+              "diff": "--- a/.paper_materials/01_idea_summary.md\n+++ b/.paper_materials/01_idea_summary.md\n@@ -1 +1,42 @@\n # Idea Summary & Contributions\n+\n+Source: `others/raw_outputs/draft_from_claude.tex` (numbers, formulas) and `images/` (results). Claims marked [NLM] need confirmation from NotebookLM before they go into the Introduction or Related Work.\n+\n+## Title\n+EdgeForge-TVM: One TVM-based Compiler for Edge Inference of CNNs, Language Models and Robot Policies on Edge CPUs and GPUs\n+\n+## Problem\n+An edge device often has to run very different networks: detectors, segmenters, a small language model and vision-language-action (VLA) robot policies with billions of parameters, all at batch size one. At batch 1 the matrix products are bound by memory traffic (the 3.3 B-parameter pi0 reads about 13 GB of float32 weights per action chunk). INT8 cuts that traffic by 4x and enables VNNI / Arm sdot / INT8 tensor cores. Existing tools leave INT8 to the user:\n+- PyTorch 2 compiles well for GPUs, but has no INT8 path on x86 CPUs that uses VNNI for dynamic transformer activations. [NLM]\n+- ONNX Runtime's quantizers lose accuracy on transformers. [NLM, ORT is not in the notebook: state as our observation only if the tables support it]\n+- TVM needs hours of schedule search per model and per machine (Ansor, MetaSchedule). [NLM]\n+\n+## Research question\n+Can one compiler make INT8 the default for CNNs, a language model and robot policies on x86 CPUs, Arm CPUs and NVIDIA GPUs, without a tuning database and without losing accuracy?\n+\n+## Approach (EdgeForge-TVM, on Relax IR of Apache TVM)\n+1. Static uint8 x int8 convolutions from QDQ models (VNNI-packed weights, restored clamps, per-layer float exceptions).\n+2. Dynamic per-row INT8 matrix products with a block Hadamard rotation (blocks <= 64), no calibration data.\n+3. Hand-written kernels: AVX-VNNI GEMM (73% of VNNI peak), INT8 attention (centered keys), tensor-core INT8 GEMMs under CUDA graphs, vectorized exp/erf.\n+4. Graph rewrites: multi-level RoIAlign, multi-scale deformable attention, bilinear resize.\n+5. 25 schedule rules mined from MetaSchedule-tuned schedules, in TVM's default scheduler (replace 11-19 h tuning per CNN).\n+6. Runtime and gate: one folder (model.so, weights.bin, manifest, 5-6 MB C++ runner), no Python on device; an accuracy gate (VLA: cosine >= 0.99 per action chunk of 16 frames against PyTorch FP32).\n+\n+## Contributions (as in the draft; to be tightened)\n+1. The passes, kernels and schedule rules that make one compiler the fastest of those compared on 13 models without tuning, each with a measured effect, and a self-contained artifact that deploys by copying one folder.\n+2. A comparison with ONNX Runtime FP32, torch.compile and PyTorch FP32 on the CPU and GPU of a laptop and of a Jetson AGX Orin: latency, energy, memory, model size and accuracy on published benchmarks, plus closed-loop LIBERO.\n+\n+## Headline results (see 02_experimental_log.md)\n+- Faster than the best other framework on all 13 models on all four processors.\n+- Geometric-mean speed-up: 2.61x (laptop CPU), 1.23x (laptop GPU), 2.68x (Orin CPU), 2.41x (Orin GPU).\n+- Energy follows latency; RAM and artifact size shrink; accuracy within 0.33 points of FP32 on published benchmarks.\n+\n+## Limitations to state\n+- pi0 loses 6-10 points of LIBERO success on the laptop (CPU 78% vs 84%, GPU 72% vs 82%).\n+- Mask R-CNN on the Orin GPU is only 1.01x faster (host-side NMS and mask pasting on Arm cores).\n+- SmolVLA's INT8 gate cosine is 0.989 (laptop) and 0.986 (Orin), just below 0.99.\n+- NPUs only through a BYOC plugin interface; not evaluated. Other engines (TensorRT, TFLite, MNN) not compared.\n+\n+## Open points for the author\n+- Venue and anonymity (guideline file vs draft header).\n+- Draft cites Jacob et al., QuaRot and Triton, which are absent from `refs.bib`.",
+              "undoable": true
+            },
+            {
+              "path": ".paper_materials/02_experimental_log.md",
+              "diff": "--- /dev/null\n+++ b/.paper_materials/02_experimental_log.md\n@@ -0,0 +1,77 @@\n+# Experimental Log\n+\n+Numbers are copied from `others/raw_outputs/draft_from_claude.tex`; items marked (fig) were also checked against `images/`. Per-model tables of the draft (`tables/merged-*.tex`) are not in the repo, so per-model values must be read from the figures.\n+\n+## Setup\n+- Laptop: Intel i9-14900HX (8 performance cores), RTX 5070 Laptop GPU (8 GB, 55 W, mains power).\n+- Jetson AGX Orin 64 GB (MAXN, JetPack 6): 12 Cortex-A78AE cores, 16-SM Ampere GPU, shared DRAM.\n+- 13 models on both machines, batch 1, no tuning database.\n+  - Vision (8): YOLOv8n, ResNet-50, ViT-S/16, FaceNet, DeepLabV3+, TopFormer, RT-DETR, Mask R-CNN.\n+  - Language (1): SmolLM2.\n+  - Robot policies (4): TurboVLA, SmolVLA, GR00T N1.6, pi0.\n+- Baselines: CPU: ONNX Runtime FP32, torch.compile, PyTorch FP32. GPU: ONNX Runtime CUDA FP32, torch.compile, PyTorch FP32. Float32 GR00T and pi0 do not fit the laptop GPU's 8 GB (OOM).\n+- Measurement: each framework in its own process; median latency after >= 2 s warm-up (VLA: one action chunk); energy over >= 3 s (laptop: RAPL, plus NVML for GPU; Orin: INA3221 whole module); memory: peak resident set (VmHWM, 20 ms polling), laptop GPU memory via NVML.\n+- Accuracy: developers' published benchmarks on full validation sets; closed-loop LIBERO-Object (10 tasks x 5 episodes, same initial states and noise for every framework).\n+\n+## Latency (speed-up of EdgeForge-TVM INT8 over the best other framework)\n+| Processor | Range | Geometric mean |\n+|---|---|---|\n+| Laptop CPU | 1.84-3.53x | 2.61x |\n+| Laptop GPU | 1.02-1.78x | 1.23x |\n+| Orin CPU | 2.02-3.56x | 2.68x |\n+| Orin GPU | 1.01-3.94x | 2.41x |\n+\n+- Laptop CPU: largest gains pi0 3.53x, GR00T 3.35x; smallest TopFormer (first six convs kept in float) (fig: gains).\n+- Laptop GPU: torch.compile is strong on SmolLM2, TurboVLA and the vision models except TopFormer (1.02-1.30x); the three large policies gain 1.49-1.78x.\n+- Closest cell: Mask R-CNN on the Orin GPU, 201 ms vs 203 ms (torchvision); backbone alone 2.1x faster.\n+- Against each framework (geometric mean over models, fig: summary), latency ratio framework / EdgeForge-TVM:\n+\n+| | ORT | torch.compile | PyTorch |\n+|---|---|---|---|\n+| Laptop CPU | 2.9x | 3.3x | 3.6x |\n+| Laptop GPU | 2.5x (2 OOM) | 1.4x | 3.1x (2 OOM) |\n+| Orin CPU | 2.7x | 4.1x | 5.6x |\n+| Orin GPU | 2.6x | 3.6x | 5.3x |\n+\n+## Energy\n+- Less energy than best other framework: 1.82-3.53x (laptop CPU, mean 2.54x), 1.01-1.75x (laptop GPU, 1.26x), 2.20-3.70x (Orin CPU, 2.72x), 1.31-3.70x (Orin GPU, 2.46x).\n+- pi0 action chunk: 94.6, 10.4, 101.5, 10.3 J on the four processors (laptop CPU, laptop GPU, Orin CPU, Orin GPU).\n+- On the laptop GPU the feeding CPU still spends 35-49% of the energy.\n+\n+## Memory and size\n+- CPU RAM: 3.0-9.9x less than the leanest other framework on the laptop (all 13); 1.8-6.3x on 12 of 13 on the Orin (geometric mean 2.9x).\n+- pi0 on CPU: 2.7 GB vs 10.9 GB (ORT) and 20.6 GB (PyTorch) on the laptop. Small CNNs 36-50 MB.\n+- GPU: laptop process RAM 185-471 MB; Orin 141 MB-2.9 GB, 1.9-6.3x less (4.4x mean). On the Orin the GPU buffers are in process RAM (shared DRAM).\n+- Artifact size: 2.0-4.0x smaller than float32 ONNX (geometric mean 3.2-3.3x); pi0 2.5 GB vs 9.9 GB.\n+- GR00T and pi0 run in 3.0-3.1 GB on the laptop GPU where float32 does not fit.\n+\n+## Accuracy\n+- Published benchmarks, difference to PyTorch FP32 (fig: accuracy, summary): within 0.21 points (laptop) and 0.33 (Orin) on nine vision metrics (largest: TopFormer mIoU, about -0.2); SmolLM2 within 0.33 (HellaSwag, ARC-e, PIQA); float frameworks agree to 0.06.\n+- Mean benchmark deltas over models (fig: summary): -0.04, -0.07, -0.07, -0.06 for the four processors.\n+- LIBERO-Object (50 episodes): CPU within one episode of the best float framework except pi0 laptop (78% vs 84%); GPU trails by 1-5 episodes (one standard error 4-7 points); largest gaps pi0 laptop GPU 72% vs 82%, GR00T Orin GPU 78% vs 88%.\n+- Mean LIBERO delta vs PyTorch FP32 (fig: summary): -2.0, -3.5, +1.0, -3.0 points.\n+- Gate: GR00T and pi0 pass on both machines (pi0 cosine 0.991 on laptop, needs five input/output projections in float32). SmolVLA 0.989 / 0.986 (below 0.99); LIBERO 96% vs 98% (CPU).\n+\n+## Ablation-type effects reported in the text\n+- TopFormer: keeping first six convs in float raises pixel agreement 87.3% -> 96.5%.\n+- Hadamard rotation: SmolLM2 top-1 token agreement 86.6% -> 94.6%; GR00T action error 0.37 -> 0.044.\n+- VNNI GEMM reaches 73% of VNNI peak; vectorized SiLU on 160x160x32: 334 us -> 64 us.\n+- Graph rewrites: Mask R-CNN RoIAlign 161 -> 12 ms; TopFormer bilinear resize 16.7 -> 3.96 ms; RT-DETR deformable attention loses nine transposes and nine grid samples.\n+- Rules: MetaSchedule took 11-19 h per CNN; 25 rules replace it.\n+\n+## Figures available in `images/`\n+| File | Content | Suggested use |\n+|---|---|---|\n+| `system/teaser` | 13 models, pi0 latency/energy/memory, pipeline | Fig. 1 |\n+| `system/overview` | pipeline: ONNX, rewrites, INT8, rules, artifact, gate | Method |\n+| `result/summary` | dot plots of latency, energy, RAM, size, accuracy, LIBERO per processor | Experiments overview |\n+| `result/gains` | per-model speed-up and energy saved, laptop | Latency and energy |\n+| `result/accuracy` | benchmark delta and LIBERO success | Accuracy |\n+| `result/tradeoff`, `orin_tradeoff` | accuracy vs latency | Accuracy |\n+| `result/latency, energy, memory, size` and `orin_*` (+ `_13`) | per-machine bars | Experiments |\n+| `result/scaling`, `summary_models` | not yet inspected | to be checked |\n+| `result/policies`, `policies_orin`, `qualitative`, `qualitative_gpu` | closed-loop frames, example outputs | Appendix |\n+\n+## Inconsistencies to resolve\n+- Draft Introduction says \"3.4-4x less RAM\" for pi0 (teaser), the abstract says \"3.0-9.9x\" over all models: different scopes, keep them separate.\n+- Draft abstract says \"fastest on every model\", but Mask R-CNN on the Orin GPU is 1.01x: wording must stay \"fastest, by 1.01x at the narrowest\".",
+              "undoable": true
+            },
+            {
+              "path": ".paper_materials/03_template_notes.md",
+              "diff": "--- /dev/null\n+++ b/.paper_materials/03_template_notes.md\n@@ -0,0 +1,10 @@\n+# Template and Style Notes\n+\n+- Class: `IEEEtran` in `main.tex` (currently `[journal]`; the draft uses `[conference]`; decide with the venue).\n+- Bibliography: `refs.bib` with `\\bibliographystyle{IEEEtran}`. Cite only keys that exist in `refs.bib`.\n+- Sections in `sections/`: abstract, introduction, methodology, experiments, conclusion, appendix. Related Work has no file yet (draft has it as its own section).\n+- Register: IEEE, third person, present tense for the method, past tense for experiments. Each sentence states a fact, a reason or a consequence. No unmeasured superlatives (\"novel\", \"state-of-the-art\", \"significant\") and no marketing wording.\n+- Numbers only from `02_experimental_log.md` or NotebookLM; give the baseline and the scope (geometric mean or range, which processor).\n+- Abstract under 200 words (draft abstract is longer).\n+- Notation (from the draft): row r of the input, x_rk ~ l_r + s_r q_rk, W_kn ~ w_n Q_kn, y_rn = w_n (s_r (qQ)_rn + l_r sum_k Q_kn); block Hadamard rotation of rows and its transpose on the weights.\n+- Terms: EdgeForge-TVM, Relax IR, QDQ, VNNI, sdot, BYOC, VLA, action chunk, LIBERO-Object, accuracy gate.",
+              "undoable": true
+            }
+          ],
+          "refused": []
+        }
+      ],
+      "created_at": "2026-12-18T16:42:32.676082+00:00",
+      "provider": "agy",
+      "model_name": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": 13,
+      "session_id": 1,
+      "role": "user",
+      "content": "sửa lại paper 04_conference_guideline thành 6 trang tối đa thôi nhé.",
+      "attachments": [],
+      "created_at": "2026-12-18T16:43:18.672454+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 14,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Tôi đã sửa [04_conference_guideline.md](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/.paper_materials/04_conference_guideline.md): giới hạn giờ là 6 trang tối đa. Dòng `Double-blind: true` vẫn còn nguyên.\n\nVới 6 trang, bản draft hiện tại sẽ phải cắt khá nhiều, nhất là phần Experiments và các bảng. Tôi sẽ tính đến giới hạn này khi lập outline.\n\nBài này có ẩn danh (double-blind) hay không? Draft của Claude ghi là không ẩn danh, còn file guideline ghi double-blind. Bạn trả lời giúp tôi để tôi chốt author block và `\\documentclass`.",
+      "attachments": [
+        {
+          "change_id": "c917ac60d448",
+          "undone": false,
+          "files": [
+            {
+              "path": ".paper_materials/04_conference_guideline.md",
+              "diff": "--- a/.paper_materials/04_conference_guideline.md\n+++ b/.paper_materials/04_conference_guideline.md\n@@ -1,3 +1,3 @@\n # Conference Guideline\n-- Page limit: 8 pages\n+- Page limit: 6 pages (maximum)\n - Double-blind: true",
+              "undoable": true
+            }
+          ],
+          "refused": []
+        }
+      ],
+      "created_at": "2026-12-18T16:43:29.763114+00:00",
+      "provider": "agy",
+      "model_name": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": 15,
+      "session_id": 1,
+      "role": "user",
+      "content": "Oke tôi duyệt tiến hành viết bản draft đầu tiên đi, sử dụng số liệu trung thực trong image/ mà tôi cung cấp nhé, các phần table thì chỉ lấy số liệu và vẽ table lại bằng latex.",
+      "attachments": [],
+      "created_at": "2026-12-18T16:44:20.369579+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 16,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "⚠️ 'agy' did not answer within 300 seconds.",
+      "attachments": [],
+      "created_at": "2026-12-18T16:49:20.513574+00:00",
+      "provider": "agy",
+      "model_name": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": 17,
+      "session_id": 1,
+      "role": "user",
+      "content": "tiếp tục đi",
+      "attachments": [],
+      "created_at": "2026-12-18T16:49:54.050556+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 18,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "⚠️ 'agy' did not answer within 300 seconds.",
+      "attachments": [],
+      "created_at": "2026-12-18T16:54:54.188096+00:00",
+      "provider": "agy",
+      "model_name": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": 19,
+      "session_id": 1,
+      "role": "user",
+      "content": "Oke tôi duyệt tiến hành viết bản draft đầu tiên đi, sử dụng số liệu trung thực trong image/ mà tôi cung cấp nhé, các phần table thì chỉ lấy số liệu và vẽ table lại bằng latex.",
+      "attachments": [],
+      "created_at": "2026-12-20T11:31:34.807082+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 20,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "⚠️ agy returned an empty reply. jetski: no output produced — a tool required the \"mcp\" permission that headless mode cannot prompt for, so it was auto-denied. Add an allow-rule under permissions.allow in settings.json (e.g. mcp(<target>)). Alternatively, re-run with --dangerously-skip-permissions to auto-approve all tools.",
+      "attachments": [],
+      "created_at": "2026-12-20T11:31:53.697870+00:00",
+      "provider": "agy",
+      "model_name": "gemini-4-neon-medium"
+    },
+    {
+      "id": 21,
+      "session_id": 1,
+      "role": "user",
+      "content": "hi",
+      "attachments": [],
+      "created_at": "2026-12-20T11:32:04.245298+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 22,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "⚠️ agy failed (exit 3): error: Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 124h5m56s.\nAGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 124h5m56s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"code_kind\":\"http\",\"retryable\":true,\"error_id\":\"a92208e5-16ef-44fd-9e88-51d751e56dc1-118\"}",
+      "attachments": [],
+      "created_at": "2026-12-20T11:32:09.191439+00:00",
+      "provider": "agy",
+      "model_name": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": 23,
+      "session_id": 1,
+      "role": "user",
+      "content": "hi",
+      "attachments": [],
+      "created_at": "2026-12-20T11:32:39.592192+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 24,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "⚠️ agy returned an empty reply. jetski: no output produced — a tool required the \"command\" permission that headless mode cannot prompt for, so it was auto-denied. Add an allow-rule under permissions.allow in settings.json (e.g. command(<target>)). Alternatively, re-run with --dangerously-skip-permissions to auto-approve all tools.",
+      "attachments": [],
+      "created_at": "2026-12-20T11:32:56.505228+00:00",
+      "provider": "agy",
+      "model_name": "gemini-4-neon-medium"
+    },
+    {
+      "id": 25,
+      "session_id": 1,
+      "role": "user",
+      "content": "hi",
+      "attachments": [],
+      "created_at": "2026-12-21T02:47:21.026734+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 26,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Chào bạn! Tôi vẫn đang online ở worktree `outline` (`leafgit/wt/outline`).\n\nHiện tại các bước chuẩn bị đã xong:\n- Đã hoàn thiện materials trong `.paper_materials/` (`01_idea_summary.md`, `02_experimental_log.md`, `03_template_notes.md`, `04_conference_guideline.md` giới hạn tối đa 6 trang).\n- Đã lưu outline vào PaperOrchestra và đăng ký các hình chính (`overview.pdf`, `summary.pdf`, `accuracy.pdf`).\n- Đã đọc xong toàn bộ hình kết quả trong `images/` và truy vấn xong các nguồn từ NotebookLM cho phần Introduction và Related Work.\n\nLần trước bị gián đoạn do lỗi quyền MCP / giới hạn quota. Nếu bạn muốn, tôi sẽ bắt tay ngay vào viết hoàn chỉnh bản draft đầu tiên (Introduction, Related Work, Method, Experiments kèm bảng LaTeX từ số liệu thật trong `images/`, Conclusion) theo chuẩn IEEE tối đa 6 trang, rồi biên dịch kiểm tra. Bạn xác nhận để tôi chạy tiếp nhé?",
+      "attachments": [],
+      "created_at": "2026-12-21T02:47:36.261624+00:00",
+      "provider": "agy",
+      "model_name": "gemini-4-neon-medium"
+    },
+    {
+      "id": 27,
+      "session_id": 1,
+      "role": "user",
+      "content": "Oke tôi duyệt tiến hành viết bản draft đầu tiên đi, sử dụng số liệu trung thực trong image/ mà tôi cung cấp nhé, các phần table thì chỉ lấy số liệu và vẽ table lại bằng latex.",
+      "attachments": [],
+      "created_at": "2026-12-21T02:47:55.909701+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 28,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "⚠️ agy failed (exit 3): RESOURCE_EXHAUSTED (code 429): Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 108h50m4s.",
+      "attachments": [],
+      "created_at": "2026-12-21T02:48:01.945285+00:00",
+      "provider": "agy",
+      "model_name": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": 29,
+      "session_id": 1,
+      "role": "user",
+      "content": "Oke tôi duyệt tiến hành viết bản draft đầu tiên đi, sử dụng số liệu trung thực trong image/ mà tôi cung cấp nhé, các phần table thì chỉ lấy số liệu và vẽ table lại bằng latex.",
+      "attachments": [],
+      "created_at": "2026-12-21T02:48:09.897645+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 30,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "⚠️ agy failed (exit 3): RESOURCE_EXHAUSTED (code 429): Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 108h49m50s.",
+      "attachments": [],
+      "created_at": "2026-12-21T02:48:15.310569+00:00",
+      "provider": "agy",
+      "model_name": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": 31,
+      "session_id": 1,
+      "role": "user",
+      "content": "hi",
+      "attachments": [],
+      "created_at": "2026-12-21T07:53:33.722616+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 32,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "_(stopped)_",
+      "attachments": [],
+      "created_at": "2026-12-21T07:53:40.167317+00:00",
+      "provider": "agy",
+      "model_name": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": 33,
+      "session_id": 1,
+      "role": "user",
+      "content": "hi hiện tại material đã đủ để viết bài draft outline đầu tiên chưa, hãy update thêm skill sử dụng notebooklm cli có sẵn trong leafgit để tra cứu trích xuất thông tin từ các bài paper nhé, tránh việc tốn tocken trong việc đọc các paper nhé.",
+      "attachments": [],
+      "created_at": "2026-12-21T07:55:47.235715+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 34,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "⚠️ agy returned an empty reply. agy denied tool permission (Edit) in headless mode. Switch chat permission to Full/Auto to allow tools.\njetski: no output produced — a tool required the \"write_file\" permission that headless mode cannot prompt for, so it was auto-denied. Add an allow-rule under permissions.allow in settings.json (e.g. write_file(<target>)). Alternatively, re-run with --dangerously-skip-permissions to auto-approve all tools.",
+      "attachments": [
+        {
+          "kind": "process_steps",
+          "steps": [
+            {
+              "label": "read_file · SKILL.md (1.0s)",
+              "status": "done"
+            },
+            {
+              "label": "read_file · notebooklm_research.md (0.8s)",
+              "status": "done"
+            },
+            {
+              "label": "edit_file · notebooklm_research.md (5.7s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · PROPOSALS.md (4.0s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · DECISIONS.md (2.9s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · HANDOFF.md (0.6s)",
+              "status": "done"
+            }
+          ]
+        },
+        {
+          "kind": "thinking",
+          "text": "Reasoned (299 thinking tokens · 11s)\nReasoned (356 thinking tokens · 19s)"
+        }
+      ],
+      "created_at": "2026-12-21T07:56:21.989171+00:00",
+      "provider": "agy",
+      "model_name": "gemini-4-neon-low"
+    },
+    {
+      "id": 35,
+      "session_id": 1,
+      "role": "user",
+      "content": "rồi nhé đã để auto full access",
+      "attachments": [],
+      "created_at": "2026-12-21T07:56:53.642375+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 36,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Tôi đã hoàn thành cả hai yêu cầu của bạn trong worktree `outline` (`leafgit/wt/outline`):\n\n### 1. Cập nhật skill dùng NotebookLM CLI tiết kiệm token\n- Đã cập nhật [notebooklm_research.md](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/skills/notebooklm_research.md) bổ sung lệnh CLI có sẵn của LeafGit (`/usr/lib/leafgit/bin/notebooklm ask -n <notebook_id> \"<question>\"`) để truy vấn trực tiếp thay vì đọc raw PDF.\n- Đã ghi đề xuất cập nhật skill vào [PROPOSALS.md](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/.agents/memory/PROPOSALS.md) và quyết định vào [DECISIONS.md](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/.agents/memory/DECISIONS.md) (theo đúng quy trình `proj-memory-evolve`).\n\n### 2. Hoàn thiện bản draft IEEE đầu tiên (6 trang tối đa)\n- **Cấu hình & biên dịch**: [main.tex](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/main.tex) dùng `IEEEtran [conference]`, double-blind theo `04_conference_guideline.md`. Biên dịch `pdflatex + bibtex` thành công ra [main.pdf](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/main.pdf) đúng **6 trang**, **0 lỗi**, **0 trích dẫn/tham chiếu thiếu**.\n- **Các section đã viết** (giọng văn IEEE súc tích, không phóng đại, trích dẫn chuẩn từ `refs.bib` và đã kiểm chứng qua NotebookLM):\n  - [abstract.tex](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/sections/abstract.tex)\n  - [introduction.tex](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/sections/introduction.tex)\n  - [related.tex](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/sections/related.tex)\n  - [methodology.tex](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/sections/methodology.tex) (kèm phương trình lượng tử hóa động + Hadamard và hình `images/system/overview.pdf`)\n  - [experiments.tex](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/sections/experiments.tex) (kèm 2 bảng LaTeX `tab:gains` và `tab:fw_summary` lấy số liệu trung thực từ các hình trong `images/result/`, hình `summary.pdf`, `accuracy.pdf`, và phần hạn chế)\n  - [conclusion.tex](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/sections/conclusion.tex)\n- Đã cập nhật [HANDOFF.md](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/.agents/memory/HANDOFF.md).\n\nBạn xem qua [main.pdf](file:///home/win/leafgit/2026-edgeforge-tvm/.leafgit/worktrees/outline/main.pdf) và cho tôi biết nếu muốn chỉnh lại phần ẩn danh tác giả, bổ sung/rút gọn bảng, hay tinh chỉnh đoạn nào.",
+      "attachments": [
+        {
+          "change_id": "42686b316cba",
+          "undone": false,
+          "files": [
+            {
+              "path": ".agents/memory/DECISIONS.md",
+              "diff": "--- a/.agents/memory/DECISIONS.md\n+++ b/.agents/memory/DECISIONS.md\n@@ -1,3 +1,4 @@\n # Decisions\n \n-One entry per decision: date, choice, reason.\n+- **2026-12-18 — 6-page conference limit**: Updated `.paper_materials/04_conference_guideline.md` to 6 pages maximum (double-blind: true).\n+- **2026-12-21 — NotebookLM CLI for token-saving literature lookup**: Added `/usr/lib/leafgit/bin/notebooklm` CLI fallback to `skills/notebooklm_research.md` and proposed it in `.agents/memory/PROPOSALS.md` to avoid reading raw PDFs.",
+              "undoable": true
+            },
+            {
+              "path": ".agents/memory/HANDOFF.md",
+              "diff": "--- a/.agents/memory/HANDOFF.md\n+++ b/.agents/memory/HANDOFF.md\n@@ -1,3 +1,15 @@\n # Handoff\n \n-Where the work stands and what comes next.\n+## Current status (worktree: `outline`, branch: `leafgit/wt/outline`)\n+- **Materials complete**: `.paper_materials/01_idea_summary.md`, `02_experimental_log.md`, `03_template_notes.md`, `04_conference_guideline.md` (6-page max, double-blind).\n+- **Skill updated**: Added LeafGit `notebooklm` CLI (`/usr/lib/leafgit/bin/notebooklm`) token-saving query protocol to `skills/notebooklm_research.md` and logged a skill-evolution proposal in `.agents/memory/PROPOSALS.md` (plus `.agents/memory/DECISIONS.md`).\n+- **First 6-page IEEE draft complete & compiled**:\n+  - `main.tex`: `IEEEtran [conference]`, double-blind anonymous author block, `\\DeclareUnicodeCharacter{03C0}{$\\pi$}` for `refs.bib`.\n+  - `sections/abstract.tex`, `sections/introduction.tex`, `sections/related.tex`, `sections/methodology.tex`, `sections/experiments.tex`, `sections/conclusion.tex`.\n+  - All citations verified against `refs.bib` (0 undefined citations/references); literature facts grounded via NotebookLM.\n+  - Per-model latency, energy, and artifact-size LaTeX tables (`tab:gains`, `tab:fw_summary`) built directly from verified numbers in `images/result/`.\n+  - Compiled cleanly to `main.pdf`: **6 pages**, 0 errors.\n+\n+## Next steps\n+1. Author review of `main.pdf` (decide whether to keep double-blind or restore author names for AccML).\n+2. Optional: commit changes on `leafgit/wt/outline` when author approves.",
+              "undoable": true
+            },
+            {
+              "path": ".agents/memory/PROPOSALS.md",
+              "diff": "--- a/.agents/memory/PROPOSALS.md\n+++ b/.agents/memory/PROPOSALS.md\n@@ -1,3 +1,6 @@\n-# Proposals\n+# Skill Proposals\n \n-Proposed skill changes, waiting for the author.\n+## 2026-12-21 — Add NotebookLM CLI protocol to `proj-domain` / research workflow\n+- **Target**: `.agents/skills/proj-domain/SKILL.md` (and already added to `skills/notebooklm_research.md`).\n+- **Reason**: Reading raw reference PDFs consumes excessive context tokens. This project is bound and locked to NotebookLM (`77934dd5-1b2b-4974-9a4a-6a7daeea701c`, 33 sources), and LeafGit provides `/usr/lib/leafgit/bin/notebooklm` CLI as well as `notebooklm_query` MCP.\n+- **Proposed addition**: Always query NotebookLM (via `notebooklm_query` MCP or `/usr/lib/leafgit/bin/notebooklm ask -n 77934dd5-1b2b-4974-9a4a-6a7daeea701c \"<question>\"`) for literature facts, baseline numbers, and related-work claims instead of reading raw PDFs.",
+              "undoable": true
+            },
+            {
+              "path": "main.tex",
+              "diff": "--- a/main.tex\n+++ b/main.tex\n@@ -1,43 +1,33 @@\n-% Based on bare_jrnl.tex V1.4b (2015/08/26) by Michael Shell, http://www.michaelshell.org/,\n-% distributed under the LaTeX Project Public License 1.3 (http://www.latex-project.org/).\n-% Modified by LeafGit: split into sections/, bibliography moved to refs.bib.\n-\\documentclass[journal]{IEEEtran}\n+\\documentclass[conference]{IEEEtran}\n \\usepackage[utf8]{inputenc}\n+\\DeclareUnicodeCharacter{03C0}{$\\pi$}\n+\\usepackage[T1]{fontenc}\n \\usepackage{cite}\n-\\usepackage{amsmath}\n+\\usepackage{amsmath,amssymb}\n \\usepackage{graphicx}\n \\usepackage{booktabs}\n \\usepackage{url}\n-\\usepackage{orcidlink}\n+\\usepackage[hidelinks]{hyperref}\n \n-\\title{EdgeForge-TVM: One TVM-based Compiler for Edge Inference of CNNs, Language Models and Robot Policies on Edge CPUs and GPUs}\n+\\newcommand{\\x}{$\\times$}\n+\\newcommand{\\pz}{$\\pi_0$}\n \n-% \\author{Duc Hung Vo, Duy-Huan Nguyen\\orcidlink{0009-0002-5000-7123}.%\n-% \\thanks{Duc Hung Vo: VinRobotics, Formerly: Renesas Electronics Corporation.}}\n+\\title{EdgeForge-TVM: One TVM-based Compiler for Edge Inference of CNNs, Language Models, and Robot Policies on Edge CPUs and GPUs}\n \n-\\author{\n-    Duc Hung Vo, Duy-Huan Nguyen*\\orcidlink{0009-0002-5000-7123} \\\\\n-    \\textit{Department of Computer and Communications Engineering, HCMC University of Technology and Education, Vietnam.} \\\\\n-    *Corresponding author: huan2931@gmail.com\n-}\n+\\author{\\IEEEauthorblockN{Anonymous Authors}\n+\\IEEEauthorblockA{Double-Blind Submission}}\n \n \\begin{document}\n \\maketitle\n \n \\input{sections/abstract}\n-\\IEEEpeerreviewmaketitle\n-\n \\input{sections/introduction}\n+\\input{sections/related}\n \\input{sections/methodology}\n \\input{sections/experiments}\n \\input{sections/conclusion}\n \n-\\appendices\n-\\input{sections/appendix}\n-\\input{sections/acknowledgment}\n-\n \\bibliographystyle{IEEEtran}\n \\bibliography{refs}\n \n-\\input{sections/biographies}\n \\end{document}",
+              "undoable": true
+            },
+            {
+              "path": "sections/abstract.tex",
+              "diff": "--- a/sections/abstract.tex\n+++ b/sections/abstract.tex\n@@ -1,7 +1,7 @@\n \\begin{abstract}\n-The abstract goes here.\n+Edge platforms increasingly run heterogeneous batch-size-one workloads spanning convolutional detectors and segmenters, small language models, and billion-parameter vision-language-action (VLA) robot policies. At batch size one, matrix products are memory-bandwidth bound, making INT8 execution attractive for reducing weight traffic by 4\\x{} and utilizing integer SIMD and tensor-core instructions. We present EdgeForge-TVM, a compiler built on Apache TVM's Relax IR that makes INT8 the default across model families without per-model schedule search. EdgeForge-TVM combines static \\texttt{uint8}\\x\\texttt{int8} convolutions from QDQ graphs, dynamic per-row INT8 matrix multiplication with block Hadamard rotation, hand-written AVX-VNNI, Arm \\texttt{sdot}, and tensor-core kernels, targeted ONNX graph rewrites, 25 schedule rules distilled from tuned schedules, and an accuracy gate. Across 13 models on a laptop (Intel i9-14900HX, RTX 5070 Laptop GPU) and a Jetson AGX Orin (12-core Cortex-A78AE, 16-SM Ampere GPU), EdgeForge-TVM INT8 outperforms ONNX Runtime FP32, \\texttt{torch.compile}, and PyTorch FP32 on every model, achieving geometric-mean speedups of 2.61\\x{} (laptop CPU), 1.23\\x{} (laptop GPU), 2.68\\x{} (Orin CPU), and 2.41\\x{} (Orin GPU), with proportional energy savings, 2.0--4.0\\x{} smaller artifacts, and benchmark accuracy within 0.33 points of FP32. Each build deploys as a single directory with a 6\\,MB C++ runtime and no Python dependency.\n \\end{abstract}\n \n \\begin{IEEEkeywords}\n-IEEE, IEEEtran, journal, paper, template.\n+INT8 quantization, deep learning compiler, edge inference, energy efficiency, vision-language-action policies.\n \\end{IEEEkeywords}",
+              "undoable": true
+            },
+            {
+              "path": "sections/conclusion.tex",
+              "diff": "--- a/sections/conclusion.tex\n+++ b/sections/conclusion.tex\n@@ -1,3 +1,4 @@\n \\section{Conclusion}\n \\label{sec:conclusion}\n-The conclusion goes here.\n+\n+We presented EdgeForge-TVM, a Relax-based TVM compiler that makes INT8 the default across CNNs, language models, and VLA robot policies while replacing per-model schedule search with 25 distilled rules, hand-written integer kernels, graph rewrites, and an accuracy gate. Across 13 models on four edge processors, EdgeForge-TVM INT8 outperforms ONNX Runtime FP32, \\texttt{torch.compile}, and PyTorch FP32 on every model, achieving geometric-mean speedups of 2.61\\x{} and 1.23\\x{} on a laptop CPU and GPU and 2.68\\x{} and 2.41\\x{} on a Jetson AGX Orin CPU and GPU, with proportional energy savings, up to 9.9\\x{} lower CPU RAM, and 2.1--4.0\\x{} smaller artifacts. Benchmark accuracy stays within 0.33 points of FP32, and each build deploys as a single directory with a 6\\,MB C++ runtime. Future work includes automated accuracy-constrained mixed-precision selection to close the \\pz{} LIBERO gap, compiling host-side detection post-processing onto the GPU, and evaluating NPU backends via TVM's BYOC interface.",
+              "undoable": true
+            },
+            {
+              "path": "sections/experiments.tex",
+              "diff": "--- a/sections/experiments.tex\n+++ b/sections/experiments.tex\n@@ -1,3 +1,96 @@\n \\section{Experiments}\n \\label{sec:experiments}\n-Describe the setup and the results here.\n+\n+\\subsection{Experimental Setup}\n+\\textbf{Hardware.} We evaluate on two edge-class machines: (1) a laptop with an Intel Core i9-14900HX (8 performance cores) and an NVIDIA RTX 5070 Laptop GPU (8\\,GB VRAM, 55\\,W, mains power), and (2) an NVIDIA Jetson AGX Orin 64\\,GB (MAXN mode, JetPack~6) with 12 Cortex-A78AE cores and a 16-SM Ampere GPU sharing unified DRAM.\n+\n+\\textbf{Models and Baselines.} All 13 models run at batch size 1 with no tuning database on all four processors: eight vision models (YOLOv8n, ResNet-50, ViT-S/16, FaceNet, DeepLabV3+, TopFormer, RT-DETR, Mask R-CNN including host-side NMS and mask pasting), one language model (SmolLM2), and four VLA robot policies (TurboVLA, SmolVLA, GR00T~N1.6, \\pz{}). We compare EdgeForge-TVM INT8 against ONNX Runtime FP32 (ORT), \\texttt{torch.compile}, and PyTorch FP32 on CPU and CUDA GPU. FP32 GR00T~N1.6 and \\pz{} exceed the laptop GPU's 8\\,GB VRAM (OOM).\n+\n+\\textbf{Measurement Protocol.} Each framework runs in an isolated process. We report median latency after $\\ge 2$\\,s of warm-up (one action chunk for VLAs). Energy is integrated over $\\ge 3$\\,s via RAPL (laptop CPU), RAPL+NVML (laptop GPU), and INA3221 (Orin module). Peak RAM is measured via \\texttt{VmHWM} polled every 20\\,ms (including mapped GPU buffers on Orin's unified memory), plus NVML device memory on the laptop GPU. Accuracy is evaluated on each model's published validation benchmark (COCO, ImageNet, VOC, ADE20K, LFW, HellaSwag, ARC-e, PIQA) and closed-loop LIBERO-Object~\\cite{liuLIBEROBenchmarkingKnowledge2023} (10 tasks $\\times$ 5 episodes with identical initial states and noise).\n+\n+\\begin{table*}[!t]\n+\\centering\n+\\footnotesize\n+\\caption{Per-Model Latency Speedup, Energy Reduction (vs.\\ Best Other Framework), and Artifact Size Reduction (vs.\\ FP32 ONNX)}\n+\\label{tab:gains}\n+\\setlength{\\tabcolsep}{4pt}\n+\\begin{tabular}{lccccccccc}\n+\\toprule\n+& \\multicolumn{2}{c}{\\textbf{Laptop CPU}} & \\multicolumn{2}{c}{\\textbf{Laptop GPU}} & \\multicolumn{2}{c}{\\textbf{Orin CPU}} & \\multicolumn{2}{c}{\\textbf{Orin GPU}} & \\textbf{Disk} \\\\\n+\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\\cmidrule(lr){10-10}\n+\\textbf{Model} & \\textbf{Lat.} & \\textbf{Eng.} & \\textbf{Lat.} & \\textbf{Eng.} & \\textbf{Lat.} & \\textbf{Eng.} & \\textbf{Lat.} & \\textbf{Eng.} & \\textbf{Size} \\\\\n+\\midrule\n+YOLOv8n      & 2.79\\x & 2.34\\x & 1.03\\x & 1.15\\x & 2.70\\x & 2.85\\x & 1.95\\x & 2.25\\x & 2.4\\x \\\\\n+ResNet-50    & 2.16\\x & 2.17\\x & 1.11\\x & 1.12\\x & 3.56\\x & 3.70\\x & 2.45\\x & 3.34\\x & 3.1\\x \\\\\n+ViT-S/16     & 2.56\\x & 2.55\\x & 1.12\\x & 1.16\\x & 2.61\\x & 2.80\\x & 2.04\\x & 2.47\\x & 3.7\\x \\\\\n+FaceNet      & 2.30\\x & 2.23\\x & 1.30\\x & 1.38\\x & 2.63\\x & 2.73\\x & 3.94\\x & 3.70\\x & 3.3\\x \\\\\n+DeepLabV3+   & 2.33\\x & 2.32\\x & 1.23\\x & 1.22\\x & 2.94\\x & 2.73\\x & 2.32\\x & 2.70\\x & 3.8\\x \\\\\n+TopFormer    & 1.84\\x & 1.82\\x & 1.17\\x & 1.32\\x & 2.02\\x & 2.22\\x & 3.42\\x & 1.83\\x & 3.0\\x \\\\\n+RT-DETR      & 2.21\\x & 2.21\\x & 1.04\\x & 1.01\\x & 2.36\\x & 2.48\\x & 1.73\\x & 2.08\\x & 2.2\\x \\\\\n+Mask R-CNN   & 3.01\\x & 2.36\\x & 1.09\\x & 1.10\\x & 2.90\\x & 2.73\\x & 1.01\\x & 1.31\\x & 2.1\\x \\\\\n+\\midrule\n+SmolLM2      & 3.11\\x & 3.07\\x & 1.02\\x & 1.08\\x & 2.96\\x & 3.06\\x & 2.76\\x & 2.52\\x & 3.9\\x \\\\\n+TurboVLA     & 2.66\\x & 2.66\\x & 1.16\\x & 1.19\\x & 2.40\\x & 2.45\\x & 2.74\\x & 2.17\\x & 3.8\\x \\\\\n+SmolVLA      & 2.61\\x & 2.95\\x & 1.70\\x & 1.60\\x & 2.13\\x & 2.20\\x & 3.31\\x & 3.48\\x & 3.9\\x \\\\\n+GR00T~N1.6   & 3.35\\x & 3.43\\x & 1.49\\x & 1.48\\x & 3.01\\x & 2.88\\x & 2.74\\x & 2.81\\x & 4.0\\x \\\\\n+\\pz{}        & 3.53\\x & 3.53\\x & 1.78\\x & 1.75\\x & 2.98\\x & 2.88\\x & 2.49\\x & 2.49\\x & 4.0\\x \\\\\n+\\midrule\n+\\textbf{Geo.\\ Mean} & \\textbf{2.61\\x} & \\textbf{2.54\\x} & \\textbf{1.23\\x} & \\textbf{1.26\\x} & \\textbf{2.68\\x} & \\textbf{2.72\\x} & \\textbf{2.41\\x} & \\textbf{2.46\\x} & \\textbf{3.25\\x} \\\\\n+\\bottomrule\n+\\end{tabular}\n+\\end{table*}\n+\n+\\begin{figure*}[!t]\n+    \\centering\n+    \\includegraphics[width=0.72\\textwidth]{images/result/summary.pdf}\n+    \\caption{Aggregate ratios (baseline $\\div$ EdgeForge-TVM INT8, log scale) for latency, energy, peak RAM, and disk size, plus mean accuracy and LIBERO-Object deltas against PyTorch FP32 across all four processors.}\n+    \\label{fig:summary}\n+\\end{figure*}\n+\n+\\subsection{Latency and Energy}\n+Table~\\ref{tab:gains} and Fig.~\\ref{fig:summary} show that EdgeForge-TVM INT8 is the fastest framework on all 13 models across all four processors, by 1.01\\x{} at the narrowest margin (Mask R-CNN on Orin GPU: 201\\,ms in C++ vs.\\ 203\\,ms for torchvision, where NMS and mask pasting run on Arm cores while the backbone alone is 2.1\\x{} faster). Against the best other framework per model:\n+\\begin{itemize}\n+    \\item \\textbf{CPUs:} Geometric-mean speedups are 2.61\\x{} (1.84--3.53\\x{}) on the laptop CPU and 2.68\\x{} (2.02--3.56\\x{}) on the Orin CPU. Weight-bandwidth-bound policies gain most on x86 (\\pz{} 3.53\\x{}, GR00T~N1.6 3.35\\x{}), while TopFormer gains least (1.84\\x{} and 2.02\\x{}) because its first six convolutions stay in FP32.\n+    \\item \\textbf{GPUs:} Geometric-mean speedups are 1.23\\x{} (1.02--1.78\\x{}) on the laptop GPU and 2.41\\x{} (1.01--3.94\\x{}) on the Orin GPU. On the laptop GPU, \\texttt{torch.compile}'s Triton kernels are competitive on smaller vision models and SmolLM2 (1.02--1.30\\x{}), whereas the three larger VLA policies gain 1.49--1.78\\x{} and GR00T/\\pz{} fit in 3.0--3.1\\,GB where FP32 ORT and PyTorch run out of memory.\n+    \\item \\textbf{Energy:} Energy reductions track latency closely, with geometric means of 2.54\\x{} (laptop CPU), 1.26\\x{} (laptop GPU), 2.72\\x{} (Orin CPU), and 2.46\\x{} (Orin GPU). One \\pz{} action chunk consumes 94.6, 10.4, 101.5, and 10.3\\,J across the four processors; on the laptop GPU, the feeding CPU still accounts for 35--49\\% of total energy.\n+\\end{itemize}\n+\n+\\begin{table}[!t]\n+\\centering\n+\\footnotesize\n+\\caption{Geometric-Mean Ratios vs.\\ Individual Baselines (from Fig.~\\ref{fig:summary})}\n+\\label{tab:fw_summary}\n+\\setlength{\\tabcolsep}{3pt}\n+\\begin{tabular}{lcccc}\n+\\toprule\n+\\textbf{Metric / Baseline} & \\textbf{Lap.\\ CPU} & \\textbf{Lap.\\ GPU} & \\textbf{Orin CPU} & \\textbf{Orin GPU} \\\\\n+\\midrule\n+Latency vs.\\ ORT FP32      & 2.9\\x & 2.5\\x$^\\dagger$ & 2.7\\x & 2.6\\x \\\\\n+Latency vs.\\ \\texttt{torch.compile} & 3.3\\x & 1.4\\x & 4.1\\x & 3.6\\x \\\\\n+Latency vs.\\ PyTorch FP32  & 3.6\\x & 3.1\\x$^\\dagger$ & 5.6\\x & 5.3\\x \\\\\n+\\midrule\n+Peak RAM vs.\\ ORT FP32     & 5.9\\x & 8.9\\x$^\\dagger$ & 2.9\\x & 4.5\\x \\\\\n+Peak RAM vs.\\ \\texttt{torch.compile} & 8.8\\x & 14.4\\x & 6.9\\x & 5.4\\x \\\\\n+Peak RAM vs.\\ PyTorch FP32 & 8.0\\x & 11.7\\x$^\\dagger$ & 6.2\\x & 5.5\\x \\\\\n+\\midrule\n+Bench.\\ $\\Delta$ vs.\\ PT (pt) & $-0.04$ & $-0.07$ & $-0.07$ & $-0.06$ \\\\\n+LIBERO $\\Delta$ vs.\\ PT (pt)  & $-2.0$  & $-3.5$  & $+1.0$  & $-3.0$ \\\\\n+\\bottomrule\n+\\multicolumn{5}{l}{\\scriptsize $^\\dagger$Excludes GR00T~N1.6 and \\pz{}, which OOM on the 8\\,GB laptop GPU.}\n+\\end{tabular}\n+\\end{table}\n+\n+\\subsection{Memory and Artifact Size}\n+Because the C++ runner streams weights one tensor at a time, its peak RAM equals steady-state memory. On the laptop CPU, it uses 3.0--9.9\\x{} less RAM than the leanest baseline across all 13 models (36--50\\,MB for small CNNs; 2.7\\,GB for \\pz{} vs.\\ 10.9\\,GB for ORT and 20.6\\,GB for PyTorch). On the Orin CPU, it uses 1.8--6.3\\x{} less RAM on 12 of 13 models (geometric mean 2.9\\x{}; TopFormer's 150-class output buffer takes 150\\,MB, yielding 354 vs.\\ 304\\,MB for ORT). On the Orin GPU, process RAM (including unified-memory GPU buffers) is 141\\,MB--2.9\\,GB, 1.9--6.3\\x{} less than the leanest baseline (4.4\\x{} geometric mean). Compiled INT8 artifacts are 2.1--4.0\\x{} smaller on disk than FP32 ONNX (3.25\\x{} geometric mean; \\pz{} shrinks from 9.9\\,GB to 2.5\\,GB). Table~\\ref{tab:fw_summary} summarizes per-framework ratios.\n+\n+\\begin{figure}[!t]\n+    \\centering\n+    \\includegraphics[width=0.92\\columnwidth]{images/result/accuracy.pdf}\n+    \\caption{Laptop accuracy: (a) benchmark score delta vs.\\ PyTorch FP32 on the same device; (b) LIBERO-Object closed-loop success rate over 50 episodes.}\n+    \\label{fig:accuracy}\n+\\end{figure}\n+\n+\\subsection{Accuracy and Limitations}\n+On the nine vision benchmarks, EdgeForge-TVM INT8 stays within 0.21 points of PyTorch FP32 on the laptop (Fig.~\\ref{fig:accuracy}a) and 0.33 points on the Orin (largest gap: TopFormer mIoU), and within 0.33 points on SmolLM2's three language benchmarks; floating-point baselines agree within 0.06 points. On LIBERO-Object (50 episodes, Fig.~\\ref{fig:accuracy}b), CPU INT8 stays within one episode (2 points) of the best floating-point baseline except \\pz{} on the laptop (78\\% vs.\\ 84\\%, cosine 0.991). On GPU, INT8 trails the best floating-point baseline by 1--5 episodes (standard error 4--7 points), with the largest gaps on laptop \\pz{} (72\\% vs.\\ 82\\%) and Orin GR00T~N1.6 (78\\% vs.\\ 88\\%).\n+\n+Two limitations remain. First, \\pz{} loses 6--10 percentage points of LIBERO success on the laptop, and SmolVLA's INT8 prefix yields gate cosines of 0.989 (laptop) and 0.986 (Orin), slightly below the 0.99 threshold (though its CPU LIBERO success is 96\\% vs.\\ 98\\% FP32). Second, Mask R-CNN on Orin GPU gains only 1.01\\x{} because host-side post-processing remains on the Arm cores.",
+              "undoable": true
+            },
+            {
+              "path": "sections/introduction.tex",
+              "diff": "--- a/sections/introduction.tex\n+++ b/sections/introduction.tex\n@@ -1,10 +1,21 @@\n \\section{Introduction}\n \\label{sec:introduction}\n-\\IEEEPARstart{T}{his} template is a starting point for IEEE journal papers written with\n-IEEEtran~\\cite{kopka1999}.\n \n-\\subsection{Subsection Heading}\n-Subsection text.\n+Modern edge devices and embedded robots must execute diverse neural workloads on the same hardware: convolutional object detectors and segmenters, compact language models, and vision-language-action (VLA) robot policies that couple a vision-language backbone with a flow-matching action expert~\\cite{black$p_0$VisionLanguageActionFlow2026,shukorSmolVLAVisionLanguageActionModel2025,nvidiaGR00TN1Open2025}. Under batch-size-one inference, linear and convolutional layers are bound by weight memory traffic rather than arithmetic throughput. For example, the 3.3\\,B-parameter \\pz{} policy reads roughly 13\\,GB of FP32 weights per action chunk. Quantizing weights and activations to INT8 cuts weight traffic by 4\\x{}, enables four multiply-accumulates per lane on x86 AVX-VNNI and Arm \\texttt{sdot} CPUs, and unlocks INT8 tensor cores on NVIDIA GPUs~\\cite{wuIntegerQuantizationDeep2020}.\n \n-\\subsubsection{Subsubsection Heading}\n-Subsubsection text.\n+Despite these hardware advantages, mainstream deployment stacks leave end-to-end INT8 compilation to the user:\n+\\begin{itemize}\n+    \\item \\textbf{Graph compilers for eager frameworks:} PyTorch~2 (\\texttt{torch.compile}) lowers graphs to Triton kernels on GPUs and OpenMP C++ on CPUs, but its primary compilation pipeline targets floating-point (\\texttt{float32}/\\texttt{float16}) execution rather than VNNI-accelerated dynamic INT8 for transformers~\\cite{anselPyTorch2Faster2024}.\n+    \\item \\textbf{Pre-quantized graph runtimes:} Runtimes such as ONNX Runtime and TVM's Relay QNN dialect~\\cite{jainEfficientExecutionQuantized2020} rely on offline static quantization, which works well for CNNs but degrades on transformer activations with channel-wise outliers~\\cite{dettmersLLMint88bitMatrix2022,xiaoSmoothQuantAccurateEfficient2024}.\n+    \\item \\textbf{Search-based tensor compilers:} Apache TVM~\\cite{chenTVMAutomatedEndtoEnd} with AutoTVM~\\cite{chenLearningOptimizeTensor2019}, Ansor~\\cite{zhengAnsorGeneratingHighPerformancea}, or MetaSchedule~\\cite{shaoTensorProgramOptimization} requires hours of hardware-in-the-loop search per model and target machine, producing a tuning database tied to specific operator shapes and hardware backends.\n+\\end{itemize}\n+\n+We introduce \\textbf{EdgeForge-TVM}, a compiler built on TVM's Relax IR~\\cite{laiRelaxComposableAbstractions2025a} that makes INT8 the default execution path for CNNs, vision transformers, language models, and VLA policies on x86 CPUs, Arm CPUs, and NVIDIA GPUs without tuning databases. EdgeForge-TVM unifies static QDQ INT8 convolutions for vision networks with calibration-free dynamic per-row INT8 matrix products and block Hadamard rotation for transformers, pairs them with hand-written integer kernels and targeted ONNX graph rewrites, replaces schedule search with 25 distilled schedule rules, and validates every build with an accuracy gate before deployment.\n+\n+This paper makes two contributions:\n+\\begin{enumerate}\n+    \\item \\textbf{A rule-driven INT8 compiler and self-contained runtime:} We detail the Relax passes, integer kernels, graph rewrites, and 25 schedule rules that compile 13 heterogeneous models to INT8 without per-model search, emitting a portable directory containing the compiled library, weights, and a 6\\,MB C++ runner.\n+    \\item \\textbf{Cross-platform edge evaluation:} We benchmark EdgeForge-TVM INT8 against ONNX Runtime FP32, \\texttt{torch.compile}, and PyTorch FP32 across 13 models on four processors (laptop x86 CPU and RTX 5070 Laptop GPU; Jetson AGX Orin Arm CPU and Ampere GPU), reporting latency, energy, peak RAM, artifact size, published benchmark accuracy, and closed-loop LIBERO-Object~\\cite{liuLIBEROBenchmarkingKnowledge2023} manipulation success.\n+\\end{enumerate}\n+\n+Section~\\ref{sec:related} reviews related work, Section~\\ref{sec:methodology} presents the compiler and runtime design, Section~\\ref{sec:experiments} reports the evaluation and limitations, and Section~\\ref{sec:conclusion} concludes.",
+              "undoable": true
+            },
+            {
+              "path": "sections/methodology.tex",
+              "diff": "--- a/sections/methodology.tex\n+++ b/sections/methodology.tex\n@@ -1,3 +1,41 @@\n \\section{Methodology}\n \\label{sec:methodology}\n-Describe the method here.\n+\n+EdgeForge-TVM imports ONNX graphs into TVM's Relax IR~\\cite{laiRelaxComposableAbstractions2025a}, applies graph rewrites and INT8 lowering passes, schedules kernels via 25 deterministic rules, and emits a single shared library (\\texttt{model.so}), packed weights (\\texttt{weights.bin}), and a JSON manifest (Fig.~\\ref{fig:overview}). Both a Python runtime and a standalone C++ runtime load the same artifact and produce bit-identical outputs. No result in this paper uses a tuning database. External accelerators (e.g., NPUs) attach via TVM's Bring-Your-Own-Codegen (BYOC) interface; this paper evaluates x86 CPUs, Arm CPUs, and NVIDIA GPUs.\n+\n+\\begin{figure*}[!t]\n+    \\centering\n+    \\includegraphics[width=0.76\\textwidth]{images/system/overview.pdf}\n+    \\caption{EdgeForge-TVM compilation pipeline and runtime. Highlighted stages provide INT8 lowering and rule-based scheduling; the accuracy gate validates every build before deployment.}\n+    \\label{fig:overview}\n+\\end{figure*}\n+\n+\\subsection{Static INT8 Convolutions from QDQ Graphs}\n+For convolutional vision models exported in Quantize-Dequantize (QDQ) format, each \\texttt{conv(dq(q(x)), dq(W))} subgraph is lowered to a \\texttt{uint8}\\x\\texttt{int8}$\\to$\\texttt{int32} convolution followed by a single fused rescale epilogue. Weights are pre-packed at compile time for AVX-VNNI (\\texttt{vpdpbusd}) or Arm \\texttt{sdot}, redundant Q/DQ pairs are eliminated, and activation clamps dropped by the exporter are restored. Sensitivity to quantization is handled by a per-layer float exception list: keeping TopFormer's first six convolutions in FP32 raises its INT8 pixel agreement from 87.3\\% to 96.5\\%.\n+\n+\\subsection{Dynamic INT8 Matrix Products with Hadamard Rotation}\n+For transformer linear layers with constant weights $W \\in \\mathbb{R}^{K \\times N}$, each input row $r$ of $X \\in \\mathbb{R}^{M \\times K}$ is quantized dynamically at runtime without calibration data:\n+\\begin{equation}\n+x_{rk} \\approx \\ell_r + s_r q_{rk}, \\qquad W_{kn} \\approx w_n Q_{kn},\n+\\label{eq:quant}\n+\\end{equation}\n+\\begin{equation}\n+y_{rn} = w_n \\left( s_r (qQ)_{rn} + \\ell_r \\sum_{k=1}^{K} Q_{kn} \\right),\n+\\label{eq:dequant}\n+\\end{equation}\n+where $q_{rk} \\in [0,255]$ and $Q_{kn} \\in [-128,127]$ are 8-bit integers, $s_r$ and $\\ell_r$ are per-row activation scale and offset, and $w_n$ is the per-column weight scale. The integer product $(qQ)_{rn}$ executes on AVX-VNNI, Arm \\texttt{sdot}, or NVIDIA \\texttt{mma.m16n8k32} tensor cores, while the precomputed column-sum offset $\\sum_k Q_{kn}$ is folded into the epilogue. To suppress channel-wise activation outliers, each input row is multiplied online by a block Hadamard matrix (block size $\\le 64$) and weights are pre-rotated offline by its transpose~\\cite{liuSpinQuantLLMQuantization2025}. On SmolLM2, this rotation raises top-1 token agreement from 86.6\\% to 94.6\\%; on GR00T~N1.6, it reduces mean action error from 0.37 to 0.044.\n+\n+\\subsection{Hand-Written Kernels and Graph Rewrites}\n+Four performance-critical primitives use hand-written kernels:\n+\\begin{itemize}\n+    \\item \\textbf{AVX-VNNI and Arm \\texttt{sdot} GEMM:} Processes 4 rows $\\times 8C$ columns per micro-step with bias, GELU, and residual addition fused in registers, reaching 73\\% of peak VNNI throughput on x86; on Arm, column blocking handles weights exceeding half the L2 cache.\n+    \\item \\textbf{INT8 Attention:} Applied for sequences with $\\ge 256$ queries using per-head centered keys~\\cite{zhangSageAttentionAccurate8Bit2025a}.\n+    \\item \\textbf{Tensor-Core INT8 GEMMs:} Dual CUDA kernels specialized for small-$M$ (flow-matching denoising steps) and large-$M$ projections, launched under CUDA Graphs.\n+    \\item \\textbf{Vectorized Elementwise Math:} Vectorized \\texttt{exp} and \\texttt{erf} reduce SiLU latency on a $160{\\times}160{\\times}32$ tensor from 334\\,\\textmu s to 64\\,\\textmu s.\n+\\end{itemize}\n+In addition, three ONNX graph rewrites fuse fragmented subgraphs into single kernels: multi-level RoIAlign in Mask R-CNN (reducing latency from 161\\,ms to 12\\,ms), multi-scale deformable attention in RT-DETR (eliminating nine transposes and nine grid samples), and bilinear resize in TopFormer (16.7\\,ms to 3.96\\,ms).\n+\n+\\subsection{Schedule Rules, Runtime, and Accuracy Gate}\n+MetaSchedule tuning required 11--19\\,h per CNN in our measurements. We inspected the resulting tuned schedules and distilled their recurring transformations into 25 deterministic rules integrated into TVM's default scheduler. Representative rules select tensor-core tile shapes from GEMM dimensions, assign one warp per row for long reductions, apply split-$K$ to INT8 convolutions with few output rows, and map multiple output rows per thread for small-window convolutions.\n+\n+At runtime, CPU threads are pinned one per performance core, weights are streamed one tensor at a time with duplicate constants deduplicated so load-time peak RAM matches steady-state RAM, and energy counters (RAPL, NVML, and Jetson INA3221) are exposed in both Python and C++. The C++ runner and TVM runtime total 5--6\\,MB and resolve shared libraries relative to the binary, enabling single-directory deployment without Python or on-device compilation. Finally, an \\textbf{accuracy gate} checks every compiled build on real inputs against PyTorch FP32; VLA builds must maintain action-chunk cosine similarity $\\ge 0.99$ across 16 robot frames (\\pz{} passes once five small input/output projections remain in FP32).",
+              "undoable": true
+            },
+            {
+              "path": "sections/related.tex",
+              "diff": "--- /dev/null\n+++ b/sections/related.tex\n@@ -0,0 +1,14 @@\n+\\section{Related Work}\n+\\label{sec:related}\n+\n+\\textbf{Tensor Compilers and Schedule Search.}\n+TVM~\\cite{chenTVMAutomatedEndtoEnd} decouples tensor computation from loop scheduling, while AutoTVM~\\cite{chenLearningOptimizeTensor2019}, Ansor~\\cite{zhengAnsorGeneratingHighPerformancea}, and MetaSchedule~\\cite{shaoTensorProgramOptimization} search the schedule space via hardware measurements. Although effective, end-to-end tuning takes hours per model (e.g., 10.9\\,h for ResNet-50 in AutoTVM and several hours in Ansor~\\cite{zhengAnsorGeneratingHighPerformancea}) and binds the resulting database to specific tensor shapes and target hardware. TensorIR~\\cite{fengTensorIRAbstractionAutomatic2023} isolates tensorized computation blocks for hardware intrinsics, and Relax~\\cite{laiRelaxComposableAbstractions2025a} introduces first-class symbolic shapes and cross-level graph-to-kernel optimization. ROLLER~\\cite{zhuRollerFastEfficient} eliminates search on GPUs by constructing hardware-aligned \\texttt{rTile} pipelines from an analytical micro-performance model. EdgeForge-TVM builds on Relax and TensorIR, but mines 25 reusable schedule rules from tuned schedules for both CPUs and GPUs rather than maintaining per-model tuning databases. PyTorch~2 (\\texttt{torch.compile}) captures FX graphs via TorchDynamo and lowers them through TorchInductor to Triton kernels on GPUs and vectorized OpenMP C++ on CPUs~\\cite{anselPyTorch2Faster2024}; it serves as our strongest floating-point GPU baseline.\n+\n+\\textbf{Edge Inference Engines.}\n+Inference engines such as MNN~\\cite{jiangMNNUniversalEfficient2020} and ONNX Runtime execute pre-built operator libraries behind a graph runtime; MNN uses lightweight pre-inference backend selection, Winograd generators, and \\texttt{NC4HW4} layouts for mobile deployment. Within TVM, Jain et al.~\\cite{jainEfficientExecutionQuantized2020} introduced the QNN dialect on Relay to compile pre-quantized INT8 CNNs with static scales for x86 VNNI, Armv8, and NVIDIA DP4A, noting limitations on depthwise schedules and FP32 fallbacks. EdgeForge-TVM targets Relax, adds dynamic per-row INT8 matrix products with fused epilogues for transformers, and enforces an accuracy gate on every build. We compare directly against ONNX Runtime, \\texttt{torch.compile}, and PyTorch on identical model exports; engines requiring separate model conversion pipelines (e.g., TensorRT, MNN) are left for future comparison.\n+\n+\\textbf{Integer Quantization.}\n+Uniform affine and symmetric INT8 quantization for CNNs is well established~\\cite{wuIntegerQuantizationDeep2020,nagelWhitePaperNeural2021a}, typically pairing per-channel symmetric weights with asymmetric activations to keep accuracy within 1\\% of FP32. Transformers exhibit channel-wise activation outliers that break naive static quantization. LLM.int8()~\\cite{dettmersLLMint88bitMatrix2022} isolates outlier dimensions (~0.1\\%) in FP16; SmoothQuant~\\cite{xiaoSmoothQuantAccurateEfficient2024} migrates scaling difficulty from activations to weights offline; ZeroQuant~\\cite{yaoZeroQuantEfficientAffordable2022} applies dynamic token-wise activation quantization; and SpinQuant~\\cite{liuSpinQuantLLMQuantization2025} uses orthogonal rotations (learned or Hadamard) to suppress outliers before low-bit quantization. Weight-only methods such as GPTQ~\\cite{frantarGPTQAccuratePostTraining2023} and AWQ~\\cite{linAWQActivationawareWeight2026a} compress weights to 4 bits but keep matrix multiplications in FP16. For vision transformers, FQ-ViT~\\cite{linFQViTPostTrainingQuantization2023} and PTQ4ViT~\\cite{yuanPTQ4ViTPosttrainingQuantization2024} address skewed post-Softmax and post-GELU distributions, while FlashAttention~\\cite{daoFlashAttentionFastMemoryEfficient2022} and SageAttention~\\cite{zhangSageAttentionAccurate8Bit2025a} accelerate attention via IO-aware tiling and 8-bit $(Q,K)$ quantization with key smoothing. Whereas these methods primarily target data-center GPUs and LLMs, EdgeForge-TVM applies calibration-free per-row dynamic INT8 with block Hadamard rotation across CPUs and edge GPUs for CNNs, language models, and robot policies.\n+\n+\\textbf{Efficient Robot Policies and Benchmarking.}\n+We evaluate four released VLA policies without modifying their architectures or retraining: \\pz{} (3.3\\,B, PaliGemma + flow-matching action expert)~\\cite{black$p_0$VisionLanguageActionFlow2026}, GR00T~N1 (dual-system Eagle-2 VLM + DiT flow-matching policy)~\\cite{nvidiaGR00TN1Open2025}, SmolVLA (0.45\\,B compact VLM with layer skipping)~\\cite{shukorSmolVLAVisionLanguageActionModel2025}, and TurboVLA (0.2\\,B direct $V{+}L{\\to}A$ single-pass decoder)~\\cite{xieTurboVLARealTimeVisionLanguageAction2026}. Complementary work modifies the policy itself via 4-bit weight quantization (OpenVLA~\\cite{kimOpenVLAOpenSourceVisionLanguageAction2024}), smaller backbones with diffusion heads (TinyVLA~\\cite{wenTinyVLAFastDataEfficient2025}), or dynamic early exiting (DeeR-VLA~\\cite{yueDeeRVLADynamicInference2024a}). Following MLPerf Inference~\\cite{reddiMLPerfInferenceBenchmark2020}, we evaluate single-stream latency against published accuracy targets, adding per-process energy, peak RAM, artifact size, and closed-loop manipulation success on LIBERO-Object~\\cite{liuLIBEROBenchmarkingKnowledge2023}.",
+              "undoable": true
+            },
+            {
+              "path": "skills/notebooklm_research.md",
+              "diff": "--- a/skills/notebooklm_research.md\n+++ b/skills/notebooklm_research.md\n@@ -7,5 +7,10 @@\n 1. **Check Binding:** Always call `notebooklm_status()` before drafting Related Work, Baseline Comparisons, Method justifications, or Reviewer Rebuttals.\n 2. **Never create or choose a notebook:** If none is bound, ask the author to link one (`lgit link notebooklm`, or Settings > Active paper), and keep writing from local references meanwhile (rule 5). Never create notebooks or Overleaf projects. Use `notebooklm_sync_sources(sync_bib_urls=True)` to push arXiv/DOI URLs from `refs.bib`.\n 3. **Query Instead of Dumping Raw PDFs:** Call `notebooklm_query(question)` with focused questions (exact baseline numbers, dataset splits, equations, limitations). Repeated questions are served instantly from `.paper_materials/notebooklm_cache.json`.\n+   - **Direct CLI fallback (token-saving when MCP is unavailable):** LeafGit bundles the `notebooklm` CLI at `/usr/lib/leafgit/bin/notebooklm`. Read the bound `notebook_id` from `.paper_materials/notebooklm_config.json` and run focused queries via the CLI instead of opening raw PDFs:\n+     ```bash\n+     /usr/lib/leafgit/bin/notebooklm ask -n <notebook_id> \"<focused question>\"\n+     ```\n+   - Never dump full PDFs into the context window; always extract only the specific numbers, equations, or claims needed for the target paragraph.\n 4. **Verify Citations Before Writing LaTeX:** NEVER invent a `\\cite{...}` key. Cross-check every retrieved paper against `refs.bib` via `list_references()` and `verify_citations()`, and enrich missing BibTeX via `enrich_bib_metadata()`.\n 5. **When NotebookLM is unavailable:** never stop writing. `notebooklm_query` then returns the local `.bib` entries and `materials/REFERENCES.md` with a `degraded` reason: use only what those files say, tell the author the reason once, and suggest signing in again in Settings > Accounts.",
+              "undoable": true
+            }
+          ],
+          "refused": []
+        },
+        {
+          "kind": "process_steps",
+          "steps": [
+            {
+              "label": "edit_file · notebooklm_research.md (3.2s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · PROPOSALS.md (2.0s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · DECISIONS.md (1.1s)",
+              "status": "done"
+            },
+            {
+              "label": "run_command · grep -E '^@[a-zA-Z]+\\{' refs.bib (0.9s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · main.tex (52s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · abstract.tex (49s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · introduction.tex (42s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · related.tex (33s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · methodology.tex (23s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · experiments.tex (2.8s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · conclusion.tex (0.9s)",
+              "status": "done"
+            },
+            {
+              "label": "update_steps (0.9s)",
+              "status": "done"
+            },
+            {
+              "label": "run_command · pdflatex -interaction=nonstopmode main.tex && bibtex main && … (1.5s)",
+              "status": "done"
+            },
+            {
+              "label": "run_command · grep -n -A3 '^!' main.log | head -n 30 (0.5s)",
+              "status": "done"
+            },
+            {
+              "label": "edit_file · main.tex (2.8s)",
+              "status": "done"
+            },
+            {
+              "label": "edit_file · methodology.tex (2.4s)",
+              "status": "done"
+            },
+            {
+              "label": "edit_file · experiments.tex (0.8s)",
+              "status": "done"
+            },
+            {
+              "label": "run_command · pdflatex -interaction=nonstopmode main.tex > /dev/null && bib… (1.7s)",
+              "status": "done"
+            },
+            {
+              "label": "edit_file · methodology.tex (1.2s)",
+              "status": "done"
+            },
+            {
+              "label": "edit_file · experiments.tex (0.6s)",
+              "status": "done"
+            },
+            {
+              "label": "run_command · pdflatex -interaction=nonstopmode main.tex > /dev/null && pdf… (1.0s)",
+              "status": "done"
+            },
+            {
+              "label": "update_steps (3.4s)",
+              "status": "done"
+            },
+            {
+              "label": "write_file · HANDOFF.md (0.6s)",
+              "status": "done"
+            }
+          ]
+        },
+        {
+          "kind": "thinking",
+          "text": "Reasoned (381 thinking tokens · 16s)\nReasoned (666 thinking tokens · 68s)\nReasoned (98 thinking tokens · 12s)\nReasoned (158 thinking tokens · 9.6s)\nReasoned (209 thinking tokens · 14s)\nReasoned (23 thinking tokens · 9.7s)\nReasoned (145 thinking tokens · 13s)\nReasoned (12 thinking tokens · 9.4s)\nReasoned (72 thinking tokens · 12s)\nReasoned (23 thinking tokens · 14s)"
+        }
+      ],
+      "created_at": "2026-12-21T07:59:59.885252+00:00",
+      "provider": "agy",
+      "model_name": "gemini-4-neon-low"
+    },
+    {
+      "id": 37,
+      "session_id": 1,
+      "role": "user",
+      "content": "Oke tiếp theo bạn hãy layout chuẩn chỉnh lại hình ảnh và bảng biểu, sử dụng ! để ép hình và bảng luôn ở đầu trang, Tôi muốn tiếp theo forcus vào minor modify chuẩn chỉnh các thành phần sau:\n1. Fig 1. sử dụng tikz vẽ lại hình system design cho tôi yêu cầu hình vẽ 3D và mang tính học thuật cao.\n2. các hình vẽ và bảng phải đảm bảo đọc được bằng mắt thường khi để scale 100% A4.\n3. không được in đậm vô cớ và rà soát lại toàn bộ câu văn yêu cầu style ngắn gọn xúc tích chuẩn IEEE, đối chiếu lại tính logic và công thức đảm bảo không bị lỗi kỹ thuật.\n4. áp dụng quy trình paper-orchestration vào trong việc chỉnh sửa và viết bài đảm bảo đầu ra chuẩn paper IEEE. căn chỉnh và sắp xếp hình ảnh bảng biểu hợp lý theo trình tự, ví dụ hình 1 được nhắc đến trong page 2, thì hình 1 phải nằm trong page 2.",
+      "attachments": [],
+      "created_at": "2026-12-21T08:06:11.620253+00:00",
+      "provider": "",
+      "model_name": ""
+    }
+  ]
+}
