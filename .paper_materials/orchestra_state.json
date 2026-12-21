@@ -132,27 +132,9 @@
       "caption": "Accuracy on benchmarks and LIBERO-Object.",
       "source_script": null,
       "added_at": "2026-12-18T16:54:21.049208+00:00"
-    },
-    {
-      "path": "images/result/tradeoff.pdf",
-      "caption": "Accuracy vs. latency Pareto trade-off on laptop CPU and GPU across six representative models.",
-      "source_script": null,
-      "added_at": "2026-12-21T08:16:28.306100+00:00"
-    },
-    {
-      "path": "images/result/qualitative.pdf",
-      "caption": "Qualitative INT8 inference outputs across vision and language validation benchmarks.",
-      "source_script": null,
-      "added_at": "2026-12-21T08:16:28.328849+00:00"
-    },
-    {
-      "path": "images/result/policies.pdf",
-      "caption": "Closed-loop LIBERO-Object manipulation rollouts for four VLA policies compiled to INT8.",
-      "source_script": null,
-      "added_at": "2026-12-21T08:16:28.358632+00:00"
     }
   ],
   "review_history": [],
   "last_good_checkpoint": null,
-  "updated_at": "2026-12-21T08:16:28.358685+00:00"
+  "updated_at": "2026-12-18T17:09:32.216907+00:00"
 }
