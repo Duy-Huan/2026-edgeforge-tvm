@@ -1,3 +1,4 @@
 \section{Conclusion}
 \label{sec:conclusion}
-The conclusion goes here.
+
+This paper presented EdgeForge-TVM, a compiler that makes INT8 the default for vision models, a language model, and robot policies on edge CPUs and GPUs. A small set of rules distilled from tuned schedules replaced per-model search for the $13$ evaluated models: every build outperformed the fastest unquantized baseline on all four processors. The benefit was largest where weight traffic or missing integer kernels dominated and smallest on the laptop GPU, where compiled floating-point kernels are already efficient. Benchmark scores were nearly unchanged, but \pz{} recorded lower closed-loop success on the laptop despite passing the action-similarity gate. Future work will select mixed precision under closed-loop constraints, compare against quantized and FP16 baselines, and evaluate the rules on held-out models.

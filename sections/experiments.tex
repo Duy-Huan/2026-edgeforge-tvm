@@ -1,3 +1,129 @@
 \section{Experiments}
 \label{sec:experiments}
-Describe the setup and the results here.
+
+\subsection{Experimental Setup}
+\textit{Hardware.} We evaluate two edge-class platforms: ($1$) a laptop with an Intel Core i9-14900HX ($8$ performance cores) and an NVIDIA RTX 5070 Laptop GPU ($8$\,GB VRAM, $55$\,W, mains power), and ($2$) an NVIDIA Jetson AGX Orin $64$\,GB (MAXN, JetPack~6) with $12$ Cortex-A78AE cores and a $16$-SM Ampere GPU sharing unified DRAM.
+
+\textit{Models and Baselines.} The same $13$ models run at batch size $1$ on all four processors. Eight are vision models: YOLOv8n, ResNet-50, ViT-S/16, FaceNet, DeepLabV3+, TopFormer, RT-DETR, and Mask R-CNN, the last including non-maximum suppression (NMS) and mask pasting. The others are the language model SmolLM2 and four VLA policies: TurboVLA, SmolVLA, GR00T~N1.6, and \pz{}. The baselines are ONNX Runtime FP32 (ORT), \texttt{torch.compile}, and PyTorch FP32, each on CPU and CUDA GPU. On the laptop GPU, GR00T~N1.6 and \pz{} run out of memory (OOM) in FP32 under ORT and PyTorch. Their gains in Table~\ref{tab:gains} therefore use \texttt{torch.compile} alone, and the ORT and PyTorch aggregates in Table~\ref{tab:fw_summary} cover the other $11$ models. For these two policies, \texttt{torch.compile} occupies about $6$--$7$\,GB of GPU memory, less than their FP32 weights, so it does not hold the full FP32 model on the device. Their PyTorch success rates in Fig.~\ref{fig:accuracy}b serve only as accuracy references.
+% TODO(author, REVIEW-AGENT-001-C1): name the exact torch.compile precision and the PyTorch LIBERO configuration
+% (88% and 80% in Fig. 2b) for GR00T N1.6 and pi0 on the laptop GPU; neither is recorded in the repository.
+
+\textit{Measurement Protocol.} Each framework runs in its own process. We report the median latency after at least $2$\,s of warm-up; for VLA policies, one run is one action chunk. Energy is integrated over at least $3$\,s from the RAPL counters of the laptop CPU, with the NVML counters added for laptop GPU runs, and from the INA3221 sensors of the whole Orin module. Peak RAM is the maximum resident set (\texttt{VmHWM}, polled every $20$\,ms). On the Orin, this value includes GPU buffers because the GPU shares the DRAM. Accuracy is measured on the full validation set of each model's published benchmark. VLA policies are evaluated in closed loop on LIBERO-Object~\cite{liu2023libero} with $10$ tasks of $5$ episodes each ($N=50$), using identical initial states and noise for every framework.
+
+\subsection{Latency and Energy}
+Table~\ref{tab:gains} compares EdgeForge-TVM INT8 with the best baseline of each cell. EdgeForge-TVM attains the lowest latency for all $13$ models on all four processors, although the margin depends strongly on the processor.
+
+On CPUs, the geometric-mean speedup is $2.61\times$ on the laptop and $2.68\times$ on the Orin. INT8 reduces weight traffic by a factor of four, and the VNNI and \texttt{sdot} instructions perform four multiply-accumulates per lane. The two largest policies, whose latency is bound by weight traffic, consequently gain the most on the laptop: $3.53\times$ for \pz{} and $3.35\times$ for GR00T~N1.6. TopFormer gains the least on both CPUs because its first six convolutions remain in FP32.
+
+On GPUs, the geometric-mean speedup is $1.23\times$ on the laptop and $2.41\times$ on the Orin. The Triton kernels of \texttt{torch.compile} are a strong baseline on the laptop GPU, where the gain on the vision models, SmolLM2, and TurboVLA is limited to $1.02$--$1.30\times$. The three larger policies gain $1.49$--$1.78\times$, and the INT8 builds of GR00T~N1.6 and \pz{} occupy only $3.0$--$3.1$\,GB of GPU memory. Without these two models, for which only one baseline runs, the laptop-GPU mean is $1.17\times$. The narrowest margin is $1.01\times$, for Mask R-CNN on the Orin GPU ($201$\,ms vs.\ $203$\,ms for torchvision). EdgeForge-TVM executes NMS and mask pasting on the Arm cores, whereas torchvision executes them on the GPU. These host-side steps offset the backbone, which alone is $2.1\times$ faster.
+
+Energy gains follow the latency gains on average, with geometric means between $1.26\times$ on the laptop GPU and $2.72\times$ on the Orin CPU. Individual models deviate from this trend: TopFormer on the Orin GPU is $3.42\times$ faster but consumes only $1.83\times$ less energy. One \pz{} action chunk consumes $94.6$\,J on the laptop CPU and $10.4$\,J on the laptop GPU, compared with $101.5$\,J and $10.3$\,J on the Orin. On the laptop GPU, the host CPU still accounts for $35$--$49\%$ of the energy.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.94\textwidth]{images/result/accuracy.pdf}
+    \caption{Accuracy on the laptop. (a) Difference in benchmark score from PyTorch FP32 on the same device; filled markers denote the CPU and open markers the GPU. (b) Closed-loop LIBERO-Object success rate over $50$ episodes; solid bars denote the CPU and hatched bars the GPU. INT8 benchmark scores stay within $0.33$ points of FP32, whereas closed-loop success drops most for \pz{}.}
+    \label{fig:accuracy}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{threeparttable}
+\caption{Geometric-Mean Gains of EdgeForge-TVM INT8 over Each Baseline and Mean Accuracy Differences}
+\label{tab:fw_summary}
+\setlength{\tabcolsep}{3.5pt}
+\sisetup{retain-explicit-plus=true, table-align-text-after=false}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}ll
+  S[table-format=+1.2]S[table-format=+2.2]S[table-format=+1.2]S[table-format=+1.2]@{}}
+\toprule
+& & \multicolumn{2}{c}{Laptop} & \multicolumn{2}{c}{Orin} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Metric & Baseline & {CPU} & {GPU} & {CPU} & {GPU} \\
+\midrule
+Latency ($\times$) $\uparrow$ & ORT & 2.9 & 2.5{$^\dagger$} & 2.7 & 2.6 \\
+ & \texttt{torch.compile} & 3.3 & 1.4 & 4.1 & 3.6 \\
+ & PyTorch & 3.6 & 3.1{$^\dagger$} & 5.6 & 5.3 \\
+\midrule
+RAM ($\times$) $\uparrow$ & ORT & 5.9 & 8.9{$^\dagger$} & 2.9 & 4.5 \\
+ & \texttt{torch.compile} & 8.8 & 14.4 & 6.9 & 5.4 \\
+ & PyTorch & 8.0 & 11.7{$^\dagger$} & 6.2 & 5.5 \\
+\midrule
+Bench.\ $\Delta$ (pt) $\uparrow$ & PyTorch & -0.04 & -0.07 & -0.07 & -0.06 \\
+LIBERO $\Delta$ (pt) $\uparrow$ & PyTorch & -2.0 & -3.5 & +1.0 & -3.0 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[$\dagger$] Excludes GR00T~N1.6 and \pz{} (OOM on the $8$\,GB laptop GPU).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Memory and Artifact Size}
+The C++ runner holds little more than the weights and activations in memory, so its footprint scales with the INT8 model size. On the laptop CPU, it requires $3.0$--$9.9\times$ less RAM than the leanest baseline. \pz{} occupies $2.7$\,GB, compared with $10.9$\,GB for ORT and $20.6$\,GB for PyTorch, and small CNNs occupy $36$--$50$\,MB. On the Orin CPU, the reduction is $1.8$--$6.3\times$ for $12$ of the $13$ models. TopFormer is the exception ($354$\,MB vs.\ $304$\,MB for ORT) because its $150$-class output buffer alone occupies $150$\,MB. On the Orin GPU, the runner uses $1.9$--$6.3\times$ less RAM than the leanest baseline for every model. Table~\ref{tab:fw_summary} reports the gains over each baseline individually.
+
+On the laptop GPU, EdgeForge-TVM also uses the least device memory for $12$ of the $13$ models; for Mask R-CNN, \texttt{torch.compile} uses $60$\,MB less.
+
+Across the four processors, INT8 artifacts are $2.0$--$4.0\times$ smaller than FP32 ONNX files, and the largest policies approach the ideal factor of four. The artifact of \pz{}, for instance, shrinks from $9.9$\,GB to $2.5$\,GB.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.80\textwidth,height=0.43\textheight,keepaspectratio]{images/result/qualitative.pdf}
+    \caption{Qualitative outputs of EdgeForge-TVM INT8 CPU builds on validation inputs: object detection (a, b) and instance segmentation (c) on COCO, semantic segmentation on VOC (d) and ADE20K (e), ImageNet top-$3$ classification (f, g), LFW face verification cosine score (h), and HellaSwag completion selected by SmolLM2 (i).}
+    \label{fig:qualitative}
+\end{figure*}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.80\textwidth,height=0.42\textheight,keepaspectratio]{images/result/policies.pdf}
+    \caption{One recorded closed-loop LIBERO-Object episode for each of TurboVLA, SmolVLA, GR00T~N1.6, and \pz{}, executed by EdgeForge-TVM INT8 builds on the laptop CPU. Frames show the scene camera at five simulated timestamps ($20$\,Hz control); all four episodes succeed.}
+    \label{fig:policies}
+\end{figure*}
+
+\subsection{Accuracy and Limitations}
+\label{sec:accuracy}
+On the published benchmarks, INT8 remains close to FP32. The nine vision metrics stay within $0.21$ points of PyTorch FP32 on the laptop (Fig.~\ref{fig:accuracy}a) and within $0.33$ points on the Orin, where TopFormer exhibits the largest gap. The three language metrics of SmolLM2 also stay within $0.33$ points. For reference, the floating-point frameworks agree within $0.06$ points on the vision metrics.
+
+Closed-loop control is more sensitive to quantization. On both CPUs, INT8 stays within one episode ($2$ points) of the best floating-point baseline, except for \pz{} on the laptop ($78\%$ vs.\ $84\%$). On the GPUs, INT8 trails the best floating-point baseline by one to five episodes. The largest gaps are $72\%$ vs.\ $82\%$ for \pz{} on the laptop (Fig.~\ref{fig:accuracy}b) and $78\%$ vs.\ $88\%$ for GR00T~N1.6 on the Orin. With $50$ episodes per build, even these $10$-point gaps carry an approximate $95\%$ interval of $\pm 15$--$16$ points. Pooled over the four policies and four processors, INT8 succeeds in $706$ of $800$ episodes ($88.3\%$) and PyTorch in $721$ ($90.1\%$). The difference of $-1.9$ points has an approximate $95\%$ interval of $-4.9$ to $+1.2$ points. These intervals treat episodes as independent and ignore pairing and task clustering, so they establish neither a loss nor equivalence.
+
+Passing the accuracy gate does not guarantee equal closed-loop success. GR00T~N1.6 and \pz{} pass on both machines, yet six of their eight builds trail the best floating-point baseline, by $2$--$10$ points. On the laptop, \pz{} loses $6$--$10$ points at a cosine similarity of $0.991$. Conversely, SmolVLA fails the gate because its INT8 prefix yields $0.989$ on the laptop and $0.986$ on the Orin, but it attains $96\%$ success on the laptop CPU, versus $98\%$ in FP32. We report SmolVLA for diagnosis, not as an accepted build. The gate frames on the laptop also come from LIBERO, so the gate is not independent of the evaluation suite.
+
+Three further limitations remain. First, host-side post-processing limits Mask R-CNN on the Orin GPU. Second, no baseline is quantized, and the comparison omits TensorRT and matched FP16 or BF16 builds, so the gains combine INT8 and compiler effects. Third, we compare the schedule rules neither with stock TVM nor with MetaSchedule at equal precision, and we do not test them on held-out models. The results show that the rules suffice for the $13$ evaluated models, not that they match tuned schedules or generalize.
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{threeparttable}
+\caption{Measured Effect of Individual EdgeForge-TVM Components}
+\label{tab:components}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}ll
+  S[table-format=3.2]S[table-format=2.3]@{}}
+\toprule
+Component & Metric & {Without} & {With} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Fidelity to FP32}} \\
+Rotation, SmolLM2 & Token agr.\ (\%) $\uparrow$ & 86.6 & 94.6 \\
+Rotation, GR00T~N1.6 & Action error $\downarrow$ & 0.37 & 0.044 \\
+FP32 layers, TopFormer & Pixel agr.\ (\%) $\uparrow$ & 87.3 & 96.5 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Operator latency}} \\
+RoIAlign, Mask R-CNN & Time (ms) $\downarrow$ & 161 & 12 \\
+Resize, TopFormer & Time (ms) $\downarrow$ & 16.7 & 3.96 \\
+Vectorized SiLU$^\dagger$ & Time (\textmu s) $\downarrow$ & 334 & 64 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[$\dagger$] On a $160{\times}160{\times}32$ tensor.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Component Effects}
+\label{sec:components}
+Table~\ref{tab:components} isolates individual components. The Hadamard rotation raises SmolLM2 token agreement by $8.0$ percentage points and reduces the GR00T~N1.6 action error by a factor of $8.4$, which suggests that activation outliers cause much of the error of unrotated per-row quantization. Among the operators, the RoIAlign rewrite yields the largest reduction, $13.4\times$, because it replaces many small ONNX nodes with one kernel. These values describe single operators or fidelity metrics; they do not decompose the end-to-end speedups in Table~\ref{tab:gains}.
+
+\subsection{Qualitative Inference and Closed-Loop Rollouts}
+Figure~\ref{fig:qualitative} shows one validation output per non-VLA model. The INT8 CPU builds localize the main objects (a--e) and return the correct class, identity match, and sentence ending (f--i). Figure~\ref{fig:policies} adds one successful closed-loop episode per VLA policy. Section~\ref{sec:accuracy} reports the aggregate results.

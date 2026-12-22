@@ -1,43 +1,57 @@
-% Based on bare_jrnl.tex V1.4b (2015/08/26) by Michael Shell, http://www.michaelshell.org/,
-% distributed under the LaTeX Project Public License 1.3 (http://www.latex-project.org/).
-% Modified by LeafGit: split into sections/, bibliography moved to refs.bib.
-\documentclass[journal]{IEEEtran}
+\documentclass[conference]{IEEEtran}
 \usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{03C0}{$\pi$}
+\DeclareUnicodeCharacter{2080}{$_0$}
+\usepackage[T1]{fontenc}
 \usepackage{cite}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[flushleft]{threeparttable}
+\usepackage{microtype}
+\usepackage{flushend}
+\usepackage{placeins}
 \usepackage{url}
-\usepackage{orcidlink}
+\usepackage[hidelinks]{hyperref}
 
-\title{EdgeForge-TVM: One TVM-based Compiler for Edge Inference of CNNs, Language Models and Robot Policies on Edge CPUs and GPUs}
-
-% \author{Duc Hung Vo, Duy-Huan Nguyen\orcidlink{0009-0002-5000-7123}.%
-% \thanks{Duc Hung Vo: VinRobotics, Formerly: Renesas Electronics Corporation.}}
-
-\author{
-    Duc Hung Vo, Duy-Huan Nguyen*\orcidlink{0009-0002-5000-7123} \\
-    \textit{Department of Computer and Communications Engineering, HCMC University of Technology and Education, Vietnam.} \\
-    *Corresponding author: huan2931@gmail.com
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.07}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\renewcommand{\IEEEbibitemsep}{0pt}
+\let\oldthebibliography\thebibliography
+\renewcommand\thebibliography[1]{%
+  \oldthebibliography{#1}%
+  \setlength{\parskip}{0pt}%
+  \setlength{\itemsep}{0pt plus 0.2ex}%
 }
+
+\newcommand{\x}{$\times$}
+\newcommand{\pz}{$\pi_0$}
+
+\title{EdgeForge-TVM: One TVM-based Compiler for Edge Inference of CNNs, Language Models, and Robot Policies on Edge CPUs and GPUs}
+
+\author{\IEEEauthorblockN{Anonymous Authors}
+\IEEEauthorblockA{Double-Blind Submission}}
 
 \begin{document}
 \maketitle
 
 \input{sections/abstract}
-\IEEEpeerreviewmaketitle
-
 \input{sections/introduction}
+\input{sections/related}
 \input{sections/methodology}
 \input{sections/experiments}
 \input{sections/conclusion}
 
-\appendices
-\input{sections/appendix}
-\input{sections/acknowledgment}
-
+\FloatBarrier
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
-\input{sections/biographies}
 \end{document}
