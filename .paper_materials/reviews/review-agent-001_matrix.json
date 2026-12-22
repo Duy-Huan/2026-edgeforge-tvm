@@ -1,0 +1,54 @@
+{
+  "review_file": "review-agent-001.md",
+  "updated_at": "2026-12-21T09:59:03.052799+00:00",
+  "rows": [
+    {
+      "item_id": "REVIEW-AGENT-001-C1",
+      "reviewer_id": "REVIEW-AGENT-001",
+      "reviewer_comment": "Which exact engine and precision produced each laptop-GPU latency ratio and LIBERO reference for GR00T N1.6 and \u03c0\u2080, and how were OOMs handled in each aggregate? How do the main results change against matched ORT QDQ and optimized TensorRT FP16/BF16 baselines?",
+      "severity": "Major",
+      "action_type": "experiment_needed",
+      "target_location": "TBD",
+      "response_plan": "Verify experimental logs in .paper_materials/02_experimental_logs/ first.",
+      "status": "needs_experiment",
+      "linked_edit_id": "",
+      "experiment_spec": "Add experimental evidence addressing: Which exact engine and precision produced each laptop-GPU latency ratio and LIBERO reference for GR00T N1.6 and \u03c0\u2080, and how were OOMs handled in each aggregate? How do the main results change against matched ORT QDQ and optimized TensorRT FP16/BF16 baselines?",
+      "experiment_evidence": "",
+      "rebuttal_response": "",
+      "linked_file": "TBD",
+      "linked_diff_excerpt": "",
+      "linked_baseline_sha": "",
+      "experiment_baseline": ""
+    },
+    {
+      "item_id": "REVIEW-AGENT-001-C2",
+      "reviewer_id": "REVIEW-AGENT-001",
+      "reviewer_comment": "Which models and targets were used to derive the 25 rules, and on genuinely held-out workloads how do their compilation time and same-precision latency compare with stock TVM and MetaSchedule? Which gains remain when the graph rewrites and runtime are held fixed?",
+      "severity": "Major",
+      "action_type": "experiment_needed",
+      "target_location": "TBD",
+      "response_plan": "Verify experimental logs in .paper_materials/02_experimental_logs/ first.",
+      "status": "needs_experiment",
+      "linked_edit_id": "",
+      "experiment_spec": "Add experimental evidence addressing: Which models and targets were used to derive the 25 rules, and on genuinely held-out workloads how do their compilation time and same-precision latency compare with stock TVM and MetaSchedule? Which gains remain when the graph rewrites and runtime are held fixed?",
+      "experiment_evidence": "",
+      "rebuttal_response": "",
+      "experiment_baseline": ""
+    },
+    {
+      "item_id": "REVIEW-AGENT-001-C3",
+      "reviewer_id": "REVIEW-AGENT-001",
+      "reviewer_comment": "Is the 0.99 cosine gate a hard acceptance criterion, and which reported builds failed it or required FP32 exceptions? Were the gate inputs and exception-selection data disjoint from the final evaluation, and what do the paired rollout outcomes show about how often a passing build still loses task success?",
+      "severity": "Minor",
+      "action_type": "rebuttal_only",
+      "target_location": "TBD",
+      "response_plan": "Locate exact LaTeX span and apply hard-locked scoped edit.",
+      "status": "pending",
+      "linked_edit_id": "",
+      "experiment_spec": "",
+      "experiment_evidence": "",
+      "rebuttal_response": ""
+    }
+  ],
+  "markdown_table": "| Reviewer comment | Severity | File/line to change | Response |\n|---|---|---|---|\n| Which exact engine and precision produced each laptop-GPU latency ratio and LIBERO reference for GR00T N1.6 and \u03c0\u2080, and how were OOMs handled in each aggregate? How do the main results change against matched ORT QDQ and optimized TensorRT FP16/BF16 baselines? | Major | `TBD` | Verify experimental logs in .paper_materials/02_experimental_logs/ first. |\n| Which models and targets were used to derive the 25 rules, and on genuinely held-out workloads how do their compilation time and same-precision latency compare with stock TVM and MetaSchedule? Which gains remain when the graph rewrites and runtime are held fixed? | Major | `TBD` | Verify experimental logs in .paper_materials/02_experimental_logs/ first. |\n| Is the 0.99 cosine gate a hard acceptance criterion, and which reported builds failed it or required FP32 exceptions? Were the gate inputs and exception-selection data disjoint from the final evaluation, and what do the paired rollout outcomes show about how often a passing build still loses task success? | Minor | `TBD` | Locate exact LaTeX span and apply hard-locked scoped edit. |"
+}
