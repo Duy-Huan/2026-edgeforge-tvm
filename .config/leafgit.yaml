@@ -5,8 +5,8 @@ engine: pdflatex
 language: en
 protect_main_branch: true
 overleaf:
-  id: ''
-  title: ''
+  id: 6b2a7caf286293f5d5e6665f
+  title: 2026-edgeforge-tvm
 notebooklm:
   id: 77934dd5-1b2b-4974-9a4a-6a7daeea701c
   title: 2026-edgeforge-tvm
