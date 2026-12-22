@@ -4,7 +4,7 @@
 EdgeForge-TVM fixes quantization and scheduling decisions at compile time, so that a build requires neither schedule search nor on-device tuning. As Fig.~\ref{fig:overview} illustrates, the compiler imports an ONNX model into TVM's Relax IR~\cite{lai2025relax}, lowers it to INT8, and schedules the resulting kernels with deterministic rules. Each build comprises a shared library (\texttt{model.so}), packed weights (\texttt{weights.bin}), and a manifest. The Python and C++ runtimes load the same artifact and produce bit-identical outputs. Accelerators such as NPUs can connect through TVM's Bring-Your-Own-Codegen (BYOC) interface, but this paper evaluates only x86 CPUs, Arm CPUs, and NVIDIA GPUs.
 
 \subsection{Static INT8 Convolutions from QDQ Graphs}
-Convolutional vision models tolerate static scales, so EdgeForge-TVM accepts them in Quantize-Dequantize (QDQ) form. Each \texttt{conv(dq(q(x)), dq(W))} subgraph lowers to a \texttt{uint8}$\times$\texttt{int8}$\to$\texttt{int32} convolution with one fused rescale epilogue. The compiler packs weights offline for AVX-VNNI (\texttt{vpdpbusd}) or Arm \texttt{sdot} and removes the remaining Q/DQ pairs. It also restores the activation clamps that the quantizer drops. Layers that INT8 degrades can remain in FP32, which trades speed for fidelity. TopFormer keeps its first six convolutions in FP32 for this reason (Table~\ref{tab:components}).
+Convolutional vision models tolerate static scales, so EdgeForge-TVM accepts them in Quantize-Dequantize (QDQ) form. Each \texttt{conv(dq(q(x)), dq(W))} subgraph lowers to a \texttt{uint8}$\times$\texttt{int8}$\to$\texttt{int32} convolution with one fused rescale epilogue. The compiler packs weights offline for AVX-VNNI (\texttt{vpdpbusd}) or Arm \texttt{sdot} and removes the remaining Q/DQ pairs. It also restores the activation clamps that the quantizer drops. Layers that INT8 degrades can remain in FP32, which trades speed for fidelity. TopFormer keeps its first six convolutions in FP32 for this reason (Section~\ref{sec:components}).
 
 \subsection{Dynamic INT8 Matrix Products with Hadamard Rotation}
 Transformer activations contain channel-wise outliers that a single static scale represents poorly. EdgeForge-TVM therefore quantizes each activation row at runtime and first rotates the row to spread its outliers~\cite{liu2025spinquant}. Consider a linear layer $\mathbf{Y} = \mathbf{X}\mathbf{W}$ with activations $\mathbf{X} \in \mathbb{R}^{M \times K}$ and constant weights $\mathbf{W} \in \mathbb{R}^{K \times N}$. Let $\mathbf{H} \in \mathbb{R}^{K \times K}$ be an orthogonal block Hadamard matrix ($\mathbf{H}\mathbf{H}^\top = \mathbf{I}_K$, block size $\le 64$). The compiler applies $\mathbf{H}$ online to the activations, $\tilde{\mathbf{X}} = \mathbf{X}\mathbf{H}$, and offline to the weights, $\tilde{\mathbf{W}} = \mathbf{H}^\top\mathbf{W}$, which preserves $\mathbf{Y} = \tilde{\mathbf{X}}\tilde{\mathbf{W}}$ before quantization. The rotated activations are quantized per row and the rotated weights per column:
@@ -17,10 +17,10 @@ where $q_{rk}$ and $p_{kn}$ are $8$-bit integers, $s_r$ and $\ell_r$ are the sca
 y_{rn} \approx c_n \left( s_r \sum_{k=1}^{K} q_{rk}\, p_{kn} + \ell_r \sum_{k=1}^{K} p_{kn} \right).
 \label{eq:dequant}
 \end{equation}
-The first sum in (\ref{eq:dequant}) is an integer matrix product that executes on AVX-VNNI, Arm \texttt{sdot}, or NVIDIA \texttt{mma.m16n8k32} tensor cores. The second sum depends only on the weights and is applied in the epilogue. Because $s_r$ and $\ell_r$ are computed at runtime, the scheme requires no calibration data, unlike the static QDQ path. Table~\ref{tab:components} quantifies the effect of the rotation on SmolLM2 and GR00T~N1.6.
+The first sum in (\ref{eq:dequant}) is an integer matrix product that executes on AVX-VNNI, Arm \texttt{sdot}, or NVIDIA \texttt{mma.m16n8k32} tensor cores. The second sum depends only on the weights and is applied in the epilogue. Because $s_r$ and $\ell_r$ are computed at runtime, the scheme requires no calibration data, unlike the static QDQ path. Section~\ref{sec:components} quantifies the effect of the rotation on SmolLM2.
 
 \subsection{Hand-Written Kernels and Graph Rewrites}
-Matrix products dominate transformer inference, so EdgeForge-TVM lowers them to hand-written general matrix multiplication (GEMM) kernels instead of generated loops. The AVX-VNNI kernel computes four rows per step and applies the bias, GELU, and residual addition while the results remain in registers. This fusion avoids additional passes over memory, and the kernel attains $73\%$ of peak VNNI throughput. The Arm \texttt{sdot} kernel additionally blocks columns when the weights exceed half the L2 cache. On GPUs, two tensor-core kernels run under CUDA Graphs: one for products with few rows, as in denoising steps, and one for products with many rows.
+Matrix products dominate transformer inference, so EdgeForge-TVM lowers them to hand-written general matrix multiplication (GEMM) kernels instead of generated loops. The AVX-VNNI kernel computes four rows per step and applies the bias, GELU, and residual addition while the results remain in registers. This fusion avoids additional passes over memory. The Arm \texttt{sdot} kernel additionally blocks columns when the weights exceed half the L2 cache. On GPUs, two tensor-core kernels run under CUDA Graphs: one for products with few rows, as in denoising steps, and one for products with many rows.
 
 Two further kernels address the remaining transformer and activation costs. INT8 attention applies to layers with at least $256$ queries and centers the keys per head, following the key smoothing of SageAttention~\cite{zhang2025sageattention}. Vectorized \texttt{exp} and \texttt{erf} accelerate activation functions such as SiLU and GELU.
 
@@ -58,16 +58,18 @@ Mask R-CNN   & 3.01 & 2.36 & 1.09 & 1.10 & 2.90 & 2.73 & 1.01 & 1.31 & 2.1 \\
 \midrule
 SmolLM2      & 3.11 & 3.07 & 1.02 & 1.08 & 2.96 & 3.06 & 2.76 & 2.52 & 3.9 \\
 TurboVLA     & 2.66 & 2.66 & 1.16 & 1.19 & 2.40 & 2.45 & 2.74 & 2.17 & 3.8 \\
-SmolVLA      & 2.61 & 2.95 & 1.70 & 1.60 & 2.13 & 2.20 & 3.31 & 3.48 & 3.9 \\
 GR00T~N1.6   & 3.35 & 3.43 & 1.49 & 1.48 & 3.01 & 2.88 & 2.74 & 2.81 & 4.0 \\
 \pz{}        & 3.53 & 3.53 & 1.78 & 1.75 & 2.98 & 2.88 & 2.49 & 2.49 & 4.0 \\
 \midrule
-\textbf{Geo.\ Mean} & \bfseries 2.61 & \bfseries 2.54 & \bfseries 1.23 & \bfseries 1.26 & \bfseries 2.68 & \bfseries 2.72 & \bfseries 2.41 & \bfseries 2.46 & \bfseries 3.2 \\
+\textbf{Geo.\ Mean} & \bfseries 2.61 & \bfseries 2.51 & \bfseries 1.20 & \bfseries 1.23 & \bfseries 2.73 & \bfseries 2.77 & \bfseries 2.34 & \bfseries 2.39 & \bfseries 3.2 \\
+\midrule
+SmolVLA$^\ddagger$ & 2.61 & 2.95 & 1.70 & 1.60 & 2.13 & 2.20 & 3.31 & 3.48 & 3.9 \\
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item Baselines: best of ONNX Runtime FP32, \texttt{torch.compile}, and PyTorch FP32 per cell; FP32 ONNX file for Size (laptop CPU build). Bold: geometric mean.
+\item Baselines: best of ONNX Runtime FP32, \texttt{torch.compile}, and PyTorch FP32 per cell; FP32 ONNX file for Size (laptop CPU build).
+\item[$\ddagger$] Diagnostic build that fails the accuracy gate; excluded from the geometric mean (bold) over the other $12$ models.
 \end{tablenotes}
 \end{threeparttable}
 \end{table*}

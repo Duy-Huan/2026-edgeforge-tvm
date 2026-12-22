@@ -59,6 +59,37 @@ Numbers are copied from `others/raw_outputs/draft_from_claude.tex`; items marked
 - Graph rewrites: Mask R-CNN RoIAlign 161 -> 12 ms; TopFormer bilinear resize 16.7 -> 3.96 ms; RT-DETR deformable attention loses nine transposes and nine grid samples.
 - Rules: MetaSchedule took 11-19 h per CNN; 25 rules replace it.
 
+## Supplement read from `images/result/` (added 2026-12-22)
+"~" marks values read off a log axis (approximate; do not quote as measurements). Other values are printed in the image.
+
+- Whole-model EdgeForge-TVM INT8 latency (`latency`, `orin_latency`):
+
+| Model | Laptop CPU | Laptop GPU | Orin CPU | Orin GPU |
+|---|---|---|---|---|
+| Mask R-CNN | ~360 ms | ~48 ms | ~1,190 ms | 201 ms (draft text) |
+| TopFormer | ~9 ms | ~11 ms | ~21 ms | ~13 ms |
+
+- Two models outside the paper's 13 appear in the Orin plots (gain over the best other framework, `orin_latency`, `orin_energy`):
+
+| Model | Latency CPU | Latency GPU | Energy CPU | Energy GPU |
+|---|---|---|---|---|
+| DeepLabV3 | 2.87x | 2.58x | 2.52x | 2.61x |
+| GPT-2 | 2.10x | 2.18x | 2.07x | 2.11x |
+
+- Rollouts, simulated time of the last frame, all marked success, same instruction per policy on both machines. The Orin image does not say whether the CPU or the GPU ran the policy.
+
+| Machine (image) | TurboVLA | SmolVLA | GR00T N1.6 | pi0 |
+|---|---|---|---|---|
+| Laptop CPU (`policies`) | 6.5 s | 6.2 s | 7.7 s | 5.8 s |
+| Orin (`policies_orin`) | 7.0 s | 6.2 s | 7.2 s | 5.8 s |
+
+- `qualitative_gpu` vs `qualitative` (CPU), same inputs: ResNet-50 44% on both; ViT-S/16 top-1 76% vs 75%; FaceNet cosine 0.76 on both; SmolLM2 picks the same ending; RT-DETR person 0.95 on both, skis 0.85 vs 0.84. Mask R-CNN differs slightly: the CPU image shows a "cup" label that the GPU image does not.
+
+### Not recorded (author to supply)
+Searched: the result images, the text files of the repo, and the original draft (`git show 957d48f:others/raw_outputs/draft_from_claude.tex`, lines 195-222).
+- Device of the operator timings (RoIAlign 161 -> 12 ms, resize 16.7 -> 3.96 ms, SiLU 334 -> 64 us): ____. The whole-model latencies above do not identify it, since 12 ms and 3.96 ms fit within every processor's total.
+- Definition of the GR00T "action error" (0.37 -> 0.044; e.g. relative L2, MAE, or 1 - cosine), and its reference and sample count: ____.
+
 ## Figures available in `images/`
 | File | Content | Suggested use |
 |---|---|---|
