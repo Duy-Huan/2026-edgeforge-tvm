@@ -1,0 +1,237 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+
+% Standard Apache TVM (Slate Blue)
+\definecolor{tvmFront}{HTML}{EEF3F8}
+\definecolor{tvmTop}{HTML}{D9E4F0}
+\definecolor{tvmSide}{HTML}{BDCDE0}
+\definecolor{tvmEdge}{HTML}{2B4C7E}
+
+% EdgeForge-TVM Contributions (Warm Amber)
+\definecolor{oursFront}{HTML}{FDF1E4}
+\definecolor{oursTop}{HTML}{F7DBBA}
+\definecolor{oursSide}{HTML}{E5B986}
+\definecolor{oursEdge}{HTML}{B45309}
+
+% Accuracy Gate (Teal)
+\definecolor{gateFront}{HTML}{E7F5F2}
+\definecolor{gateTop}{HTML}{C6E7E1}
+\definecolor{gateSide}{HTML}{9DD2C9}
+\definecolor{gateEdge}{HTML}{0F766E}
+
+% Bypassed / Target Chips (Neutral Gray)
+\definecolor{chipFront}{HTML}{F4F6F8}
+\definecolor{chipTop}{HTML}{E4E8EE}
+\definecolor{chipSide}{HTML}{CED4DE}
+\definecolor{chipEdge}{HTML}{4A5568}
+\definecolor{bypassBg}{HTML}{F5F6F8}
+\definecolor{bypassEdge}{HTML}{94A3B8}
+
+\definecolor{inkDark}{HTML}{1A202C}
+\definecolor{inkMuted}{HTML}{3D4852}
+
+\begin{document}
+\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    pipeArrow/.style={->, line width=1.25pt, color=inkDark, shorten >=2pt, shorten <=2pt},
+    gateArrow/.style={->, line width=1.05pt, color=gateEdge, densely dashed, rounded corners=3pt}
+]
+
+% Geometry constants
+\def\dx{0.20}
+\def\dy{0.16}
+\def\boxH{3.10}
+\def\gap{0.56}
+
+% Stage widths
+\def\wOne{2.45}
+\def\wTwo{3.55}
+\def\wThree{3.45}
+\def\wFour{2.45}
+\def\wFive{2.80}
+
+% X coordinates
+\pgfmathsetmacro{\xOne}{0}
+\pgfmathsetmacro{\xTwo}{\xOne+\wOne+\gap}
+\pgfmathsetmacro{\xThree}{\xTwo+\wTwo+\gap}
+\pgfmathsetmacro{\xFour}{\xThree+\wThree+\gap}
+\pgfmathsetmacro{\xFive}{\xFour+\wFour+\gap}
+
+% Helper: 3D prism block
+\newcommand{\prism}[9]{%
+  \fill[black!10] (#1+0.07, #2-0.07) -- (#1+#3+0.07, #2-0.07) -- (#1+#3+\dx+0.07, #2+\dy-0.07) -- (#1+#3+\dx+0.07, #2+#4+\dy-0.07) -- (#1+\dx+0.07, #2+#4+\dy-0.07) -- (#1+0.07, #2+#4-0.07) -- cycle;
+  \filldraw[fill=#6, draw=#8, line width=0.75pt, line join=round]
+    (#1, #2+#4) -- (#1+\dx, #2+#4+\dy) -- (#1+#3+\dx, #2+#4+\dy) -- (#1+#3, #2+#4) -- cycle;
+  \filldraw[fill=#7, draw=#8, line width=0.75pt, line join=round]
+    (#1+#3, #2) -- (#1+#3+\dx, #2+\dy) -- (#1+#3+\dx, #2+#4+\dy) -- (#1+#3, #2+#4) -- cycle;
+  \filldraw[fill=#5, draw=#8, line width=0.95pt, line join=round]
+    (#1, #2) rectangle (#1+#3, #2+#4);
+  \coordinate (#9-west) at (#1, #2+0.5*#4);
+  \coordinate (#9-east) at (#1+#3+\dx, #2+0.5*#4);
+  \coordinate (#9-south) at (#1+0.5*#3, #2);
+  \coordinate (#9-north) at (#1+0.5*#3+0.5*\dx, #2+#4+\dy);
+}
+
+% ==================== TOP LEGEND ====================
+\def\legY{3.62}
+\filldraw[fill=tvmFront, draw=tvmEdge, line width=0.7pt] (0.0, \legY) rectangle (0.35, \legY+0.24);
+\node[anchor=west, font=\scriptsize\bfseries, text=inkDark] at (0.42, \legY+0.12) {Standard Apache TVM};
+
+\filldraw[fill=oursFront, draw=oursEdge, line width=0.7pt] (3.70, \legY) rectangle (4.05, \legY+0.24);
+\node[anchor=west, font=\scriptsize\bfseries, text=oursEdge] at (4.12, \legY+0.12) {EdgeForge-TVM Compiler Contributions};
+
+\filldraw[fill=gateFront, draw=gateEdge, line width=0.7pt] (9.75, \legY) rectangle (10.10, \legY+0.24);
+\node[anchor=west, font=\scriptsize\bfseries, text=gateEdge] at (10.17, \legY+0.12) {Validation Gate};
+
+\filldraw[fill=bypassBg, draw=bypassEdge, densely dashed, line width=0.7pt] (12.80, \legY) rectangle (13.15, \legY+0.24);
+\node[anchor=west, font=\scriptsize, text=inkMuted] at (13.22, \legY+0.12) {Bypassed TVM Search};
+
+% ==================== STAGE 1: ONNX -> Relax IR ====================
+\prism{\xOne}{0}{\wOne}{\boxH}{tvmFront}{tvmTop}{tvmSide}{tvmEdge}{s1}
+\node[anchor=north, font=\scriptsize\bfseries, text=tvmEdge] at (\xOne+0.5*\wOne, \boxH-0.12) {1. ONNX Frontend};
+\draw[tvmEdge!35, line width=0.5pt] (\xOne+0.18, \boxH-0.48) -- (\xOne+\wOne-0.18, \boxH-0.48);
+\node[align=center, text width=2.25cm, text=inkMuted, font=\scriptsize] at (\xOne+0.5*\wOne, 1.30) {
+  CNNs, ViT, detectors,\\
+  LMs, VLA policies\\
+  (FP32 / INT8 QDQ)\\[5pt]
+  \textbf{\color{tvmEdge}$\downarrow$ Import to Relax IR}
+};
+
+% ==================== STAGE 2: Relax Passes ====================
+\prism{\xTwo}{0}{\wTwo}{\boxH}{oursFront}{oursTop}{oursSide}{oursEdge}{s2}
+\node[anchor=north, font=\scriptsize\bfseries, text=oursEdge] at (\xTwo+0.5*\wTwo, \boxH-0.12) {2. Relax Graph Passes};
+\draw[oursEdge!40, line width=0.5pt] (\xTwo+0.18, \boxH-0.48) -- (\xTwo+\wTwo-0.18, \boxH-0.48);
+\filldraw[fill=white!88!oursFront, draw=oursEdge!55, rounded corners=2pt, line width=0.55pt]
+  (\xTwo+0.16, 1.56) rectangle (\xTwo+\wTwo-0.16, 2.48);
+\node[align=center, text width=3.12cm, font=\fontsize{6.5}{7.7}\selectfont, text=inkDark] at (\xTwo+0.5*\wTwo, 2.02) {
+  \textbf{ONNX Graph Rewrites}\\
+  \color{inkMuted}RoIAlign, deformable attn,\\
+  resize, restored clamps
+};
+\filldraw[fill=white!88!oursFront, draw=oursEdge!55, rounded corners=2pt, line width=0.55pt]
+  (\xTwo+0.16, 0.16) rectangle (\xTwo+\wTwo-0.16, 1.42);
+\node[align=center, text width=3.12cm, font=\fontsize{6.5}{7.7}\selectfont, text=inkDark] at (\xTwo+0.5*\wTwo, 0.79) {
+  \textbf{Default INT8 Lowering}\\
+  \color{inkMuted}Static QDQ convs (\texttt{u8}$\times$\texttt{i8});\\
+  Dynamic per-row INT8 +\\
+  block Hadamard ($\tilde{\mathbf{X}}{=}\mathbf{X}\mathbf{H}$)
+};
+
+% ==================== STAGE 3: TensorIR Scheduling ====================
+\prism{\xThree}{0}{\wThree}{\boxH}{oursFront}{oursTop}{oursSide}{oursEdge}{s3}
+\node[anchor=north, font=\scriptsize\bfseries, text=oursEdge] at (\xThree+0.5*\wThree, \boxH-0.12) {3. TensorIR Scheduling};
+\draw[oursEdge!40, line width=0.5pt] (\xThree+0.18, \boxH-0.48) -- (\xThree+\wThree-0.18, \boxH-0.48);
+\filldraw[fill=white!88!oursFront, draw=oursEdge!55, rounded corners=2pt, line width=0.55pt]
+  (\xThree+0.16, 1.52) rectangle (\xThree+\wThree-0.16, 2.48);
+\node[align=center, text width=3.05cm, font=\fontsize{6.5}{7.7}\selectfont, text=inkDark] at (\xThree+0.5*\wThree, 2.00) {
+  \textbf{25 Schedule Rules}\\
+  \color{inkMuted}Shape-driven tiles, split-$K$,\\
+  warp reductions (no DB)
+};
+\filldraw[fill=white!88!oursFront, draw=oursEdge!55, rounded corners=2pt, line width=0.55pt]
+  (\xThree+0.16, 0.16) rectangle (\xThree+\wThree-0.16, 1.38);
+\node[align=center, text width=3.05cm, font=\fontsize{6.5}{7.7}\selectfont, text=inkDark] at (\xThree+0.5*\wThree, 0.77) {
+  \textbf{Hand-Written Kernels}\\
+  \color{inkMuted}AVX-VNNI \& \texttt{sdot} GEMM,\\
+  Tensor-Core GEMM, INT8 attn
+};
+
+% ==================== STAGE 4: TVM Codegen ====================
+\prism{\xFour}{0}{\wFour}{\boxH}{tvmFront}{tvmTop}{tvmSide}{tvmEdge}{s4}
+\node[anchor=north, font=\scriptsize\bfseries, text=tvmEdge] at (\xFour+0.5*\wFour, \boxH-0.12) {4. TVM Codegen};
+\draw[tvmEdge!35, line width=0.5pt] (\xFour+0.18, \boxH-0.48) -- (\xFour+\wFour-0.18, \boxH-0.48);
+\node[align=center, text width=2.25cm, text=inkMuted, font=\scriptsize] at (\xFour+0.5*\wFour, 1.30) {
+  LLVM (x86 / Arm)\\[4pt]
+  CUDA \& CUDA Graphs\\[4pt]
+  BYOC Plugin (NPU)\\[5pt]
+  \textbf{\color{tvmEdge}$\downarrow$ Emit Binary}
+};
+
+% ==================== STAGE 5: Portable Runtime ====================
+\prism{\xFive}{0}{\wFive}{\boxH}{oursFront}{oursTop}{oursSide}{oursEdge}{s5}
+\node[anchor=north, font=\scriptsize\bfseries, text=oursEdge] at (\xFive+0.5*\wFive, \boxH-0.12) {5. Portable Runtime};
+\draw[oursEdge!40, line width=0.5pt] (\xFive+0.18, \boxH-0.48) -- (\xFive+\wFive-0.18, \boxH-0.48);
+\node[align=center, text width=2.60cm, text=inkMuted, font=\scriptsize] at (\xFive+0.5*\wFive, 1.30) {
+  \texttt{model.so}, \texttt{weights.bin},\\
+  manifest ($1$ directory)\\[4pt]
+  $6$\,MB C++ \& Python\\
+  (bit-identical, streamed\\
+  weights, pinned cores)
+};
+
+% Forward pipeline arrows
+\draw[pipeArrow] (s1-east) -- (s2-west);
+\draw[pipeArrow] (s2-east) -- (s3-west);
+\draw[pipeArrow] (s3-east) -- (s4-west);
+\draw[pipeArrow] (s4-east) -- (s5-west);
+
+% ==================== MIDDLE-BOTTOM: BYPASSED SEARCH & ACCURACY GATE ====================
+\def\byY{-1.62}
+\def\byH{0.88}
+\filldraw[fill=bypassBg, draw=bypassEdge, densely dashed, line width=0.8pt, rounded corners=2pt]
+  (\xOne, \byY) rectangle (\xOne+\wOne+0.25, \byY+\byH);
+\node[align=center, text width=2.55cm, font=\fontsize{6.5}{7.7}\selectfont, text=inkMuted] at (\xOne+0.5*\wOne+0.125, \byY+0.44) {
+  \textbf{Bypassed TVM Search}\\
+  MetaSchedule / Ansor\\
+  ($11$--$19$\,h/CNN, DB)
+};
+
+% Clean routed arrow from Bypassed Search -> Stage 3 (well below Stage 2, above Gate)
+\draw[->, densely dotted, line width=0.95pt, color=oursEdge, rounded corners=3pt]
+  (\xOne+0.5*\wOne+0.125, \byY+\byH) -- (\xOne+0.5*\wOne+0.125, -0.38) -- (\xThree+0.5*\wThree, -0.38) -- (\xThree+0.5*\wThree, 0);
+\node[anchor=west, fill=white, inner sep=1.2pt, font=\fontsize{6.3}{7.3}\selectfont, text=oursEdge]
+  at (\xThree+0.5*\wThree+0.12, -0.22) {replaced by rules};
+
+% Accuracy Gate (3D Teal)
+\pgfmathsetmacro{\gx}{\xTwo+0.25}
+\pgfmathsetmacro{\gw}{\xFive+\wFive-\gx}
+\def\gy{-1.62}
+\def\gh{0.88}
+
+\prism{\gx}{\gy}{\gw}{\gh}{gateFront}{gateTop}{gateSide}{gateEdge}{gate}
+\node[align=center, text width=12.4cm, text=inkDark] at (\gx+0.5*\gw, \gy+0.44) {
+  \textbf{\scriptsize Accuracy Gate:} \scriptsize Validates every build on real inputs vs.\ PyTorch FP32\\
+  \fontsize{6.6}{7.8}\selectfont\color{inkMuted}
+  (VLA: action-chunk cosine $\ge 0.99$ over $16$ frames; failing layers return to FP32 exception list)
+};
+
+% Feedback arrows: Stage 5 -> Gate -> Stage 2 (clean white halo around crossing)
+\draw[gateArrow] (s5-south) -- (\xFive+0.5*\wFive, \gy+\gh+\dy);
+\draw[white, line width=2.6pt] (\xTwo+0.5*\wTwo, -0.46) -- (\xTwo+0.5*\wTwo, -0.30);
+\draw[gateArrow] (\xTwo+0.5*\wTwo, \gy+\gh+\dy) -- (s2-south);
+\node[anchor=east, fill=white, inner sep=1.2pt, font=\fontsize{6.3}{7.3}\selectfont, text=gateEdge]
+  at (\xTwo+0.5*\wTwo-0.12, -0.18) {FP32 fallback};
+
+% ==================== BOTTOM STRIP: TARGET BACKENDS (3D CHIPS) ====================
+\def\ty{-2.72}
+\def\th{0.68}
+\def\tw{3.25}
+\def\tdx{0.11}
+\def\tdy{0.09}
+
+\newcommand{\targetChip}[4]{%
+  \fill[black!8] (#1+0.05, \ty-0.05) rectangle (#1+\tw+\tdx+0.05, \ty+\th+\tdy-0.05);
+  \filldraw[fill=chipTop, draw=chipEdge, line width=0.65pt, #4]
+    (#1, \ty+\th) -- (#1+\tdx, \ty+\th+\tdy) -- (#1+\tw+\tdx, \ty+\th+\tdy) -- (#1+\tw, \ty+\th) -- cycle;
+  \filldraw[fill=chipSide, draw=chipEdge, line width=0.65pt, #4]
+    (#1+\tw, \ty) -- (#1+\tw+\tdx, \ty+\tdy) -- (#1+\tw+\tdx, \ty+\th+\tdy) -- (#1+\tw, \ty+\th) -- cycle;
+  \filldraw[fill=chipFront, draw=chipEdge, line width=0.75pt, #4]
+    (#1, \ty) rectangle (#1+\tw, \ty+\th);
+  \node[align=center, text=inkDark] at (#1+0.5*\tw, \ty+0.5*\th) {
+    \textbf{\scriptsize #2} \fontsize{6.5}{7.5}\selectfont\color{inkMuted}(#3)
+  };
+}
+
+\node[anchor=west, font=\scriptsize\bfseries, text=inkMuted] at (0.0, \ty+0.34) {TARGETS:};
+\targetChip{1.65}{x86 CPU}{AVX-VNNI}{}
+\targetChip{5.30}{Arm CPU}{\texttt{sdot}}{}
+\targetChip{8.95}{NVIDIA GPU}{Tensor Cores}{}
+\targetChip{12.60}{NPU}{BYOC Plugin}{densely dashed}
+
+\end{tikzpicture}
+\end{document}
