@@ -3336,6 +3336,803 @@
       "created_at": "2026-12-22T11:38:49.874965+00:00",
       "provider": "",
       "model_name": ""
+    },
+    {
+      "id": 89,
+      "session_id": 1,
+      "role": "user",
+      "content": "Nhìn vào bản review này, thực tế bài viết của bạn không phải bị đánh giá là \"dở hơn\" về mặt ý tưởng, mà là chuẩn review của hội nghị lớn (ở đây reviewer chấm theo chuẩn ICML) đang soi rất kỹ vào mức độ công bằng của thực nghiệm (experimental rigor) và tính khái quát của 25 rule.\n\nNhững điểm họ khen rất rõ:\n\n    Hệ thống chạy thật trên 13 model, 4 cấu hình phần cứng (x86, Arm, GPU), đóng gói được π₀ và GR00T N1.6 vào ~3 GB VRAM trên laptop GPU.\n\n    Phát hiện action cosine similarity không phản ánh đúng rollout success trong robotics (LIBERO) rất có giá trị thực tế.\n\n    Phần công thức (rotation identity + affine correction) hoàn toàn đúng về mặt toán học, trình bày rõ ràng.\n\nVì sao họ vẫn chấm Reject (và có thể gắt hơn lần revise trước)?\n\nCó 4 lý do cốt lõi khiến reviewer \"bật đèn đỏ\":\n1. So sánh không cùng hệ quy chiếu (Apples-to-Oranges)\n\nĐây là điểm yếu chí mạng nhất trong bản review:\n\n    Bạn đang so sánh stack INT8 đầy đủ của bạn với baseline floating-point (FP32/unquantized). Reviewer muốn biết speedup 1.23–2.68× đến từ đâu: từ việc giảm độ chính xác xuống INT8, từ graph rewrite, từ hand-written kernel, hay từ 25 scheduling rules?\n\n    Họ đòi hỏi: So sánh cùng độ chính xác (matched-precision) với stock TVM và tuned TVM (MetaSchedule); và thêm các baseline INT8/FP16 thực tế như TensorRT INT8/FP16, ONNX Runtime INT8, hoặc OpenVINO / TorchAO.\n\n2. 25 Scheduling Rules chưa chứng minh được tính khái quát (Generalization)\n\n    Reviewer thấy bạn có 25 rule tất định nhưng không rõ rule nào rút ra từ model/shape nào, chạy bao nhiêu % thời gian trong rule-scheduled kernel so với hand-written kernel.\n\n    Nếu không có bảng rule chi tiết và test trên một workload hoàn toàn mới (held-out) chưa từng dùng để tinh chỉnh rule, reviewer sẽ nghĩ bạn đang \"hard-code\" cho 13 model này.\n\n3. Cách đưa số liệu và scope bị quá rộng (Overclaiming)\n\n    SmolVLA trượt hard acceptance gate (chỉ là bản diagnostic) nhưng bạn vẫn gộp chung vào nhóm 13 model trên headline.\n\n    Câu \"INT8 by default\" chưa chuẩn xác vì nhánh CNN vẫn dùng đồ thị QDQ đã quantize sẵn từ trước, và một số build phải có ngoại lệ FP32.\n\n    Trên laptop GPU, dung lượng VRAM của torch.compile cho π₀ và GR00T N1.6 nhỏ hơn cả trọng số FP32 -> reviewer nghi ngờ bạn chưa báo cáo rõ dtype thực tế, device placement hay chi phí transfer.\n\n4. Thiếu các Related Work sát sườn\n\n    Bài của bạn dẫn các bài nền tảng (TVM, AutoTVM, SpinQuant...) nhưng lại bỏ sót những bài gần nhất về giảm chi phí tuning và quantization cho VLA như: Relay QNN, DeepliteRT, Transfer-Tuning, Hidet, tritonBLAS, TorchAO/Inductor, ActQuant, MixQuant. Khi bị thiếu các bài này, reviewer sẽ tự động hạ điểm novelty và đặt dấu hỏi về lựa chọn baseline.\n\nTại sao lần revise này lại có cảm giác \"tệ hơn\" lần trước?\n\nThường có 2 lý do khi revise bài systems/ML:\n\n    Reviewer nâng chuẩn hoặc đổi góc nhìn: Bản này được đánh giá dưới góc độ ICML — hội nghị này đặc biệt khắt khe về matched-precision ablation và statistical significance (cặp mẫu, task clustering trong LIBERO). Nếu lần trước bạn chỉ sửa câu chữ, thêm giải thích hoặc bổ sung số liệu mà chưa thêm baseline INT8/MetaSchedule thì reviewer sẽ lặp lại phê bình nặng tay hơn.\n\n    Bị lộ thêm kẽ hở khi viết chi tiết hơn: Ví dụ khi bạn làm rõ thêm về SmolVLA fail gate, chi tiết VRAM của torch.compile, hay mức drop 10% ở LIBERO, reviewer có thêm bằng chứng cụ thể để phản biện ngược lại các claim ở phần Abstract/Introduction.\n\nNếu muốn sửa để qua vòng tiếp theo (ưu tiên từ cao xuống thấp)\n\n    Tách bạch claim & kết quả: Tách rõ accepted builds và diagnostic builds (SmolVLA) khỏi con số headline; đổi wording từ \"INT8 by default\" sang mô tả đúng phạm vi (automatic dynamic transformer quantization + pre-quantized QDQ lowering + FP32 exceptions).\n\n    Thêm 1 thực nghiệm khóa chốt cho 25 rule: Giữ nguyên precision, chọn vài model đại diện (có 1 model/shape held-out), so sánh trực tiếp Stock TVM vs. 25 Rules vs. MetaSchedule (kèm compile time, tuning time, steady-state latency).\n\n    Thêm baseline cùng độ chính xác: Ít nhất cần TensorRT INT8/FP16 (trên Jetson/GPU) và ONNX Runtime INT8 (trên CPU).\n\n    Bổ sung bảng 25 rule & Related Work: Đưa danh sách các bài reviewer vừa chỉ tên (Relay QNN, Hidet, Transfer-Tuning, tritonBLAS, ActQuant, TorchAO...) vào mục Related Work để định vị lại rõ đóng góp của EdgeForge-TVM.",
+      "attachments": [],
+      "created_at": "2026-12-22T13:26:15.188147+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 90,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Tôi đồng ý với phân tích của bạn. Phần sửa claim (việc 1) đã xong, related work (việc 4) mới xong một phần, còn hai thí nghiệm (việc 2 và 3) thì phải chạy trên máy của bạn. Bài vẫn 8 trang, không lỗi citation. Lượt này tôi chưa commit.\n\n## Đã sửa\n**Tách SmolVLA khỏi số headline.** SmolVLA giờ nằm ở một hàng \"diagnostic\" riêng trong Table I. Mức tăng tốc trung bình tính trên 12 model còn lại:\n\n| | Laptop CPU | Laptop GPU | Orin CPU | Orin GPU |\n|---|---|---|---|---|\n| Trước | 2.61× | 1.23× | 2.68× | 2.41× |\n| Sau | 2.61× | **1.20×** | **2.73×** | **2.34×** |\n\nTable II vẫn gồm SmolVLA vì repo không có số từng model theo từng framework. Chú thích bảng đã ghi rõ.\n\n**Bỏ claim \"INT8 by default\".** Bài giờ mô tả đúng phạm vi: tự lượng tử hóa transformer, nhận CNN đã lượng tử hóa sẵn, và giữ một số lớp ở FP32. Bài cũng nói thẳng là không đề xuất quantizer mới.\n\n**Related work.** Tôi thêm ROLLER, Hidet và Transfer-Tuning. Relay QNN đã có sẵn từ trước.\n\n**Hai citation sai nặng sau lần sync `refs.bib` của bạn.** π0 đang trỏ vào một bài survey, còn AutoTVM trỏ vào bài về quantization. Tôi đã sửa bằng cách thêm mục đúng, không đổi mục cũ nào.\n\n## Bạn cần kiểm tra\n- **Hidet và Transfer-Tuning:** tôi điền thông tin từ trí nhớ vì tra cứu web bị chặn quyền. Hãy đối chiếu với Google Scholar trước khi nộp.\n- **Chưa trích dẫn:** tritonBLAS, DeepliteRT, TorchAO, ActQuant, MixQuant và FoldQuantVLA, vì tôi chưa có nguồn xác thực. Bạn thêm vào Zotero hoặc cấp quyền tìm kiếm thì tôi viết tiếp.\n- **Tên tác giả:** `main.tex` đang hiện tên thật và email. Nếu nộp double-blind thì phải ẩn lại.\n\n## Hai thí nghiệm quyết định\nSửa chữ thêm nữa khó đổi được điểm. Tôi đã viết sẵn quy trình chạy, gồm model, cấu hình và định dạng CSV:\n\n1. **25 luật, TVM gốc và MetaSchedule** ở cùng độ chính xác, có model held-out. Nên làm trước, vì đây là đóng góp chính của bài. Nhớ đo cả tỷ lệ thời gian chạy trong kernel do luật sinh ra so với kernel viết tay.\n2. **ORT INT8 trên CPU, TensorRT FP16/INT8 trên GPU.**\n\nĐể làm bảng 25 luật, tôi cần mã nguồn hoặc danh sách luật, vì repo hiện chỉ mô tả vài luật. Bạn bỏ file đó và các CSV vào `others/raw_outputs/`, tôi sẽ đưa vào bài.\n\nCác file nằm trong `rebuttal/`:\n- experiment-protocol.md\n- review-agent-001-response.md",
+      "attachments": [
+        {
+          "change_id": "c6b94682badd",
+          "undone": false,
+          "files": [
+            {
+              "path": ".agents/memory/HANDOFF.md",
+              "diff": "--- a/.agents/memory/HANDOFF.md\n+++ b/.agents/memory/HANDOFF.md\n@@ -3,14 +3,17 @@\n ## Current status (worktree: `outline`, branch: `leafgit/wt/outline`, 2026-12-22)\n - `main.pdf`: 8 pages (limit 8; page 8 holds only the last references) after the revision for REVIEW-AGENT-001; no undefined references, no overfull boxes. Nothing committed.\n - REVIEW-AGENT-001 C1-C3: text revised, draft response in `rebuttal/review-agent-001-response.md`. Items marked [AUTHOR] there need author data or new experiments. The review matrix in the main checkout was not updated.\n-- The author will fix `refs.bib` later; do not touch it.\n+- Headline means exclude SmolVLA (gate failure): 2.61/1.20/2.73/2.34x latency, computed from the rounded cells of Table I. Table II still includes SmolVLA because per-framework values are not in the repo.\n+- `refs.bib` was re-synced by the author with new keys. Added: `black2025pi0` and `chen2018learning` (the sync had mapped pi0 to a survey and AutoTVM to a quantization white paper), `zhu2022roller` (checked against the PDF), `ding2023hidet` and `gibson2022transfer` (from model memory; the author must verify them). Existing entries untouched.\n+- Experiments still to run: `rebuttal/experiment-protocol.md`.\n+- The author block in `main.tex` now shows real names; restore the anonymous block for a double-blind venue.\n - One LaTeX warning remains: a package requests LaTeX release 2026/06/01 while 2025-11-01 is installed (appeared after adding `siunitx`/`threeparttable`). Output renders correctly.\n-- All sections rewritten to the LeafGit skills. Floats: Fig. 1 p.2; Tables I, II p.4; Fig. 2 and new Table III (component effects) p.5; Figs. 3, 4 share p.6. Order of the figures is unchanged from the approved layout. LIBERO pooled counts (706 vs. 721 of 800) are read from the bars and match the logged mean deltas.\n+- All sections rewritten to the LeafGit skills. Floats: Fig. 1 p.2; Table I p.4; Fig. 2 and Table II p.5; Figs. 3, 4 share p.6; new Table III (component effects) p.7. Order of the figures is unchanged from the approved layout. LIBERO pooled counts (518 vs. 529 of 600, without SmolVLA) are read from the bars and match the logged mean deltas.\n - Tables I and II follow `ieee-table-architecture`: `siunitx` S columns, `tabular*` at full width, `threeparttable` notes, units and arrows in headers, `\\footnotesize`. Values unchanged.\n \n ## Open points for the author\n-1. `refs.bib` was overwritten by a later sync, so the approved fixes are gone: TVM/Ansor/MNN are arXiv again, GR00T authors read \"Nvidia Nvidia and :\", AWQ has \"Yang Shang\", titles lack brace protection. Not re-applied.\n-2. `Liu_2025` is Gensor, not ROLLER. Related Work now names Gensor; ROLLER (Zhu et al., OSDI 22, pp. 233-248) is no longer cited.\n+1. `refs.bib` display defects left for the author: literal braces in the TVM and Ansor titles, \"Gpt3. int8 ()\" for LLM.int8(), \"2024\" and a broken URL in SpinQuant, lower-cased acronyms.\n+2. Not cited for lack of a verified source: tritonBLAS, DeepliteRT, TorchAO, ActQuant, MixQuant, FoldQuantVLA.\n 3. Fig. 2b shows PyTorch success rates for GR00T N1.6 and pi0 on the laptop GPU, but the text says PyTorch runs out of memory there. Table II's LIBERO mean (-3.5) includes them.\n 4. Precision of the `torch.compile` runs of GR00T/pi0 on the 8 GB laptop GPU is undocumented.\n 5. Resolved: size range is 2.0-4.0x over four processors; Table I Size is the laptop CPU build (2.1-4.0x).",
+              "undoable": true
+            },
+            {
+              "path": "images/system/overview_3d.pdf",
+              "diff": "images/system/overview_3d.pdf: binary file changed",
+              "undoable": true
+            },
+            {
+              "path": "images/system/overview_3d.tex",
+              "diff": "--- a/images/system/overview_3d.tex\n+++ b/images/system/overview_3d.tex\n@@ -116,7 +116,7 @@\n \\filldraw[fill=white!88!oursFront, draw=oursEdge!55, rounded corners=2pt, line width=0.55pt]\n   (\\xTwo+0.16, 0.16) rectangle (\\xTwo+\\wTwo-0.16, 1.42);\n \\node[align=center, text width=3.12cm, font=\\fontsize{6.5}{7.7}\\selectfont, text=inkDark] at (\\xTwo+0.5*\\wTwo, 0.79) {\n-  \\textbf{Default INT8 Lowering}\\\\\n+  \\textbf{INT8 Lowering}\\\\\n   \\color{inkMuted}Static QDQ convs (\\texttt{u8}$\\times$\\texttt{i8});\\\\\n   Dynamic per-row INT8 +\\\\\n   block Hadamard ($\\tilde{\\mathbf{X}}{=}\\mathbf{X}\\mathbf{H}$)",
+              "undoable": true
+            },
+            {
+              "path": "rebuttal/experiment-protocol.md",
+              "diff": "--- /dev/null\n+++ b/rebuttal/experiment-protocol.md\n@@ -0,0 +1,48 @@\n+# Experiments that decide the next review\n+\n+Put raw results in `others/raw_outputs/` as CSV. Nothing here has been run; no number in the paper comes from this file.\n+\n+## E1. Schedule rules at fixed precision (answers C2, highest priority)\n+\n+Hold graph, precision, hand-written kernels, runtime, and thread pinning fixed. Change only the scheduler.\n+\n+| Arm | Scheduler |\n+|---|---|\n+| A | Stock TVM default schedule |\n+| B | 25 rules |\n+| C | MetaSchedule, budget equal to the build time of B |\n+| D | MetaSchedule, full budget (11–19 h per CNN previously) |\n+\n+- **Derivation set:** list the models and targets whose tuned schedules produced the rules. Freeze the rules (commit hash) before testing.\n+- **Seen models:** ResNet-50, YOLOv8n.\n+- **Held-out:** at least one CNN and one transformer never used for the rules, plus ResNet-50 at an unseen input resolution.\n+- **Precisions:** INT8, and FP32 if the graph passes allow it.\n+- **Targets:** laptop CPU and Orin GPU first; the other two if time permits.\n+- **Also log:** fraction of runtime in rule-scheduled, hand-written, and other kernels. If hand-written kernels dominate a model, that model says little about the rules.\n+\n+Decision rule, fixed in advance: report B/D and B/A for every model, including losses.\n+\n+## E2. Matched-precision baselines (answers C1)\n+\n+| Target | Baseline | Models |\n+|---|---|---|\n+| Laptop CPU, Orin CPU | ONNX Runtime INT8 on the same QDQ files | All CNNs with QDQ exports |\n+| Laptop CPU | ONNX Runtime dynamic INT8 | ViT-S/16, SmolLM2 |\n+| Orin GPU, laptop GPU | TensorRT FP16 and INT8 | ResNet-50, YOLOv8n, one VLA policy |\n+| Laptop GPU | `torch.compile` FP16, dtype and device placement logged | GR00T N1.6, π₀ |\n+\n+Report accuracy for every INT8 baseline, since a faster but less accurate baseline is not matched.\n+\n+## E3. Stack ablation (answers C1 and C2)\n+\n+EdgeForge FP32 → + graph rewrites → + INT8 → + rotation → + hand-written kernels → + rules. Use ResNet-50, SmolLM2, and π₀ on the laptop CPU and Orin GPU. Report end-to-end latency at each step.\n+\n+## E4. Paired LIBERO analysis (answers C3)\n+\n+Existing rollouts are enough if per-episode logs survive. Export one row per episode: `policy, processor, framework, task_id, episode_id, seed, success`. Then report discordant pairs, an exact McNemar test, and a bootstrap interval clustered by task. State whether gate frames overlap the evaluation episodes.\n+\n+## Measurement rules\n+\n+- At least 5 independent process launches per cell; report median and range. This matters most for gains of 1.01–1.04×.\n+- Latency CSV: `model, target, framework, precision, scheduler, run_id, latency_ms, compile_s, tuning_s, gpu_mem_mb, dtype, device_placement, commit`.\n+- Record OOM as `OOM`, never as a blank or a speedup.",
+              "undoable": true
+            },
+            {
+              "path": "rebuttal/review-agent-001-response.md",
+              "diff": "--- a/rebuttal/review-agent-001-response.md\n+++ b/rebuttal/review-agent-001-response.md\n@@ -6,7 +6,7 @@\n \n > Which exact engine and precision produced each laptop-GPU latency ratio and LIBERO reference for GR00T N1.6 and π₀, and how were OOMs handled in each aggregate? How do the main results change against matched ORT QDQ and optimized TensorRT FP16/BF16 baselines?\n \n-**Response.** For GR00T N1.6 and π₀ on the laptop GPU, ORT FP32 and PyTorch FP32 ran out of memory in the latency runs, so the ratios of 1.49× and 1.78× are relative to `torch.compile` alone. The ORT and PyTorch aggregates in Table II exclude both models and cover the other 11. Without the two models, the laptop-GPU geometric mean of Table I falls from 1.23× to 1.17×, which we now report. We have not measured ORT QDQ or TensorRT FP16/BF16 baselines. We now state this limitation and no longer label `torch.compile` as FP32 in the table notes.\n+**Response.** For GR00T N1.6 and π₀ on the laptop GPU, ORT FP32 and PyTorch FP32 ran out of memory in the latency runs, so the ratios of 1.49× and 1.78× are relative to `torch.compile` alone. The ORT and PyTorch aggregates in Table II exclude both models and cover the other 11. All geometric means in Table I now exclude SmolVLA, whose build fails the accuracy gate. The laptop-GPU mean is 1.20× over the remaining 12 models and 1.12× without GR00T N1.6 and π₀; we report both. We have not measured ORT QDQ or TensorRT FP16/BF16 baselines. We now state this limitation and no longer label `torch.compile` as FP32 in the table notes.\n \n The memory measurements show that `torch.compile` occupies about 6–7 GB of GPU memory for these policies, less than their FP32 weights, so it does not hold the full FP32 model on the device. Section IV-A now states this and limits the PyTorch success rates in Fig. 2b to accuracy references.\n \n@@ -14,7 +14,7 @@\n - **[AUTHOR]** Configuration of the PyTorch LIBERO runs in Fig. 2b (GR00T 88%, π₀ 80%), given the reported OOM.\n - **[AUTHOR]** New experiment: ORT INT8 on the same QDQ exports, and TensorRT FP16/BF16 and INT8 on a CNN and a VLA subset.\n \n-**Revision.** Section IV-A: \"Their gains in Table I therefore use `torch.compile` alone, and the ORT and PyTorch aggregates in Table II cover the other 11 models.\" Section IV-B: \"Without these two models, for which only one baseline runs, the laptop-GPU mean is 1.17×.\" Section IV-D: \"no baseline is quantized, and the comparison omits TensorRT and matched FP16 or BF16 builds, so the gains combine INT8 and compiler effects.\"\n+**Revision.** Section IV-A: \"Their gains in Table I therefore use `torch.compile` alone, and the ORT and PyTorch aggregates in Table II cover the other 11 models.\" Section IV-B: \"Without these two models, for which only one baseline runs, the laptop-GPU mean is 1.12×.\" Section IV-D: \"no baseline is quantized, and the comparison omits TensorRT and matched FP16 or BF16 builds, so the gains combine INT8 and compiler effects.\"\n \n ## REVIEW-AGENT-001-C2: derivation and generalization of the 25 rules (needs experiments)\n \n@@ -26,7 +26,7 @@\n - **[AUTHOR]** New experiment: stock TVM vs. 25 rules vs. MetaSchedule with identical graph, precision, and runtime, including held-out models; report latency and compile time.\n - **[AUTHOR]** New ablation: EdgeForge FP32, then INT8 with and without rotation and custom kernels.\n \n-**Revision.** Section III-D: \"The Orin CPU required additional Arm rules for `sdot` tensorization, the register tile, and column blocking.\" Section IV-D: \"we compare the schedule rules neither with stock TVM nor with MetaSchedule at equal precision, and we do not test them on held-out models. The results show that the rules suffice for the 13 evaluated models, not that they match tuned schedules or generalize.\" The conclusion carries the same scope.\n+**Revision.** Section III-D: \"The Orin CPU required additional Arm rules for `sdot` tensorization, the register tile, and column blocking.\" Section IV-D: \"we compare the schedule rules neither with stock TVM nor with MetaSchedule at equal precision, and we neither test them on held-out models nor measure the share of runtime spent in rule-scheduled rather than hand-written kernels. The results show that the rules suffice for the 13 evaluated models, not that they match tuned schedules or generalize.\" The conclusion carries the same scope.\n \n ## REVIEW-AGENT-001-C3: status of the accuracy gate (mostly resolved)\n \n@@ -41,7 +41,7 @@\n \n Values are read from the LIBERO plots; the text states 78 vs. 84, 72 vs. 82, and 78 vs. 88 explicitly.\n \n-Section IV-D now reports uncertainty. Pooled over four policies and four processors, INT8 succeeds in 706 of 800 episodes (88.3%) and PyTorch in 721 (90.1%), a difference of −1.9 points with an approximate 95% interval of −4.9 to +1.2 points. The interval treats episodes as independent and ignores pairing and task clustering, so we claim neither a loss nor equivalence.\n+Section IV-D now reports uncertainty. Pooled over four processors and the three policies other than SmolVLA, INT8 succeeds in 518 of 600 episodes (86.3%) and PyTorch in 529 (88.2%), a difference of −1.8 points with an approximate 95% interval of −5.6 to +1.9 points. The interval treats episodes as independent and ignores pairing and task clustering, so we claim neither a loss nor equivalence.\n \n - **[AUTHOR]** Confirm that SmolVLA is not presented as a deployable build.\n - **[AUTHOR]** Whether gate frames overlap the 50 evaluation episodes, and which data selected the FP32 exceptions.\n@@ -51,6 +51,10 @@\n \n ## Related wording changes\n \n+- \"INT8 by default\" is replaced by the actual scope: automatic dynamic quantization of transformers, lowering of pre-quantized QDQ CNNs, and FP32 exceptions.\n+- Headline speedups exclude SmolVLA: 2.61×, 1.20×, 2.73×, and 2.34×. SmolVLA has its own diagnostic row in Table I. Table II still includes it, as its note states.\n+- Section II now discusses ROLLER, Hidet, and Transfer-tuning, and states that EdgeForge-TVM does not propose a new quantizer. Relay QNN was already discussed.\n+- **[AUTHOR]** Not yet cited because no verified source was available: tritonBLAS, DeepliteRT, TorchAO, ActQuant, MixQuant, FoldQuantVLA, Ω-QVLA, VLAQuantBench.\n - Abstract: the 0.33-point bound now refers to \"vision and language scores\".\n - Introduction: the FP32 weight size of π₀ is now the measured 9.9 GB export, consistent with Section IV-C (previously 13 GB, derived from the parameter count).\n - Section IV-C: the artifact-size range is 2.0–4.0× over all four processors; Table I lists the laptop CPU build.",
+              "undoable": true
+            },
+            {
+              "path": "refs.bib",
+              "diff": "--- a/refs.bib\n+++ b/refs.bib\n@@ -229,6 +229,47 @@\n   year={2023}\n }\n \n+@inproceedings{black2025pi0,\n+  title={$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control},\n+  author={Black, Kevin and Brown, Noah and Driess, Danny and Esmail, Adnan and Equi, Michael and Finn, Chelsea and Fusai, Niccolo and Groom, Lachy and Hausman, Karol and Ichter, Brian and others},\n+  booktitle={Robotics: Science and Systems XXI},\n+  year={2025},\n+  doi={10.15607/rss.2025.xxi.010}\n+}\n+\n+@article{chen2018learning,\n+  title={Learning to optimize tensor programs},\n+  author={Chen, Tianqi and Zheng, Lianmin and Yan, Eddie and Jiang, Ziheng and Moreau, Thierry and Ceze, Luis and Guestrin, Carlos and Krishnamurthy, Arvind},\n+  journal={Advances in Neural Information Processing Systems},\n+  volume={31},\n+  pages={3389--3400},\n+  year={2018}\n+}\n+\n+@inproceedings{zhu2022roller,\n+  title={{ROLLER}: Fast and efficient tensor compilation for deep learning},\n+  author={Zhu, Hongyu and Wu, Ruofan and Diao, Yijia and Ke, Shanbin and Li, Haoyu and Zhang, Chen and Xue, Jilong and Ma, Lingxiao and Xia, Yuqing and Cui, Wei and others},\n+  booktitle={16th USENIX symposium on operating systems design and implementation (OSDI 22)},\n+  pages={233--248},\n+  year={2022}\n+}\n+\n+@inproceedings{ding2023hidet,\n+  title={Hidet: Task-mapping programming paradigm for deep learning tensor programs},\n+  author={Ding, Yaoyao and Yu, Cody Hao and Zheng, Bojian and Liu, Yizhi and Wang, Yida and Pekhimenko, Gennady},\n+  booktitle={Proceedings of the 28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2},\n+  pages={370--384},\n+  year={2023}\n+}\n+\n+@inproceedings{gibson2022transfer,\n+  title={Transfer-tuning: Reusing auto-schedules for efficient tensor program code generation},\n+  author={Gibson, Perry and Cano, Jos{\\'e}},\n+  booktitle={Proceedings of the International Conference on Parallel Architectures and Compilation Techniques},\n+  pages={28--39},\n+  year={2022}\n+}\n+\n @article{wen2025tinyvla,\n   title={TinyVLA: toward fast, data-efficient vision-language-action models for robotic manipulation},\n   author={Wen, Junjie and Zhu, Yichen and Li, Jinming and Zhu, Minjie and Tang, Zhibin and Wu, Kun and Xu, Zhiyuan and Liu, Ning and Cheng, Ran and Shen, Chaomin and others},",
+              "undoable": true
+            },
+            {
+              "path": "sections/abstract.tex",
+              "diff": "--- a/sections/abstract.tex\n+++ b/sections/abstract.tex\n@@ -1,5 +1,5 @@\n \\begin{abstract}\n-At batch size one, the matrix products of edge neural networks are bound by weight traffic rather than by arithmetic throughput. INT8 execution reduces this traffic fourfold, but existing deep learning compilers leave quantization to the user and obtain fast kernels through hours of schedule search per model. We present EdgeForge-TVM, a compiler built on the Relax intermediate representation of Apache TVM that makes INT8 the default without per-model search. EdgeForge-TVM matches the quantization scheme to the operator: convolutions use static scales, whereas transformer matrix products are quantized per row at runtime after a block Hadamard rotation that spreads activation outliers. In place of search, $25$ deterministic rules distilled from tuned schedules determine the kernel schedules. We evaluate $13$ vision, language, and robot-policy models on the CPU and GPU of a laptop and of a Jetson AGX Orin. Over the fastest of ONNX Runtime, \\texttt{torch.compile}, and PyTorch without quantization, EdgeForge-TVM achieves geometric-mean speedups of $2.61\\times$ and $1.23\\times$ on the laptop CPU and GPU and of $2.68\\times$ and $2.41\\times$ on the Orin. Vision and language scores stay within $0.33$ points of FP32, whereas closed-loop robot success decreases by up to $10$ points.\n+At batch size one, the matrix products of edge neural networks are bound by weight traffic rather than by arithmetic throughput. INT8 execution reduces this traffic fourfold, but existing deep learning compilers leave quantization to the user and obtain fast kernels through hours of schedule search per model. We present EdgeForge-TVM, a compiler built on the Relax intermediate representation of Apache TVM that generates INT8 builds without per-model search. It lowers pre-quantized convolutions with static scales, quantizes transformer matrix products per row at runtime after a block Hadamard rotation, and keeps sensitive layers in FP32. In place of search, $25$ deterministic rules distilled from tuned schedules determine the kernel schedules. We evaluate $13$ vision, language, and robot-policy models on the CPU and GPU of a laptop and of a Jetson AGX Orin. Excluding one policy that fails our accuracy gate, geometric-mean speedups over the fastest unquantized build from ONNX Runtime, \\texttt{torch.compile}, or PyTorch are $2.61\\times$ and $1.20\\times$ on the laptop CPU and GPU and $2.73\\times$ and $2.34\\times$ on the Orin. Vision and language scores stay within $0.33$ points of FP32, whereas closed-loop robot success decreases by up to $10$ points.\n \\end{abstract}\n \n \\begin{IEEEkeywords}",
+              "undoable": true
+            },
+            {
+              "path": "sections/conclusion.tex",
+              "diff": "--- a/sections/conclusion.tex\n+++ b/sections/conclusion.tex\n@@ -1,4 +1,4 @@\n \\section{Conclusion}\n \\label{sec:conclusion}\n \n-This paper presented EdgeForge-TVM, a compiler that makes INT8 the default for vision models, a language model, and robot policies on edge CPUs and GPUs. A small set of rules distilled from tuned schedules replaced per-model search for the $13$ evaluated models: every build outperformed the fastest unquantized baseline on all four processors. The benefit was largest where weight traffic or missing integer kernels dominated and smallest on the laptop GPU, where compiled floating-point kernels are already efficient. Benchmark scores were nearly unchanged, but \\pz{} recorded lower closed-loop success on the laptop despite passing the action-similarity gate. Future work will select mixed precision under closed-loop constraints, compare against quantized and FP16 baselines, and evaluate the rules on held-out models.\n+This paper presented EdgeForge-TVM, a compiler that combines automatic dynamic quantization of transformers, lowering of pre-quantized CNNs, and FP32 exceptions for edge CPUs and GPUs. A small set of rules distilled from tuned schedules replaced per-model search for the evaluated models: every build outperformed the fastest unquantized baseline on all four processors. The benefit was largest where weight traffic or missing integer kernels dominated and smallest on the laptop GPU, where compiled floating-point kernels are already efficient. Benchmark scores were nearly unchanged, but \\pz{} recorded lower closed-loop success on the laptop despite passing the action-similarity gate. Future work will select mixed precision under closed-loop constraints, compare against quantized and FP16 baselines, and evaluate the rules on held-out models.",
+              "undoable": true
+            },
+            {
+              "path": "sections/experiments.tex",
+              "diff": "--- a/sections/experiments.tex\n+++ b/sections/experiments.tex\n@@ -11,13 +11,13 @@\n \\textit{Measurement Protocol.} Each framework runs in its own process. We report the median latency after at least $2$\\,s of warm-up; for VLA policies, one run is one action chunk. Energy is integrated over at least $3$\\,s from the RAPL counters of the laptop CPU, with the NVML counters added for laptop GPU runs, and from the INA3221 sensors of the whole Orin module. Peak RAM is the maximum resident set (\\texttt{VmHWM}, polled every $20$\\,ms). On the Orin, this value includes GPU buffers because the GPU shares the DRAM. Accuracy is measured on the full validation set of each model's published benchmark. VLA policies are evaluated in closed loop on LIBERO-Object~\\cite{liu2023libero} with $10$ tasks of $5$ episodes each ($N=50$), using identical initial states and noise for every framework.\n \n \\subsection{Latency and Energy}\n-Table~\\ref{tab:gains} compares EdgeForge-TVM INT8 with the best baseline of each cell. EdgeForge-TVM attains the lowest latency for all $13$ models on all four processors, although the margin depends strongly on the processor.\n+Table~\\ref{tab:gains} compares EdgeForge-TVM INT8 with the best baseline of each cell. SmolVLA fails the accuracy gate (Section~\\ref{sec:accuracy}), so we report it separately and compute all geometric means in Table~\\ref{tab:gains} over the other $12$ models. EdgeForge-TVM attains the lowest latency for each of them on all four processors, although the margin depends strongly on the processor.\n \n-On CPUs, the geometric-mean speedup is $2.61\\times$ on the laptop and $2.68\\times$ on the Orin. INT8 reduces weight traffic by a factor of four, and the VNNI and \\texttt{sdot} instructions perform four multiply-accumulates per lane. The two largest policies, whose latency is bound by weight traffic, consequently gain the most on the laptop: $3.53\\times$ for \\pz{} and $3.35\\times$ for GR00T~N1.6. TopFormer gains the least on both CPUs because its first six convolutions remain in FP32.\n+On CPUs, the geometric-mean speedup is $2.61\\times$ on the laptop and $2.73\\times$ on the Orin. INT8 reduces weight traffic by a factor of four, and the VNNI and \\texttt{sdot} instructions perform four multiply-accumulates per lane. The two largest policies, whose latency is bound by weight traffic, consequently gain the most on the laptop: $3.53\\times$ for \\pz{} and $3.35\\times$ for GR00T~N1.6. TopFormer gains the least on both CPUs because its first six convolutions remain in FP32.\n \n-On GPUs, the geometric-mean speedup is $1.23\\times$ on the laptop and $2.41\\times$ on the Orin. The Triton kernels of \\texttt{torch.compile} are a strong baseline on the laptop GPU, where the gain on the vision models, SmolLM2, and TurboVLA is limited to $1.02$--$1.30\\times$. The three larger policies gain $1.49$--$1.78\\times$, and the INT8 builds of GR00T~N1.6 and \\pz{} occupy only $3.0$--$3.1$\\,GB of GPU memory. Without these two models, for which only one baseline runs, the laptop-GPU mean is $1.17\\times$. The narrowest margin is $1.01\\times$, for Mask R-CNN on the Orin GPU ($201$\\,ms vs.\\ $203$\\,ms for torchvision). EdgeForge-TVM executes NMS and mask pasting on the Arm cores, whereas torchvision executes them on the GPU. These host-side steps offset the backbone, which alone is $2.1\\times$ faster.\n+On GPUs, the geometric-mean speedup is $1.20\\times$ on the laptop and $2.34\\times$ on the Orin. The Triton kernels of \\texttt{torch.compile} are a strong baseline on the laptop GPU, where the gain on the vision models, SmolLM2, and TurboVLA is limited to $1.02$--$1.30\\times$. GR00T~N1.6 and \\pz{} gain $1.49\\times$ and $1.78\\times$, and their INT8 builds occupy only $3.0$--$3.1$\\,GB of GPU memory. Without these two models, for which only one baseline runs, the laptop-GPU mean is $1.12\\times$. The narrowest margin is $1.01\\times$, for Mask R-CNN on the Orin GPU ($201$\\,ms vs.\\ $203$\\,ms for torchvision). EdgeForge-TVM executes NMS and mask pasting on the Arm cores, whereas torchvision executes them on the GPU. These host-side steps offset the backbone, which alone is $2.1\\times$ faster.\n \n-Energy gains follow the latency gains on average, with geometric means between $1.26\\times$ on the laptop GPU and $2.72\\times$ on the Orin CPU. Individual models deviate from this trend: TopFormer on the Orin GPU is $3.42\\times$ faster but consumes only $1.83\\times$ less energy. One \\pz{} action chunk consumes $94.6$\\,J on the laptop CPU and $10.4$\\,J on the laptop GPU, compared with $101.5$\\,J and $10.3$\\,J on the Orin. On the laptop GPU, the host CPU still accounts for $35$--$49\\%$ of the energy.\n+Energy gains follow the latency gains on average, with geometric means between $1.23\\times$ on the laptop GPU and $2.77\\times$ on the Orin CPU. Individual models deviate from this trend: TopFormer on the Orin GPU is $3.42\\times$ faster but consumes only $1.83\\times$ less energy. One \\pz{} action chunk consumes $94.6$\\,J on the laptop CPU and $10.4$\\,J on the laptop GPU, compared with $101.5$\\,J and $10.3$\\,J on the Orin. On the laptop GPU, the host CPU still accounts for $35$--$49\\%$ of the energy.\n \n \\begin{figure*}[!t]\n     \\centering\n@@ -55,7 +55,7 @@\n \\end{tabular*}\n \\begin{tablenotes}[flushleft]\n \\footnotesize\n-\\item[$\\dagger$] Excludes GR00T~N1.6 and \\pz{} (OOM on the $8$\\,GB laptop GPU).\n+\\item[$\\dagger$] Excludes GR00T~N1.6 and \\pz{} (OOM on the $8$\\,GB laptop GPU). All rows include the diagnostic SmolVLA build where applicable.\n \\end{tablenotes}\n \\end{threeparttable}\n \\end{table}\n@@ -85,11 +85,11 @@\n \\label{sec:accuracy}\n On the published benchmarks, INT8 remains close to FP32. The nine vision metrics stay within $0.21$ points of PyTorch FP32 on the laptop (Fig.~\\ref{fig:accuracy}a) and within $0.33$ points on the Orin, where TopFormer exhibits the largest gap. The three language metrics of SmolLM2 also stay within $0.33$ points. For reference, the floating-point frameworks agree within $0.06$ points on the vision metrics.\n \n-Closed-loop control is more sensitive to quantization. On both CPUs, INT8 stays within one episode ($2$ points) of the best floating-point baseline, except for \\pz{} on the laptop ($78\\%$ vs.\\ $84\\%$). On the GPUs, INT8 trails the best floating-point baseline by one to five episodes. The largest gaps are $72\\%$ vs.\\ $82\\%$ for \\pz{} on the laptop (Fig.~\\ref{fig:accuracy}b) and $78\\%$ vs.\\ $88\\%$ for GR00T~N1.6 on the Orin. With $50$ episodes per build, even these $10$-point gaps carry an approximate $95\\%$ interval of $\\pm 15$--$16$ points. Pooled over the four policies and four processors, INT8 succeeds in $706$ of $800$ episodes ($88.3\\%$) and PyTorch in $721$ ($90.1\\%$). The difference of $-1.9$ points has an approximate $95\\%$ interval of $-4.9$ to $+1.2$ points. These intervals treat episodes as independent and ignore pairing and task clustering, so they establish neither a loss nor equivalence.\n+Closed-loop control is more sensitive to quantization. On both CPUs, INT8 stays within one episode ($2$ points) of the best floating-point baseline, except for \\pz{} on the laptop ($78\\%$ vs.\\ $84\\%$). On the GPUs, INT8 trails the best floating-point baseline by one to five episodes. The largest gaps are $72\\%$ vs.\\ $82\\%$ for \\pz{} on the laptop (Fig.~\\ref{fig:accuracy}b) and $78\\%$ vs.\\ $88\\%$ for GR00T~N1.6 on the Orin. With $50$ episodes per build, even these $10$-point gaps carry an approximate $95\\%$ interval of $\\pm 15$--$16$ points. Pooled over the four processors and the three policies other than SmolVLA, INT8 succeeds in $518$ of $600$ episodes ($86.3\\%$) and PyTorch in $529$ ($88.2\\%$). The difference of $-1.8$ points has an approximate $95\\%$ interval of $-5.6$ to $+1.9$ points. These intervals treat episodes as independent and ignore pairing and task clustering, so they establish neither a loss nor equivalence.\n \n Passing the accuracy gate does not guarantee equal closed-loop success. GR00T~N1.6 and \\pz{} pass on both machines, yet six of their eight builds trail the best floating-point baseline, by $2$--$10$ points. On the laptop, \\pz{} loses $6$--$10$ points at a cosine similarity of $0.991$. Conversely, SmolVLA fails the gate because its INT8 prefix yields $0.989$ on the laptop and $0.986$ on the Orin, but it attains $96\\%$ success on the laptop CPU, versus $98\\%$ in FP32. We report SmolVLA for diagnosis, not as an accepted build. The gate frames on the laptop also come from LIBERO, so the gate is not independent of the evaluation suite.\n \n-Three further limitations remain. First, host-side post-processing limits Mask R-CNN on the Orin GPU. Second, no baseline is quantized, and the comparison omits TensorRT and matched FP16 or BF16 builds, so the gains combine INT8 and compiler effects. Third, we compare the schedule rules neither with stock TVM nor with MetaSchedule at equal precision, and we do not test them on held-out models. The results show that the rules suffice for the $13$ evaluated models, not that they match tuned schedules or generalize.\n+Three further limitations remain. First, host-side post-processing limits Mask R-CNN on the Orin GPU. Second, no baseline is quantized, and the comparison omits TensorRT and matched FP16 or BF16 builds, so the gains combine INT8 and compiler effects. Third, we compare the schedule rules neither with stock TVM nor with MetaSchedule at equal precision, and we neither test them on held-out models nor measure the share of runtime spent in rule-scheduled rather than hand-written kernels. The results show that the rules suffice for the $13$ evaluated models, not that they match tuned schedules or generalize.\n \n \\begin{table}[!t]\n \\centering",
+              "undoable": true
+            },
+            {
+              "path": "sections/introduction.tex",
+              "diff": "--- a/sections/introduction.tex\n+++ b/sections/introduction.tex\n@@ -1,16 +1,16 @@\n \\section{Introduction}\n \\label{sec:introduction}\n \n-A single edge device increasingly hosts neural networks of very different structure, from convolutional detectors and segmenters to small language models. Robots additionally execute vision-language-action (VLA) policies, which often pair a vision-language backbone with a flow-matching action expert~\\cite{kawaharazuka2025vision,shukor2025smolvla,bjorck2025gr00t}. At batch size $1$, the matrix products of these networks are bound by weight traffic rather than by arithmetic throughput. The FP32 export of the \\pz{} policy, for example, holds $9.9$\\,GB of weights that must be read to produce an action chunk. INT8 quantization reduces this traffic by a factor of four. It also exposes integer hardware that FP32 execution leaves idle: the AVX-VNNI and Arm \\texttt{sdot} instructions of CPUs and the INT8 tensor cores of NVIDIA GPUs~\\cite{wu2020integer}.\n+A single edge device increasingly hosts neural networks of very different structure, from convolutional detectors and segmenters to small language models. Robots additionally execute vision-language-action (VLA) policies~\\cite{kawaharazuka2025vision}, which often pair a vision-language backbone with a flow-matching action expert~\\cite{black2025pi0,shukor2025smolvla,bjorck2025gr00t}. At batch size $1$, the matrix products of these networks are bound by weight traffic rather than by arithmetic throughput. The FP32 export of the \\pz{} policy, for example, holds $9.9$\\,GB of weights that must be read to produce an action chunk. INT8 quantization reduces this traffic by a factor of four. It also exposes integer hardware that FP32 execution leaves idle: the AVX-VNNI and Arm \\texttt{sdot} instructions of CPUs and the INT8 tensor cores of NVIDIA GPUs~\\cite{wu2020integer}.\n \n-Existing compilers do not deliver this benefit by default. PyTorch~2 lowers captured graphs to Triton kernels on GPUs and to OpenMP C++ on CPUs, but its published evaluation covers only \\texttt{float32} and \\texttt{float16} execution~\\cite{ansel2024pytorch}. Within TVM, the Relay QNN dialect compiles models that another framework has already quantized with static scales~\\cite{jain2020efficient}. Static scales suit CNNs, whereas transformer activations contain channel-wise outliers that degrade such quantization~\\cite{dettmers2022gpt3,xiao2023smoothquant}. Fast kernels pose a second obstacle. TVM~\\cite{chen2018tvm} obtains them through schedule search with AutoTVM~\\cite{nagel2021white}, Ansor~\\cite{zheng2020ansor}, or MetaSchedule~\\cite{shao2022tensor}, which requires hours of on-device measurement per model and ties the result to specific shapes and hardware.\n+Existing compilers do not deliver this benefit by default. PyTorch~2 lowers captured graphs to Triton kernels on GPUs and to OpenMP C++ on CPUs, but its published evaluation covers only \\texttt{float32} and \\texttt{float16} execution~\\cite{ansel2024pytorch}. Within TVM, the Relay QNN dialect compiles models that another framework has already quantized with static scales~\\cite{jain2020efficient}. Static scales suit CNNs, whereas transformer activations contain channel-wise outliers that degrade such quantization~\\cite{dettmers2022gpt3,xiao2023smoothquant}. Fast kernels pose a second obstacle. TVM~\\cite{chen2018tvm} obtains them through schedule search with AutoTVM~\\cite{chen2018learning}, Ansor~\\cite{zheng2020ansor}, or MetaSchedule~\\cite{shao2022tensor}, which requires hours of on-device measurement per model and ties the result to specific shapes and hardware.\n \n-We present EdgeForge-TVM, a compiler built on TVM's Relax IR~\\cite{lai2025relax} that makes INT8 the default without per-model search. Its design rests on two observations. First, the appropriate quantization scheme depends on the operator: convolutions tolerate static scales, whereas transformer matrix products require scales computed per row at runtime after a rotation that spreads outliers. Second, the schedules that search discovers for different models share recurring transformations, which a small set of deterministic rules can capture. Hand-written integer kernels and graph rewrites cover the operators that generated code serves poorly, and an accuracy gate compares each build with PyTorch FP32.\n+We present EdgeForge-TVM, a compiler built on TVM's Relax IR~\\cite{lai2025relax} that generates INT8 builds without per-model search. It quantizes transformer matrix products automatically, lowers CNNs that arrive as pre-quantized graphs, and keeps selected layers in FP32 where INT8 degrades accuracy. Its design rests on two observations. First, the appropriate quantization scheme depends on the operator: convolutions tolerate static scales, whereas transformer matrix products require scales computed per row at runtime after a rotation that spreads outliers. Second, the schedules that search discovers for different models share recurring transformations, which a small set of deterministic rules can capture. Hand-written integer kernels and graph rewrites cover the operators that generated code serves poorly, and an accuracy gate compares each build with PyTorch FP32.\n \n The contributions of this paper are as follows:\n \\begin{enumerate}\n     \\item We design an INT8 compilation flow that combines operator-specific quantization with $25$ schedule rules. It compiles $13$ models from three families for x86 CPUs, Arm CPUs, and NVIDIA GPUs without a tuning database, and each build deploys as a single directory.\n-    \\item We evaluate these builds on the CPU and GPU of a laptop and of a Jetson AGX Orin against ONNX Runtime FP32, \\texttt{torch.compile}, and PyTorch FP32. The evaluation covers latency, energy, memory, and artifact size, together with benchmark accuracy and closed-loop success on LIBERO-Object~\\cite{liu2023libero}.\n+    \\item We evaluate $12$ of these models, and SmolVLA as a diagnostic case that fails our accuracy gate, on the CPU and GPU of a laptop and of a Jetson AGX Orin against ONNX Runtime FP32, \\texttt{torch.compile}, and PyTorch FP32. The evaluation covers latency, energy, memory, and artifact size, together with benchmark accuracy and closed-loop success on LIBERO-Object~\\cite{liu2023libero}.\n \\end{enumerate}\n \n \\begin{figure*}[!t]",
+              "undoable": true
+            },
+            {
+              "path": "sections/methodology.tex",
+              "diff": "--- a/sections/methodology.tex\n+++ b/sections/methodology.tex\n@@ -58,16 +58,18 @@\n \\midrule\n SmolLM2      & 3.11 & 3.07 & 1.02 & 1.08 & 2.96 & 3.06 & 2.76 & 2.52 & 3.9 \\\\\n TurboVLA     & 2.66 & 2.66 & 1.16 & 1.19 & 2.40 & 2.45 & 2.74 & 2.17 & 3.8 \\\\\n-SmolVLA      & 2.61 & 2.95 & 1.70 & 1.60 & 2.13 & 2.20 & 3.31 & 3.48 & 3.9 \\\\\n GR00T~N1.6   & 3.35 & 3.43 & 1.49 & 1.48 & 3.01 & 2.88 & 2.74 & 2.81 & 4.0 \\\\\n \\pz{}        & 3.53 & 3.53 & 1.78 & 1.75 & 2.98 & 2.88 & 2.49 & 2.49 & 4.0 \\\\\n \\midrule\n-\\textbf{Geo.\\ Mean} & \\bfseries 2.61 & \\bfseries 2.54 & \\bfseries 1.23 & \\bfseries 1.26 & \\bfseries 2.68 & \\bfseries 2.72 & \\bfseries 2.41 & \\bfseries 2.46 & \\bfseries 3.2 \\\\\n+\\textbf{Geo.\\ Mean} & \\bfseries 2.61 & \\bfseries 2.51 & \\bfseries 1.20 & \\bfseries 1.23 & \\bfseries 2.73 & \\bfseries 2.77 & \\bfseries 2.34 & \\bfseries 2.39 & \\bfseries 3.2 \\\\\n+\\midrule\n+SmolVLA$^\\ddagger$ & 2.61 & 2.95 & 1.70 & 1.60 & 2.13 & 2.20 & 3.31 & 3.48 & 3.9 \\\\\n \\bottomrule\n \\end{tabular*}\n \\begin{tablenotes}[flushleft]\n \\footnotesize\n-\\item Baselines: best of ONNX Runtime FP32, \\texttt{torch.compile}, and PyTorch FP32 per cell; FP32 ONNX file for Size (laptop CPU build). Bold: geometric mean.\n+\\item Baselines: best of ONNX Runtime FP32, \\texttt{torch.compile}, and PyTorch FP32 per cell; FP32 ONNX file for Size (laptop CPU build).\n+\\item[$\\ddagger$] Diagnostic build that fails the accuracy gate; excluded from the geometric mean (bold) over the other $12$ models.\n \\end{tablenotes}\n \\end{threeparttable}\n \\end{table*}",
+              "undoable": true
+            },
+            {
+              "path": "sections/related.tex",
+              "diff": "--- a/sections/related.tex\n+++ b/sections/related.tex\n@@ -2,7 +2,7 @@\n \\label{sec:related}\n \n \\textit{Tensor Compilers and Schedule Search.}\n-TVM~\\cite{chen2018tvm} separates the computation of a kernel from its schedule, which turns kernel optimization into a search problem. AutoTVM~\\cite{nagel2021white}, Ansor~\\cite{zheng2020ansor}, and MetaSchedule~\\cite{shao2022tensor} explore this schedule space through hardware measurements. Such search is costly: Zheng et al.~\\cite{zheng2020ansor} measured $10.9$\\,h for tuning ResNet-50 with AutoTVM on an Intel CPU and reported several hours per network for Ansor. The result also remains tied to specific shapes and hardware. Gensor~\\cite{liu2025gensor} instead builds tensor programs with a graph-based construction method. Other work extends the compiler abstractions themselves. TensorIR~\\cite{feng2023tensorir} isolates tensorized blocks for hardware intrinsics, and Relax~\\cite{lai2025relax} introduces symbolic shapes and cross-level optimization. Outside TVM, PyTorch~2~\\cite{ansel2024pytorch} captures FX graphs and generates Triton kernels for GPUs and OpenMP C++ for CPUs. EdgeForge-TVM builds on Relax and TensorIR but distills tuned schedules into $25$ rules that apply to both CPUs and GPUs.\n+TVM~\\cite{chen2018tvm} separates the computation of a kernel from its schedule, which turns kernel optimization into a search problem. AutoTVM~\\cite{chen2018learning}, Ansor~\\cite{zheng2020ansor}, and MetaSchedule~\\cite{shao2022tensor} explore this schedule space through hardware measurements. Such search is costly: Zheng et al.~\\cite{zheng2020ansor} measured $10.9$\\,h for tuning ResNet-50 with AutoTVM on an Intel CPU and reported several hours per network for Ansor. The result also remains tied to specific shapes and hardware. Several approaches reduce this cost. ROLLER~\\cite{zhu2022roller} constructs kernels from hardware-aligned tiles and ranks them with a performance model, without evaluating them on the device. Gensor~\\cite{liu2025gensor} builds tensor programs with a graph-based construction method, and Hidet~\\cite{ding2023hidet} expresses schedules inside the tensor program through task mappings. Transfer-tuning~\\cite{gibson2022transfer} is closest in motivation because it reuses auto-schedules found for one model on another. EdgeForge-TVM instead encodes recurring transformations as fixed rules, which removes the schedule database but requires manual distillation. Other work extends the compiler abstractions themselves. TensorIR~\\cite{feng2023tensorir} isolates tensorized blocks for hardware intrinsics, and Relax~\\cite{lai2025relax} introduces symbolic shapes and cross-level optimization. Outside TVM, PyTorch~2~\\cite{ansel2024pytorch} captures FX graphs and generates Triton kernels for GPUs and OpenMP C++ for CPUs. EdgeForge-TVM builds on Relax and TensorIR.\n \n \\textit{Edge Inference Engines.}\n Inference engines execute pre-built kernels behind a graph runtime. MNN~\\cite{jiang2020mnn}, for example, selects backends and Winograd tile sizes in a pre-inference step on mobile devices. Within TVM, Jain et al.~\\cite{jain2020efficient} introduced the QNN dialect of Relay, which compiles pre-quantized models with static scales for x86, Arm, and NVIDIA targets. They reported limited gains for depthwise convolutions and for models that retain FP32 operators. EdgeForge-TVM differs in that it quantizes transformer matrix products itself, with per-row runtime scales, and checks the accuracy of each build.\n@@ -10,7 +10,7 @@\n \\textit{Integer Quantization.}\n INT8 quantization of CNNs is mature and typically preserves accuracy within $1\\%$ of FP32~\\cite{wu2020integer,nagel2021white}. Transformers are harder to quantize because their activations contain channel-wise outliers. LLM.int8()~\\cite{dettmers2022gpt3} retains the outlier dimensions in FP16, whereas SmoothQuant~\\cite{xiao2023smoothquant} migrates the difficulty from activations to weights offline. ZeroQuant~\\cite{yao2022zeroquant} computes activation scales per token at runtime, and SpinQuant~\\cite{liu2025spinquant} suppresses outliers with learned rotations and online Hadamard transforms. Weight-only methods such as GPTQ~\\cite{frantar2022gptq} and AWQ~\\cite{lin2023awq} reduce memory but compute in FP16.\n \n-Vision transformers and attention require separate treatment. FQ-ViT~\\cite{lin2021fq} quantizes LayerNorm and Softmax, and PTQ4ViT~\\cite{yuan2022ptq4vit} targets the skewed distributions after Softmax and GELU. FlashAttention~\\cite{dao2022flashattention} reduces the memory traffic of exact attention, and SageAttention~\\cite{zhang2025sageattention} quantizes queries and keys to $8$ bits after smoothing the keys. EdgeForge-TVM integrates per-row dynamic INT8 and a block Hadamard rotation into a compiler that covers CNNs, a language model, and robot policies on edge CPUs and GPUs.\n+Vision transformers and attention require separate treatment. FQ-ViT~\\cite{lin2021fq} quantizes LayerNorm and Softmax, and PTQ4ViT~\\cite{yuan2022ptq4vit} targets the skewed distributions after Softmax and GELU. FlashAttention~\\cite{dao2022flashattention} reduces the memory traffic of exact attention, and SageAttention~\\cite{zhang2025sageattention} quantizes queries and keys to $8$ bits after smoothing the keys. EdgeForge-TVM does not propose a new quantizer. It integrates the established techniques of per-row dynamic scales and Hadamard rotation into a compiler that covers CNNs, a language model, and robot policies on edge CPUs and GPUs.\n \n \\textit{Efficient Robot Policies and Benchmarking.}\n-Several works reduce the cost of a VLA policy by changing the policy itself. SmolVLA~\\cite{shukor2025smolvla} skips the upper layers of a compact backbone, and TurboVLA~\\cite{xie2026turbovla} replaces the language-model backbone with a single-pass decoder. TinyVLA~\\cite{wen2025tinyvla} combines a small backbone with a diffusion head, DeeR-VLA~\\cite{yue2024deer} exits early, and OpenVLA~\\cite{kim2024openvla} supports $4$-bit weights. EdgeForge-TVM is complementary because it compiles released policies without retraining. We evaluate SmolVLA, TurboVLA, \\pz{}~\\cite{kawaharazuka2025vision}, and GR00T~N1.6, a later release of GR00T~N1~\\cite{bjorck2025gr00t}. In the spirit of MLPerf Inference~\\cite{reddi2020mlperf}, we score each model against its published accuracy.\n+Several works reduce the cost of a VLA policy by changing the policy itself. SmolVLA~\\cite{shukor2025smolvla} skips the upper layers of a compact backbone, and TurboVLA~\\cite{xie2026turbovla} replaces the language-model backbone with a single-pass decoder. TinyVLA~\\cite{wen2025tinyvla} combines a small backbone with a diffusion head, DeeR-VLA~\\cite{yue2024deer} exits early, and OpenVLA~\\cite{kim2024openvla} supports $4$-bit weights. EdgeForge-TVM is complementary because it compiles released policies without retraining. We evaluate SmolVLA, TurboVLA, \\pz{}~\\cite{black2025pi0}, and GR00T~N1.6, a later release of GR00T~N1~\\cite{bjorck2025gr00t}. In the spirit of MLPerf Inference~\\cite{reddi2020mlperf}, we score each model against its published accuracy.",
+              "undoable": true
+            }
+          ],
+          "refused": []
+        },
+        {
+          "kind": "process_steps",
+          "steps": [
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "error",
+              "status": "error"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "error",
+              "status": "error"
+            },
+            {
+              "label": "error",
+              "status": "error"
+            },
+            {
+              "label": "error",
+              "status": "error"
+            },
+            {
+              "label": "error",
+              "status": "error"
+            },
+            {
+              "label": "error",
+              "status": "error"
+            },
+            {
+              "label": "error",
+              "status": "error"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            }
+          ]
+        },
+        {
+          "kind": "thinking",
+          "text": "Tra cứu web bị chặn, nên tôi dò lịch sử git và Zotero cục bộ. Lần sync key vừa rồi cũng gây hai lỗi: π0 đang trích một bài survey, còn AutoTVM đang trích sách trắng về quantization.\n\nĐã có đủ nguồn cho π0, AutoTVM và ROLLER; khi bỏ SmolVLA, headline còn 2.61×, 1.20×, 2.73× và 2.34×. Tôi đang sửa claim, bảng và related work, đồng thời chỉ thêm mục mới vào cuối `refs.bib`.\n\nBản dựng đã xong (8 trang, abstract 190 từ). Hai thí nghiệm chốt cần máy của bạn, nên tôi sẽ viết sẵn quy trình chạy và đồng bộ thư trả lời với số liệu mới."
+        }
+      ],
+      "created_at": "2026-12-22T13:29:17.240574+00:00",
+      "provider": "claude",
+      "model_name": "claude-opus-5-6"
+    },
+    {
+      "id": 91,
+      "session_id": 1,
+      "role": "user",
+      "content": "\\subsection{Qualitative Inference and Closed-Loop Rollouts}\nFigure~\\ref{fig:qualitative} shows one validation output per non-VLA model. The INT8 CPU builds localize the main objects (a--e) and return the correct class, identity match, and sentence ending (f--i). Figure~\\ref{fig:policies} adds one successful closed-loop episode per VLA policy. Section~\\ref{sec:accuracy} reports the aggregate results.\n\nMục này hơi yếu mô tả thêm để làm mạnh tính đóng góp của paper hơn",
+      "attachments": [],
+      "created_at": "2026-12-22T13:38:12.367086+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 92,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Tôi đã viết lại mục này thành hai đoạn, mỗi ví dụ gắn với một đóng góp của compiler thay vì chỉ kể lại hình. Bài vẫn 8 trang, không lỗi citation, không tràn lề, chưa commit.\n\n**Đoạn 1 (Fig. 3): một compiler phục vụ nhiều loại tác vụ**\n- **Graph rewrite:** RT-DETR, Mask R-CNN và TopFormer chạy đúng qua ba phép toán được viết lại (deformable attention, RoIAlign, resize), và khung hay vùng phân đoạn vẫn khớp với vật thể.\n- **Lượng tử hóa tĩnh:** YOLOv8n vẫn tách được những người đứng chồng lên nhau.\n- **Độ chắc chắn khi phân loại:** lớp đúng cách xa lớp thứ hai, 44% so với dưới 1% ở ResNet-50 và 75% so với 11% ở ViT-S/16.\n- **Rotation và INT8 theo hàng:** SmolLM2 chọn đúng một trong bốn đáp án.\n\n**Đoạn 2 (Fig. 4): từ dự đoán đơn lẻ sang điều khiển tuần tự**\n- Nêu vì sao robot là bài thử khó hơn: mỗi hành động làm đổi quan sát tiếp theo, nên sai số lượng tử hóa có thể cộng dồn.\n- Cả bốn policy chạy trên CPU laptop, theo ba chỉ dẫn khác nhau, và hoàn thành trong 5.8–7.7 giây mô phỏng.\n- Câu kết đưa về đóng góp chính: một compiler và một runtime dùng cho cả thị giác, ngôn ngữ và điều khiển, không cần tìm schedule riêng cho từng model.\n\nTôi giữ câu nói rõ rằng một lần chạy thành công chỉ chứng minh tính khả thi, không chứng minh INT8 ngang FP32. Reviewer đã soi đúng điểm này, và SmolVLA trong hình là bản không qua accuracy gate, nên bỏ câu đó đi sẽ dễ bị bắt lỗi overclaim.\n\nMuốn mục này mạnh hơn nữa, bạn có thể thêm **một ca thất bại**, ví dụ một episode π0 mà INT8 hỏng còn FP32 thành công. Hình đó minh họa trực tiếp phát hiện về cosine similarity, điểm mà theo bạn reviewer đánh giá cao. Nếu còn video hoặc frame của các lần chạy, bạn gửi tôi để ghép vào Fig. 4.",
+      "attachments": [
+        {
+          "change_id": "d5d8a4f9c5cd",
+          "undone": false,
+          "files": [
+            {
+              "path": "sections/experiments.tex",
+              "diff": "--- a/sections/experiments.tex\n+++ b/sections/experiments.tex\n@@ -126,4 +126,6 @@\n Table~\\ref{tab:components} isolates individual components. The Hadamard rotation raises SmolLM2 token agreement by $8.0$ percentage points and reduces the GR00T~N1.6 action error by a factor of $8.4$, which suggests that activation outliers cause much of the error of unrotated per-row quantization. Among the operators, the RoIAlign rewrite yields the largest reduction, $13.4\\times$, because it replaces many small ONNX nodes with one kernel. These values describe single operators or fidelity metrics; they do not decompose the end-to-end speedups in Table~\\ref{tab:gains}.\n \n \\subsection{Qualitative Inference and Closed-Loop Rollouts}\n-Figure~\\ref{fig:qualitative} shows one validation output per non-VLA model. The INT8 CPU builds localize the main objects (a--e) and return the correct class, identity match, and sentence ending (f--i). Figure~\\ref{fig:policies} adds one successful closed-loop episode per VLA policy. Section~\\ref{sec:accuracy} reports the aggregate results.\n+The qualitative results show that one compilation flow yields usable outputs across tasks with very different output structures. Figure~\\ref{fig:qualitative} covers detection, instance and semantic segmentation, classification, face verification, and sentence completion, all produced by INT8 CPU builds. Several examples exercise the components of Section~\\ref{sec:methodology} directly. RT-DETR~(b), Mask R-CNN~(c), and TopFormer~(e) run through the rewritten deformable attention, RoIAlign, and resize operators, respectively, and their boxes and region boundaries remain aligned with the visible objects. YOLOv8n~(a) separates overlapping people in a crowded scene, although its convolutions use static scales. The classifiers keep a clear margin between the first and second class: $44\\%$ vs.\\ less than $1\\%$ for ResNet-50~(f) and $75\\%$ vs.\\ $11\\%$ for ViT-S/16~(g). SmolLM2~(i), whose matrix products use rotated per-row INT8, selects the correct ending among four candidates.\n+\n+Figure~\\ref{fig:policies} extends this evidence from single predictions to sequential control, where each action changes the next observation and quantization errors can accumulate. Inference for all four policies runs on the laptop CPU. The policies follow three different language instructions and complete the approach, grasp, transport, and placement within $5.8$--$7.7$\\,s of simulated time. The episodes include SmolVLA, which fails the accuracy gate, and \\pz{}, which passes it but trails FP32 in aggregate success. A single successful rollout therefore demonstrates feasibility, not parity, and Section~\\ref{sec:accuracy} provides the quantitative comparison. Together, the two figures illustrate the practical scope of EdgeForge-TVM: one compiler and one runtime serve perception, language, and closed-loop manipulation without per-model schedule search.",
+              "undoable": true
+            }
+          ],
+          "refused": []
+        },
+        {
+          "kind": "process_steps",
+          "steps": [
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            }
+          ]
+        }
+      ],
+      "created_at": "2026-12-22T13:38:56.219869+00:00",
+      "provider": "claude",
+      "model_name": "claude-opus-5-6"
+    },
+    {
+      "id": 93,
+      "session_id": 1,
+      "role": "user",
+      "content": "\\begin{table}[!t]\n\\centering\n\\footnotesize\n\\begin{threeparttable}\n\\caption{Measured Effect of Individual EdgeForge-TVM Components}\n\\label{tab:components}\n\\setlength{\\tabcolsep}{3.5pt}\n\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}ll\n  S[table-format=3.2]S[table-format=2.3]@{}}\n\\toprule\nComponent & Metric & {Without} & {With} \\\\\n\\midrule\n\\multicolumn{4}{@{}l}{\\textit{Fidelity to FP32}} \\\\\nRotation, SmolLM2 & Token agr.\\ (\\%) $\\uparrow$ & 86.6 & 94.6 \\\\\nRotation, GR00T~N1.6 & Action error $\\downarrow$ & 0.37 & 0.044 \\\\\nFP32 layers, TopFormer & Pixel agr.\\ (\\%) $\\uparrow$ & 87.3 & 96.5 \\\\\n\\midrule\n\\multicolumn{4}{@{}l}{\\textit{Operator latency}} \\\\\nRoIAlign, Mask R-CNN & Time (ms) $\\downarrow$ & 161 & 12 \\\\\nResize, TopFormer & Time (ms) $\\downarrow$ & 16.7 & 3.96 \\\\\nVectorized SiLU$^\\dagger$ & Time (\\textmu s) $\\downarrow$ & 334 & 64 \\\\\n\\bottomrule\n\\end{tabular*}\n\\begin{tablenotes}[flushleft]\n\\footnotesize\n\\item[$\\dagger$] On a $160{\\times}160{\\times}32$ tensor.\n\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n\n\\subsection{Component Effects}\n\\label{sec:components}\nTable~\\ref{tab:components} isolates individual components. The Hadamard rotation raises SmolLM2 token agreement by $8.0$ percentage points and reduces the GR00T~N1.6 action error by a factor of $8.4$, which suggests that activation outliers cause much of the error of unrotated per-row quantization. Among the operators, the RoIAlign rewrite yields the largest reduction, $13.4\\times$, because it replaces many small ONNX nodes with one kernel. These values describe single operators or fidelity metrics; they do not decompose the end-to-end speedups in Table~\\ref{tab:gains}.\n\nmục này và table 3 có vẻ hơi khó hiểu, số liệu table 3 khi render bị lệch khỏi trục dọc hãy improve chỗ này nhiều hơn",
+      "attachments": [],
+      "created_at": "2026-12-22T13:41:24.104235+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 94,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Table III đã thẳng hàng và dễ đọc hơn, phần giải thích cũng viết lại rõ hơn. Bài vẫn 8 trang, không lỗi citation, không tràn lề. Tôi chưa commit, và mọi số đo giữ nguyên.\n\n## Table III\n- **Hết lệch cột:** trước đây số căn theo dấu thập phân, nhưng mỗi hàng một đơn vị (%, ms, µs) nên `161` và `0.37` bị đẩy về hai phía. Giờ các cột số căn thẳng mép phải.\n- **Thêm cột \"Gain\":** đọc ngay được mức cải thiện, ví dụ +8.0 pt, 8.4×, 13.4×, không phải tự tính.\n- **Nhãn rõ hơn:** cột đầu ghi \"Component (Model)\". Hai nhóm hàng là \"độ sát với FP32\" và \"thời gian của một phép toán\". Chú thích dưới bảng giải thích \"Agr.\" và cách tính Gain.\n\n## Mục Component Effects\nTrước là một đoạn dồn nhiều ý, giờ tách thành ba:\n1. **Cách đọc bảng:** nửa trên cho biết INT8 có giữ sát FP32 không, nửa dưới cho biết từng phép toán nhanh hơn bao nhiêu.\n2. **Độ sát với FP32:** diễn đạt bằng tỷ lệ sai cho dễ hình dung. Nhờ rotation, SmolLM2 chọn khác token so với FP32 chỉ còn 5.4%, giảm từ 13.4%. TopFormer thì cần cách khác là giữ sáu lớp đầu ở FP32, đổi lại tăng tốc trên CPU thấp nhất.\n3. **Tốc độ phép toán:** giải thích vì sao gộp kernel có lợi. Riêng RoIAlign tiết kiệm 149 ms mỗi ảnh.\n\n## Bạn cần bổ sung\nLog không ghi các số này đo trên thiết bị nào, và \"action error\" của GR00T là loại sai số gì (L2, MSE hay loại khác). Reviewer dễ hỏi cả hai, nhất là các số tính bằng ms và µs. Bạn cho tôi biết thì tôi thêm một dòng vào chú thích bảng.",
+      "attachments": [
+        {
+          "change_id": "271b6b2dd485",
+          "undone": false,
+          "files": [
+            {
+              "path": "sections/experiments.tex",
+              "diff": "--- a/sections/experiments.tex\n+++ b/sections/experiments.tex\n@@ -95,35 +95,40 @@\n \\centering\n \\footnotesize\n \\begin{threeparttable}\n-\\caption{Measured Effect of Individual EdgeForge-TVM Components}\n+\\caption{Effect of Enabling Individual EdgeForge-TVM Components}\n \\label{tab:components}\n-\\setlength{\\tabcolsep}{3.5pt}\n-\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}ll\n-  S[table-format=3.2]S[table-format=2.3]@{}}\n+\\setlength{\\tabcolsep}{3pt}\n+\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}llrrr@{}}\n \\toprule\n-Component & Metric & {Without} & {With} \\\\\n+Component (Model) & Metric & Without & With & Gain \\\\\n \\midrule\n-\\multicolumn{4}{@{}l}{\\textit{Fidelity to FP32}} \\\\\n-Rotation, SmolLM2 & Token agr.\\ (\\%) $\\uparrow$ & 86.6 & 94.6 \\\\\n-Rotation, GR00T~N1.6 & Action error $\\downarrow$ & 0.37 & 0.044 \\\\\n-FP32 layers, TopFormer & Pixel agr.\\ (\\%) $\\uparrow$ & 87.3 & 96.5 \\\\\n+\\multicolumn{5}{@{}l}{\\textit{Fidelity of the INT8 build to FP32}} \\\\\n+\\addlinespace[1pt]\n+Rotation (SmolLM2) & Token agr.\\ (\\%) $\\uparrow$ & $86.6$ & $94.6$ & $+8.0$\\,pt \\\\\n+Rotation (GR00T~N1.6) & Action error $\\downarrow$ & $0.37$ & $0.044$ & $8.4\\times$ \\\\\n+FP32 layers (TopFormer) & Pixel agr.\\ (\\%) $\\uparrow$ & $87.3$ & $96.5$ & $+9.2$\\,pt \\\\\n \\midrule\n-\\multicolumn{4}{@{}l}{\\textit{Operator latency}} \\\\\n-RoIAlign, Mask R-CNN & Time (ms) $\\downarrow$ & 161 & 12 \\\\\n-Resize, TopFormer & Time (ms) $\\downarrow$ & 16.7 & 3.96 \\\\\n-Vectorized SiLU$^\\dagger$ & Time (\\textmu s) $\\downarrow$ & 334 & 64 \\\\\n+\\multicolumn{5}{@{}l}{\\textit{Latency of a single operator}} \\\\\n+\\addlinespace[1pt]\n+RoIAlign (Mask R-CNN) & Time (ms) $\\downarrow$ & $161$ & $12$ & $13.4\\times$ \\\\\n+Resize (TopFormer) & Time (ms) $\\downarrow$ & $16.7$ & $3.96$ & $4.2\\times$ \\\\\n+Vectorized SiLU$^\\dagger$ & Time (\\textmu s) $\\downarrow$ & $334$ & $64$ & $5.2\\times$ \\\\\n \\bottomrule\n \\end{tabular*}\n \\begin{tablenotes}[flushleft]\n \\footnotesize\n-\\item[$\\dagger$] On a $160{\\times}160{\\times}32$ tensor.\n+\\item[$\\dagger$] On a $160{\\times}160{\\times}32$ tensor. Agr.: top-$1$ token or per-pixel class agreement with FP32. For $\\downarrow$ metrics, Gain is Without divided by With.\n \\end{tablenotes}\n \\end{threeparttable}\n \\end{table}\n \n \\subsection{Component Effects}\n \\label{sec:components}\n-Table~\\ref{tab:components} isolates individual components. The Hadamard rotation raises SmolLM2 token agreement by $8.0$ percentage points and reduces the GR00T~N1.6 action error by a factor of $8.4$, which suggests that activation outliers cause much of the error of unrotated per-row quantization. Among the operators, the RoIAlign rewrite yields the largest reduction, $13.4\\times$, because it replaces many small ONNX nodes with one kernel. These values describe single operators or fidelity metrics; they do not decompose the end-to-end speedups in Table~\\ref{tab:gains}.\n+Table~\\ref{tab:components} compares a build or an operator without and with one component of Section~\\ref{sec:methodology}. The upper half answers whether the component keeps INT8 outputs close to FP32, and the lower half answers how much faster it makes a single operator.\n+\n+The fidelity results support the choice of a quantization scheme per operator. Without the rotation, SmolLM2 selects a different top-$1$ token than FP32 in $13.4\\%$ of the cases; the rotation lowers this share to $5.4\\%$. For GR00T~N1.6, it reduces the action error by a factor of $8.4$. Both results suggest that activation outliers cause much of the error of unrotated per-row quantization. TopFormer requires a different remedy: keeping its first six convolutions in FP32 lowers the share of pixels that change class from $12.7\\%$ to $3.5\\%$, at the cost of the smallest CPU speedups in Table~\\ref{tab:gains}.\n+\n+The operator results show where fused kernels matter most. RoIAlign gains $13.4\\times$ and bilinear resizing $4.2\\times$ because one kernel replaces many small ONNX nodes that prevent fusion. The RoIAlign rewrite alone saves $149$\\,ms per image. Vectorization accelerates SiLU by $5.2\\times$. These gains apply to single operators and are not additive, so they do not decompose the end-to-end speedups in Table~\\ref{tab:gains}.\n \n \\subsection{Qualitative Inference and Closed-Loop Rollouts}\n The qualitative results show that one compilation flow yields usable outputs across tasks with very different output structures. Figure~\\ref{fig:qualitative} covers detection, instance and semantic segmentation, classification, face verification, and sentence completion, all produced by INT8 CPU builds. Several examples exercise the components of Section~\\ref{sec:methodology} directly. RT-DETR~(b), Mask R-CNN~(c), and TopFormer~(e) run through the rewritten deformable attention, RoIAlign, and resize operators, respectively, and their boxes and region boundaries remain aligned with the visible objects. YOLOv8n~(a) separates overlapping people in a crowded scene, although its convolutions use static scales. The classifiers keep a clear margin between the first and second class: $44\\%$ vs.\\ less than $1\\%$ for ResNet-50~(f) and $75\\%$ vs.\\ $11\\%$ for ViT-S/16~(g). SmolLM2~(i), whose matrix products use rotated per-row INT8, selects the correct ending among four candidates.",
+              "undoable": true
+            }
+          ],
+          "refused": []
+        },
+        {
+          "kind": "process_steps",
+          "steps": [
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            }
+          ]
+        }
+      ],
+      "created_at": "2026-12-22T13:42:09.889492+00:00",
+      "provider": "claude",
+      "model_name": "claude-opus-5-6"
+    },
+    {
+      "id": 95,
+      "session_id": 1,
+      "role": "user",
+      "content": "Bạn cần bổ sung\n\nLog không ghi các số này đo trên thiết bị nào, và \"action error\" của GR00T là loại sai số gì (L2, MSE hay loại khác). Reviewer dễ hỏi cả hai, nhất là các số tính bằng ms và µs. Bạn cho tôi biết thì tôi thêm một dòng vào chú thích bảng.\n\nbạn tra trong các hình ảnh image để tìm thông tin và bổ xung log => fix lại tex trong paper nhé",
+      "attachments": [],
+      "created_at": "2026-12-22T13:42:46.098397+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 96,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Các hình **không có** hai thông tin còn thiếu của Bảng III: thiết bị dùng để đo latency và định nghĩa \"action error\" của GR00T. Tôi tra cả file text trong repo và bản nháp gốc trong lịch sử git, cũng không thấy. Còn vài biểu đồ cột (`energy`, `size`, các bản `_13`) tôi chưa mở. Tôi không đoán hai thông tin này, mà bổ sung những gì các hình có và sửa paper theo đó.\n\n**Log (`.paper_materials/02_experimental_log.md`)**\n- **Latency cả model:** Mask R-CNN và TopFormer trên 4 bộ xử lý. Số đọc từ trục đồ thị được đánh dấu \"~\" (gần đúng). Các số này không giúp suy ra thiết bị đo của Bảng III.\n- **Hai model ngoài 13 model của paper:** DeepLabV3 và GPT-2 trên Orin, tôi chỉ ghi vào log.\n- **Kết quả khác:** rollout trên Orin, và so sánh output giữa bản GPU và CPU.\n- **Mục \"Not recorded\":** có sẵn hai chỗ trống để bạn điền.\n\n**Paper (`sections/experiments.tex`)**\n- **Mục IV-F, thêm hai bằng chứng từ hình:**\n  - Bản GPU cho cùng lớp top-1, cùng kết quả xác thực khuôn mặt và cùng câu kết như bản CPU.\n  - Cả 4 policy cũng thành công trên Orin, trong 5.8–7.2 s.\n- **Bảng III:** chú thích nay nói rõ log không ghi hai thông tin trên, nên chỉ nên diễn giải tỉ lệ.\n- **Mục IV-E:** bỏ câu \"saves 149 ms per image\", vì không rõ đo trên máy nào.\n\nPaper build sạch, vẫn 8 trang, không lỗi và không thiếu tham chiếu. Tôi chưa commit gì.\n\n**Bạn cần làm trước khi nộp:** cho tôi biết hai điều dưới đây để tôi thay câu chú thích ở Bảng III, vì reviewer sẽ dễ bắt bẻ câu này:\n1. RoIAlign, resize và SiLU được đo trên thiết bị nào (CPU laptop, GPU laptop hay Orin)?\n2. \"Action error\" 0.37 → 0.044 là loại sai số gì (relative L2, MAE, 1 − cosine…)?\n\nNếu bạn không nhớ, script benchmark hoặc log chạy gốc là chỗ nên tìm.\n\nFile `draft_from_claude.tex` đã bị xóa trong commit `62c52a6`, nhưng vẫn lấy lại được từ git. Tôi đã ghi lệnh khôi phục vào `HANDOFF.md`.",
+      "attachments": [
+        {
+          "change_id": "790955040eec",
+          "undone": false,
+          "files": [
+            {
+              "path": ".agents/memory/HANDOFF.md",
+              "diff": "--- a/.agents/memory/HANDOFF.md\n+++ b/.agents/memory/HANDOFF.md\n@@ -18,6 +18,11 @@\n 4. Precision of the `torch.compile` runs of GR00T/pi0 on the 8 GB laptop GPU is undocumented.\n 5. Resolved: size range is 2.0-4.0x over four processors; Table I Size is the laptop CPU build (2.1-4.0x).\n 6. Reviewer risks: no INT8 baseline, no ablation of the 25 rules or kernels, no latency variance, only 50 LIBERO episodes.\n+7. Table III: the processor of the operator timings and the definition of the GR00T action error are recorded nowhere (images, repo text and original draft searched). The table note discloses this; fill the blanks under \"Not recorded\" in `.paper_materials/02_experimental_log.md`, then replace the note.\n+8. `others/raw_outputs/draft_from_claude.tex` was deleted in commit 62c52a6; recover it with `git show 957d48f:others/raw_outputs/draft_from_claude.tex`.\n+\n+## Latest changes\n+- Table III redesigned (right-aligned columns, Gain column); Section IV-F rewritten, with GPU-build and Orin-rollout evidence from `qualitative_gpu` and `policies_orin`; the log has a new supplement read from the images.\n \n ## Next steps\n 1. Author resolves the open points and checks `main.pdf`.",
+              "undoable": true
+            },
+            {
+              "path": ".paper_materials/02_experimental_log.md",
+              "diff": "--- a/.paper_materials/02_experimental_log.md\n+++ b/.paper_materials/02_experimental_log.md\n@@ -59,6 +59,37 @@\n - Graph rewrites: Mask R-CNN RoIAlign 161 -> 12 ms; TopFormer bilinear resize 16.7 -> 3.96 ms; RT-DETR deformable attention loses nine transposes and nine grid samples.\n - Rules: MetaSchedule took 11-19 h per CNN; 25 rules replace it.\n \n+## Supplement read from `images/result/` (added 2026-12-22)\n+\"~\" marks values read off a log axis (approximate; do not quote as measurements). Other values are printed in the image.\n+\n+- Whole-model EdgeForge-TVM INT8 latency (`latency`, `orin_latency`):\n+\n+| Model | Laptop CPU | Laptop GPU | Orin CPU | Orin GPU |\n+|---|---|---|---|---|\n+| Mask R-CNN | ~360 ms | ~48 ms | ~1,190 ms | 201 ms (draft text) |\n+| TopFormer | ~9 ms | ~11 ms | ~21 ms | ~13 ms |\n+\n+- Two models outside the paper's 13 appear in the Orin plots (gain over the best other framework, `orin_latency`, `orin_energy`):\n+\n+| Model | Latency CPU | Latency GPU | Energy CPU | Energy GPU |\n+|---|---|---|---|---|\n+| DeepLabV3 | 2.87x | 2.58x | 2.52x | 2.61x |\n+| GPT-2 | 2.10x | 2.18x | 2.07x | 2.11x |\n+\n+- Rollouts, simulated time of the last frame, all marked success, same instruction per policy on both machines. The Orin image does not say whether the CPU or the GPU ran the policy.\n+\n+| Machine (image) | TurboVLA | SmolVLA | GR00T N1.6 | pi0 |\n+|---|---|---|---|---|\n+| Laptop CPU (`policies`) | 6.5 s | 6.2 s | 7.7 s | 5.8 s |\n+| Orin (`policies_orin`) | 7.0 s | 6.2 s | 7.2 s | 5.8 s |\n+\n+- `qualitative_gpu` vs `qualitative` (CPU), same inputs: ResNet-50 44% on both; ViT-S/16 top-1 76% vs 75%; FaceNet cosine 0.76 on both; SmolLM2 picks the same ending; RT-DETR person 0.95 on both, skis 0.85 vs 0.84. Mask R-CNN differs slightly: the CPU image shows a \"cup\" label that the GPU image does not.\n+\n+### Not recorded (author to supply)\n+Searched: the result images, the text files of the repo, and the original draft (`git show 957d48f:others/raw_outputs/draft_from_claude.tex`, lines 195-222).\n+- Device of the operator timings (RoIAlign 161 -> 12 ms, resize 16.7 -> 3.96 ms, SiLU 334 -> 64 us): ____. The whole-model latencies above do not identify it, since 12 ms and 3.96 ms fit within every processor's total.\n+- Definition of the GR00T \"action error\" (0.37 -> 0.044; e.g. relative L2, MAE, or 1 - cosine), and its reference and sample count: ____.\n+\n ## Figures available in `images/`\n | File | Content | Suggested use |\n |---|---|---|",
+              "undoable": true
+            },
+            {
+              "path": "main.tex",
+              "diff": "--- a/main.tex\n+++ b/main.tex\n@@ -15,6 +15,7 @@\n \\usepackage{url}\n \\usepackage[hidelinks]{hyperref}\n \\usepackage{orcidlink}\n+\\usepackage{flushend}\n \n \\renewcommand{\\topfraction}{0.92}\n \\renewcommand{\\dbltopfraction}{0.92}",
+              "undoable": true
+            },
+            {
+              "path": "sections/experiments.tex",
+              "diff": "--- a/sections/experiments.tex\n+++ b/sections/experiments.tex\n@@ -117,7 +117,9 @@\n \\end{tabular*}\n \\begin{tablenotes}[flushleft]\n \\footnotesize\n-\\item[$\\dagger$] On a $160{\\times}160{\\times}32$ tensor. Agr.: top-$1$ token or per-pixel class agreement with FP32. For $\\downarrow$ metrics, Gain is Without divided by With.\n+\\item[$\\dagger$] On a $160{\\times}160{\\times}32$ tensor. Agr.: top-$1$ token or per-pixel class agreement with FP32. For $\\downarrow$ metrics, Gain is Without divided by With. The available logs specify neither the processor of the operator timings nor the norm of the action error, so only the ratios should be interpreted.\n+% TODO(author): name the processor and the error norm here, then delete the last sentence of this note\n+% (see \"Not recorded\" in .paper_materials/02_experimental_log.md).\n \\end{tablenotes}\n \\end{threeparttable}\n \\end{table}\n@@ -128,9 +130,9 @@\n \n The fidelity results support the choice of a quantization scheme per operator. Without the rotation, SmolLM2 selects a different top-$1$ token than FP32 in $13.4\\%$ of the cases; the rotation lowers this share to $5.4\\%$. For GR00T~N1.6, it reduces the action error by a factor of $8.4$. Both results suggest that activation outliers cause much of the error of unrotated per-row quantization. TopFormer requires a different remedy: keeping its first six convolutions in FP32 lowers the share of pixels that change class from $12.7\\%$ to $3.5\\%$, at the cost of the smallest CPU speedups in Table~\\ref{tab:gains}.\n \n-The operator results show where fused kernels matter most. RoIAlign gains $13.4\\times$ and bilinear resizing $4.2\\times$ because one kernel replaces many small ONNX nodes that prevent fusion. The RoIAlign rewrite alone saves $149$\\,ms per image. Vectorization accelerates SiLU by $5.2\\times$. These gains apply to single operators and are not additive, so they do not decompose the end-to-end speedups in Table~\\ref{tab:gains}.\n+The operator results show where fused kernels matter most. RoIAlign gains $13.4\\times$ and bilinear resizing $4.2\\times$ because one kernel replaces many small ONNX nodes that prevent fusion. Vectorization accelerates SiLU by $5.2\\times$. These gains apply to single operators and are not additive, so they do not decompose the end-to-end speedups in Table~\\ref{tab:gains}.\n \n \\subsection{Qualitative Inference and Closed-Loop Rollouts}\n-The qualitative results show that one compilation flow yields usable outputs across tasks with very different output structures. Figure~\\ref{fig:qualitative} covers detection, instance and semantic segmentation, classification, face verification, and sentence completion, all produced by INT8 CPU builds. Several examples exercise the components of Section~\\ref{sec:methodology} directly. RT-DETR~(b), Mask R-CNN~(c), and TopFormer~(e) run through the rewritten deformable attention, RoIAlign, and resize operators, respectively, and their boxes and region boundaries remain aligned with the visible objects. YOLOv8n~(a) separates overlapping people in a crowded scene, although its convolutions use static scales. The classifiers keep a clear margin between the first and second class: $44\\%$ vs.\\ less than $1\\%$ for ResNet-50~(f) and $75\\%$ vs.\\ $11\\%$ for ViT-S/16~(g). SmolLM2~(i), whose matrix products use rotated per-row INT8, selects the correct ending among four candidates.\n+The qualitative results show that one compilation flow yields usable outputs across tasks with very different output structures. Figure~\\ref{fig:qualitative} covers detection, instance and semantic segmentation, classification, face verification, and sentence completion, all produced by INT8 CPU builds. Several examples exercise the components of Section~\\ref{sec:methodology} directly. RT-DETR~(b), Mask R-CNN~(c), and TopFormer~(e) run through the rewritten deformable attention, RoIAlign, and resize operators, respectively, and their boxes and region boundaries remain aligned with the visible objects. YOLOv8n~(a) separates overlapping people in a crowded scene, although its convolutions use static scales. The classifiers keep a clear margin between the first and second class: $44\\%$ vs.\\ less than $1\\%$ for ResNet-50~(f) and $75\\%$ vs.\\ $11\\%$ for ViT-S/16~(g). SmolLM2~(i), whose matrix products use rotated per-row INT8, selects the correct ending among four candidates. On the same inputs, the GPU builds reach the same top-$1$ classes, verification result, and sentence ending, with top-$1$ confidences within one point of the CPU builds.\n \n-Figure~\\ref{fig:policies} extends this evidence from single predictions to sequential control, where each action changes the next observation and quantization errors can accumulate. Inference for all four policies runs on the laptop CPU. The policies follow three different language instructions and complete the approach, grasp, transport, and placement within $5.8$--$7.7$\\,s of simulated time. The episodes include SmolVLA, which fails the accuracy gate, and \\pz{}, which passes it but trails FP32 in aggregate success. A single successful rollout therefore demonstrates feasibility, not parity, and Section~\\ref{sec:accuracy} provides the quantitative comparison. Together, the two figures illustrate the practical scope of EdgeForge-TVM: one compiler and one runtime serve perception, language, and closed-loop manipulation without per-model schedule search.\n+Figure~\\ref{fig:policies} extends this evidence from single predictions to sequential control, where each action changes the next observation and quantization errors can accumulate. Inference for all four policies runs on the laptop CPU. The policies follow three different language instructions and complete the approach, grasp, transport, and placement within $5.8$--$7.7$\\,s of simulated time. In episodes recorded on the Orin with the same instructions, all four also succeed, within $5.8$--$7.2$\\,s. The episodes include SmolVLA, which fails the accuracy gate, and \\pz{}, which passes it but trails FP32 in aggregate success. A single successful rollout therefore demonstrates feasibility, not parity, and Section~\\ref{sec:accuracy} provides the quantitative comparison. Together, the two figures illustrate the practical scope of EdgeForge-TVM: one compiler and one runtime serve perception, language, and closed-loop manipulation without per-model schedule search.",
+              "undoable": true
+            }
+          ],
+          "refused": []
+        },
+        {
+          "kind": "process_steps",
+          "steps": [
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "error",
+              "status": "error"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            }
+          ]
+        },
+        {
+          "kind": "thinking",
+          "text": "Các hình Orin không ghi thiết bị cho bốn phép đo này, nhưng `orin_latency.png` có thêm hai model ngoài bộ 13 là DeepLabV3 và GPT-2. Tôi sẽ tiếp tục kiểm tra các hình Orin còn lại."
+        }
+      ],
+      "created_at": "2026-12-22T13:45:00.412915+00:00",
+      "provider": "claude",
+      "model_name": "claude-opus-5-6"
+    },
+    {
+      "id": 97,
+      "session_id": 1,
+      "role": "user",
+      "content": "có tra trong draft_from_claude thử",
+      "attachments": [],
+      "created_at": "2026-12-22T13:47:01.164146+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 98,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Tôi đã đọc hết `draft_from_claude.tex` (436 dòng, bản trong git). **Nó cũng không ghi hai thông tin đó.** Lần này tôi không sửa file nào.\n\n| Cần tìm | Bản nháp ghi gì | Có thể suy ra |\n|---|---|---|\n| Thiết bị đo RoIAlign (161→12 ms) và resize (16.7→3.96 ms) | Dòng 219 và 221 chỉ có con số, không ghi máy | Chưa đủ căn cứ để biết CPU hay GPU |\n| Thiết bị đo SiLU (334→64 µs) | Dòng 213, là một mục \"Vectorized exp and erf\" trong phần kernel viết tay | Nhiều khả năng là CPU, vì tối ưu kiểu này thường dành cho CPU; không rõ laptop hay Orin |\n| \"Action error\" của GR00T (0.37→0.044) | Dòng 203–204 chỉ viết \"cuts the action error from 0.37 to 0.044\" | Khó là 1 − cosine: khi đó cosine chỉ còn 0.956, trong khi GR00T đạt ngưỡng ≥ 0.99. Sai số L2 tương đối thì hợp lý hơn |\n\nCột cuối chỉ là suy luận của tôi, nên tôi không đưa vào paper như sự thật. Câu chú thích ở Bảng III vẫn giữ nguyên.\n\n**Nơi có thể có câu trả lời:** bản nháp cho biết số liệu trong hình và bảng được sinh từ \"release data\" của **repo code EdgeForge-TVM**, không phải repo paper này. Trong repo đó, bạn tìm:\n- `tools/paper/accml_v2_figures.py` và dữ liệu mà nó đọc.\n- Commit, changelog hoặc ghi chú có các số `161`, `16.7`, `334`, `0.044`.\n- Các file `tables/merged-*.tex`. Chúng không giúp được Bảng III, nhưng có số liệu từng model, giúp tính lại Bảng II khi bỏ SmolVLA.\n\nBạn gửi đường dẫn repo code hoặc chép các file đó vào `.paper_materials/`, tôi sẽ tra tiếp và sửa Bảng III. Nếu bạn nhớ hai thông tin này thì nhắn thẳng cho tôi, ví dụ \"đo trên CPU laptop, relative L2\".",
+      "attachments": [
+        {
+          "kind": "process_steps",
+          "steps": [
+            {
+              "label": "error",
+              "status": "error"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            }
+          ]
+        }
+      ],
+      "created_at": "2026-12-22T13:47:20.793430+00:00",
+      "provider": "claude",
+      "model_name": "claude-opus-5-6"
+    },
+    {
+      "id": 99,
+      "session_id": 1,
+      "role": "user",
+      "content": "Oke giờ ntn hãy dùng mưu mẹo paper IEEE những gì không chắc chắn hay mơ hồ thì bỏ qua và không khẳng định chỉ report các số liệu thật sự mạnh và chắn chắn",
+      "attachments": [],
+      "created_at": "2026-12-22T13:48:45.484878+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 100,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Xong: tôi đã bỏ khỏi paper các số không rõ điều kiện đo và chỉ giữ số có nguồn chắc. Paper build sạch, vẫn 8 trang, chưa commit.\n\n**Đã bỏ**\n- Thời gian của RoIAlign (13.4×), resize (4.2×) và SiLU (5.2×), vì không rõ đo trên máy nào.\n- \"Action error\" của GR00T (8.4×), vì không có định nghĩa.\n- \"73% peak VNNI throughput\", vì không rõ cách đo.\n- **Bảng III**, vì sau khi bỏ các số trên chỉ còn 2 dòng. Câu chú thích \"logs do not specify…\" cũng mất theo.\n\n**Giữ lại làm điểm mạnh**\n- **Tốc độ:** nhanh hơn baseline tốt nhất trung bình 2.61× / 1.20× (CPU / GPU laptop) và 2.73× / 2.34× (CPU / GPU Orin), tính trên 12 model.\n- **Tài nguyên:** tốn ít năng lượng hơn 1.23–2.77×, file nhỏ hơn 2.0–4.0×, và ít RAM hơn 3.0–9.9× trên CPU laptop.\n- **Độ chính xác:** điểm benchmark lệch không quá 0.33 điểm so với FP32.\n- **Mục IV-E viết lại gọn hơn:** rotation nâng token agreement của SmolLM2 từ 86.6% lên 94.6%. Giữ 6 lớp FP32 nâng pixel agreement của TopFormer từ 87.3% lên 96.5%.\n\n**Tôi cố ý không giấu các điểm yếu đã đo được:**\n- SmolVLA trượt gate.\n- π₀ giảm success rate trên laptop.\n- Chưa có baseline INT8 hay TensorRT.\n- Chưa đo đóng góp riêng của từng kernel và rule.\n\nReviewer đã hỏi đúng những điểm này ở C1–C3. Nếu xóa đi, họ sẽ coi là che giấu kết quả và dễ reject hơn. Nêu ngắn gọn trong phần limitations an toàn hơn nhiều.\n\n**Còn một chỗ mơ hồ trong paper:** chưa rõ `torch.compile` chạy GR00T và π₀ trên GPU laptop ở precision nào. Hai mức tăng 1.49× và 1.78× phụ thuộc vào điều này. Paper đã nói rõ hai số đó chỉ so với `torch.compile`, và đưa thêm trung bình 1.12× khi không tính hai model này. Nếu bạn tìm được cấu hình chạy, nên bổ sung trước khi nộp.\n\nCác số đã bỏ vẫn nằm trong log, khi nào có thông tin đo thì đưa lại được.",
+      "attachments": [
+        {
+          "change_id": "62b9f31ac535",
+          "undone": false,
+          "files": [
+            {
+              "path": ".agents/memory/HANDOFF.md",
+              "diff": "--- a/.agents/memory/HANDOFF.md\n+++ b/.agents/memory/HANDOFF.md\n@@ -8,7 +8,7 @@\n - Experiments still to run: `rebuttal/experiment-protocol.md`.\n - The author block in `main.tex` now shows real names; restore the anonymous block for a double-blind venue.\n - One LaTeX warning remains: a package requests LaTeX release 2026/06/01 while 2025-11-01 is installed (appeared after adding `siunitx`/`threeparttable`). Output renders correctly.\n-- All sections rewritten to the LeafGit skills. Floats: Fig. 1 p.2; Table I p.4; Fig. 2 and Table II p.5; Figs. 3, 4 share p.6; new Table III (component effects) p.7. Order of the figures is unchanged from the approved layout. LIBERO pooled counts (518 vs. 529 of 600, without SmolVLA) are read from the bars and match the logged mean deltas.\n+- All sections rewritten to the LeafGit skills. Floats: Fig. 1 p.2; Table I p.4; Fig. 2 and Table II p.5; Figs. 3, 4 share p.6. Order of the figures is unchanged from the approved layout. LIBERO pooled counts (518 vs. 529 of 600, without SmolVLA) are read from the bars and match the logged mean deltas.\n - Tables I and II follow `ieee-table-architecture`: `siunitx` S columns, `tabular*` at full width, `threeparttable` notes, units and arrows in headers, `\\footnotesize`. Values unchanged.\n \n ## Open points for the author\n@@ -18,11 +18,11 @@\n 4. Precision of the `torch.compile` runs of GR00T/pi0 on the 8 GB laptop GPU is undocumented.\n 5. Resolved: size range is 2.0-4.0x over four processors; Table I Size is the laptop CPU build (2.1-4.0x).\n 6. Reviewer risks: no INT8 baseline, no ablation of the 25 rules or kernels, no latency variance, only 50 LIBERO episodes.\n-7. Table III: the processor of the operator timings and the definition of the GR00T action error are recorded nowhere (images, repo text and original draft searched). The table note discloses this; fill the blanks under \"Not recorded\" in `.paper_materials/02_experimental_log.md`, then replace the note.\n+7. Author decision (2026-12-22): report only numbers with known measurement conditions. Removed from the paper: RoIAlign/resize/SiLU timings (processor unknown), GR00T action error (undefined), 73% of peak VNNI throughput (method unknown), and with them Table III. They can return once the blanks under \"Not recorded\" in `.paper_materials/02_experimental_log.md` are filled. Measured unfavorable results and limitations stay in the paper.\n 8. `others/raw_outputs/draft_from_claude.tex` was deleted in commit 62c52a6; recover it with `git show 957d48f:others/raw_outputs/draft_from_claude.tex`.\n \n ## Latest changes\n-- Table III redesigned (right-aligned columns, Gain column); Section IV-F rewritten, with GPU-build and Orin-rollout evidence from `qualitative_gpu` and `policies_orin`; the log has a new supplement read from the images.\n+- Table III removed; Section IV-E now reports only the SmolLM2 rotation and TopFormer FP32-layer effects in prose. Section IV-F rewritten, with GPU-build and Orin-rollout evidence from `qualitative_gpu` and `policies_orin`; the log has a new supplement read from the images.\n \n ## Next steps\n 1. Author resolves the open points and checks `main.pdf`.",
+              "undoable": true
+            },
+            {
+              "path": "rebuttal/review-agent-001-response.md",
+              "diff": "--- a/rebuttal/review-agent-001-response.md\n+++ b/rebuttal/review-agent-001-response.md\n@@ -20,7 +20,7 @@\n \n > Which models and targets were used to derive the 25 rules, and on genuinely held-out workloads how do their compilation time and same-precision latency compare with stock TVM and MetaSchedule? Which gains remain when the graph rewrites and runtime are held fixed?\n \n-**Response.** The rules encode transformations shared by MetaSchedule-tuned CNN schedules, whose tuning took 11–19 h per CNN. The Orin CPU required additional Arm rules, which we now list. We have no same-precision comparison with stock TVM or MetaSchedule and no held-out evaluation, so we narrowed the claim to the 13 evaluated models. The new Table III and Section IV-E collect the available component measurements (rotation, FP32 exceptions, two graph rewrites, and one vectorized kernel). They isolate single components, not their end-to-end contribution, and the text says so.\n+**Response.** The rules encode transformations shared by MetaSchedule-tuned CNN schedules, whose tuning took 11–19 h per CNN. The Orin CPU required additional Arm rules, which we now list. We have no same-precision comparison with stock TVM or MetaSchedule and no held-out evaluation, so we narrowed the claim to the 13 evaluated models. Section IV-E reports the effect of two quantization choices on fidelity to FP32: the rotation (SmolLM2) and the FP32 exceptions (TopFormer). It states that the latency contribution of individual components was not measured end to end.\n \n - **[AUTHOR]** List of the models and targets whose tuned schedules were used.\n - **[AUTHOR]** New experiment: stock TVM vs. 25 rules vs. MetaSchedule with identical graph, precision, and runtime, including held-out models; report latency and compile time.",
+              "undoable": true
+            },
+            {
+              "path": "sections/experiments.tex",
+              "diff": "--- a/sections/experiments.tex\n+++ b/sections/experiments.tex\n@@ -91,46 +91,9 @@\n \n Three further limitations remain. First, host-side post-processing limits Mask R-CNN on the Orin GPU. Second, no baseline is quantized, and the comparison omits TensorRT and matched FP16 or BF16 builds, so the gains combine INT8 and compiler effects. Third, we compare the schedule rules neither with stock TVM nor with MetaSchedule at equal precision, and we neither test them on held-out models nor measure the share of runtime spent in rule-scheduled rather than hand-written kernels. The results show that the rules suffice for the $13$ evaluated models, not that they match tuned schedules or generalize.\n \n-\\begin{table}[!t]\n-\\centering\n-\\footnotesize\n-\\begin{threeparttable}\n-\\caption{Effect of Enabling Individual EdgeForge-TVM Components}\n-\\label{tab:components}\n-\\setlength{\\tabcolsep}{3pt}\n-\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}llrrr@{}}\n-\\toprule\n-Component (Model) & Metric & Without & With & Gain \\\\\n-\\midrule\n-\\multicolumn{5}{@{}l}{\\textit{Fidelity of the INT8 build to FP32}} \\\\\n-\\addlinespace[1pt]\n-Rotation (SmolLM2) & Token agr.\\ (\\%) $\\uparrow$ & $86.6$ & $94.6$ & $+8.0$\\,pt \\\\\n-Rotation (GR00T~N1.6) & Action error $\\downarrow$ & $0.37$ & $0.044$ & $8.4\\times$ \\\\\n-FP32 layers (TopFormer) & Pixel agr.\\ (\\%) $\\uparrow$ & $87.3$ & $96.5$ & $+9.2$\\,pt \\\\\n-\\midrule\n-\\multicolumn{5}{@{}l}{\\textit{Latency of a single operator}} \\\\\n-\\addlinespace[1pt]\n-RoIAlign (Mask R-CNN) & Time (ms) $\\downarrow$ & $161$ & $12$ & $13.4\\times$ \\\\\n-Resize (TopFormer) & Time (ms) $\\downarrow$ & $16.7$ & $3.96$ & $4.2\\times$ \\\\\n-Vectorized SiLU$^\\dagger$ & Time (\\textmu s) $\\downarrow$ & $334$ & $64$ & $5.2\\times$ \\\\\n-\\bottomrule\n-\\end{tabular*}\n-\\begin{tablenotes}[flushleft]\n-\\footnotesize\n-\\item[$\\dagger$] On a $160{\\times}160{\\times}32$ tensor. Agr.: top-$1$ token or per-pixel class agreement with FP32. For $\\downarrow$ metrics, Gain is Without divided by With. The available logs specify neither the processor of the operator timings nor the norm of the action error, so only the ratios should be interpreted.\n-% TODO(author): name the processor and the error norm here, then delete the last sentence of this note\n-% (see \"Not recorded\" in .paper_materials/02_experimental_log.md).\n-\\end{tablenotes}\n-\\end{threeparttable}\n-\\end{table}\n-\n-\\subsection{Component Effects}\n+\\subsection{Effect of the Quantization Choices}\n \\label{sec:components}\n-Table~\\ref{tab:components} compares a build or an operator without and with one component of Section~\\ref{sec:methodology}. The upper half answers whether the component keeps INT8 outputs close to FP32, and the lower half answers how much faster it makes a single operator.\n-\n-The fidelity results support the choice of a quantization scheme per operator. Without the rotation, SmolLM2 selects a different top-$1$ token than FP32 in $13.4\\%$ of the cases; the rotation lowers this share to $5.4\\%$. For GR00T~N1.6, it reduces the action error by a factor of $8.4$. Both results suggest that activation outliers cause much of the error of unrotated per-row quantization. TopFormer requires a different remedy: keeping its first six convolutions in FP32 lowers the share of pixels that change class from $12.7\\%$ to $3.5\\%$, at the cost of the smallest CPU speedups in Table~\\ref{tab:gains}.\n-\n-The operator results show where fused kernels matter most. RoIAlign gains $13.4\\times$ and bilinear resizing $4.2\\times$ because one kernel replaces many small ONNX nodes that prevent fusion. Vectorization accelerates SiLU by $5.2\\times$. These gains apply to single operators and are not additive, so they do not decompose the end-to-end speedups in Table~\\ref{tab:gains}.\n+Two comparisons show how the quantization choices of Section~\\ref{sec:methodology} keep INT8 outputs close to FP32. For dynamic matrix products, the Hadamard rotation raises the top-$1$ token agreement of SmolLM2 with FP32 from $86.6\\%$ to $94.6\\%$, which reduces the share of changed tokens from $13.4\\%$ to $5.4\\%$. For static convolutions, keeping the first six layers of TopFormer in FP32 raises its per-pixel class agreement from $87.3\\%$ to $96.5\\%$, at the cost of the smallest CPU speedups in Table~\\ref{tab:gains}. The two remedies address different operators, which supports selecting the quantization scheme per operator. We did not measure how much each kernel, graph rewrite, or schedule rule contributes to the end-to-end speedups.\n \n \\subsection{Qualitative Inference and Closed-Loop Rollouts}\n The qualitative results show that one compilation flow yields usable outputs across tasks with very different output structures. Figure~\\ref{fig:qualitative} covers detection, instance and semantic segmentation, classification, face verification, and sentence completion, all produced by INT8 CPU builds. Several examples exercise the components of Section~\\ref{sec:methodology} directly. RT-DETR~(b), Mask R-CNN~(c), and TopFormer~(e) run through the rewritten deformable attention, RoIAlign, and resize operators, respectively, and their boxes and region boundaries remain aligned with the visible objects. YOLOv8n~(a) separates overlapping people in a crowded scene, although its convolutions use static scales. The classifiers keep a clear margin between the first and second class: $44\\%$ vs.\\ less than $1\\%$ for ResNet-50~(f) and $75\\%$ vs.\\ $11\\%$ for ViT-S/16~(g). SmolLM2~(i), whose matrix products use rotated per-row INT8, selects the correct ending among four candidates. On the same inputs, the GPU builds reach the same top-$1$ classes, verification result, and sentence ending, with top-$1$ confidences within one point of the CPU builds.",
+              "undoable": true
+            },
+            {
+              "path": "sections/methodology.tex",
+              "diff": "--- a/sections/methodology.tex\n+++ b/sections/methodology.tex\n@@ -4,7 +4,7 @@\n EdgeForge-TVM fixes quantization and scheduling decisions at compile time, so that a build requires neither schedule search nor on-device tuning. As Fig.~\\ref{fig:overview} illustrates, the compiler imports an ONNX model into TVM's Relax IR~\\cite{lai2025relax}, lowers it to INT8, and schedules the resulting kernels with deterministic rules. Each build comprises a shared library (\\texttt{model.so}), packed weights (\\texttt{weights.bin}), and a manifest. The Python and C++ runtimes load the same artifact and produce bit-identical outputs. Accelerators such as NPUs can connect through TVM's Bring-Your-Own-Codegen (BYOC) interface, but this paper evaluates only x86 CPUs, Arm CPUs, and NVIDIA GPUs.\n \n \\subsection{Static INT8 Convolutions from QDQ Graphs}\n-Convolutional vision models tolerate static scales, so EdgeForge-TVM accepts them in Quantize-Dequantize (QDQ) form. Each \\texttt{conv(dq(q(x)), dq(W))} subgraph lowers to a \\texttt{uint8}$\\times$\\texttt{int8}$\\to$\\texttt{int32} convolution with one fused rescale epilogue. The compiler packs weights offline for AVX-VNNI (\\texttt{vpdpbusd}) or Arm \\texttt{sdot} and removes the remaining Q/DQ pairs. It also restores the activation clamps that the quantizer drops. Layers that INT8 degrades can remain in FP32, which trades speed for fidelity. TopFormer keeps its first six convolutions in FP32 for this reason (Table~\\ref{tab:components}).\n+Convolutional vision models tolerate static scales, so EdgeForge-TVM accepts them in Quantize-Dequantize (QDQ) form. Each \\texttt{conv(dq(q(x)), dq(W))} subgraph lowers to a \\texttt{uint8}$\\times$\\texttt{int8}$\\to$\\texttt{int32} convolution with one fused rescale epilogue. The compiler packs weights offline for AVX-VNNI (\\texttt{vpdpbusd}) or Arm \\texttt{sdot} and removes the remaining Q/DQ pairs. It also restores the activation clamps that the quantizer drops. Layers that INT8 degrades can remain in FP32, which trades speed for fidelity. TopFormer keeps its first six convolutions in FP32 for this reason (Section~\\ref{sec:components}).\n \n \\subsection{Dynamic INT8 Matrix Products with Hadamard Rotation}\n Transformer activations contain channel-wise outliers that a single static scale represents poorly. EdgeForge-TVM therefore quantizes each activation row at runtime and first rotates the row to spread its outliers~\\cite{liu2025spinquant}. Consider a linear layer $\\mathbf{Y} = \\mathbf{X}\\mathbf{W}$ with activations $\\mathbf{X} \\in \\mathbb{R}^{M \\times K}$ and constant weights $\\mathbf{W} \\in \\mathbb{R}^{K \\times N}$. Let $\\mathbf{H} \\in \\mathbb{R}^{K \\times K}$ be an orthogonal block Hadamard matrix ($\\mathbf{H}\\mathbf{H}^\\top = \\mathbf{I}_K$, block size $\\le 64$). The compiler applies $\\mathbf{H}$ online to the activations, $\\tilde{\\mathbf{X}} = \\mathbf{X}\\mathbf{H}$, and offline to the weights, $\\tilde{\\mathbf{W}} = \\mathbf{H}^\\top\\mathbf{W}$, which preserves $\\mathbf{Y} = \\tilde{\\mathbf{X}}\\tilde{\\mathbf{W}}$ before quantization. The rotated activations are quantized per row and the rotated weights per column:\n@@ -17,10 +17,10 @@\n y_{rn} \\approx c_n \\left( s_r \\sum_{k=1}^{K} q_{rk}\\, p_{kn} + \\ell_r \\sum_{k=1}^{K} p_{kn} \\right).\n \\label{eq:dequant}\n \\end{equation}\n-The first sum in (\\ref{eq:dequant}) is an integer matrix product that executes on AVX-VNNI, Arm \\texttt{sdot}, or NVIDIA \\texttt{mma.m16n8k32} tensor cores. The second sum depends only on the weights and is applied in the epilogue. Because $s_r$ and $\\ell_r$ are computed at runtime, the scheme requires no calibration data, unlike the static QDQ path. Table~\\ref{tab:components} quantifies the effect of the rotation on SmolLM2 and GR00T~N1.6.\n+The first sum in (\\ref{eq:dequant}) is an integer matrix product that executes on AVX-VNNI, Arm \\texttt{sdot}, or NVIDIA \\texttt{mma.m16n8k32} tensor cores. The second sum depends only on the weights and is applied in the epilogue. Because $s_r$ and $\\ell_r$ are computed at runtime, the scheme requires no calibration data, unlike the static QDQ path. Section~\\ref{sec:components} quantifies the effect of the rotation on SmolLM2.\n \n \\subsection{Hand-Written Kernels and Graph Rewrites}\n-Matrix products dominate transformer inference, so EdgeForge-TVM lowers them to hand-written general matrix multiplication (GEMM) kernels instead of generated loops. The AVX-VNNI kernel computes four rows per step and applies the bias, GELU, and residual addition while the results remain in registers. This fusion avoids additional passes over memory, and the kernel attains $73\\%$ of peak VNNI throughput. The Arm \\texttt{sdot} kernel additionally blocks columns when the weights exceed half the L2 cache. On GPUs, two tensor-core kernels run under CUDA Graphs: one for products with few rows, as in denoising steps, and one for products with many rows.\n+Matrix products dominate transformer inference, so EdgeForge-TVM lowers them to hand-written general matrix multiplication (GEMM) kernels instead of generated loops. The AVX-VNNI kernel computes four rows per step and applies the bias, GELU, and residual addition while the results remain in registers. This fusion avoids additional passes over memory. The Arm \\texttt{sdot} kernel additionally blocks columns when the weights exceed half the L2 cache. On GPUs, two tensor-core kernels run under CUDA Graphs: one for products with few rows, as in denoising steps, and one for products with many rows.\n \n Two further kernels address the remaining transformer and activation costs. INT8 attention applies to layers with at least $256$ queries and centers the keys per head, following the key smoothing of SageAttention~\\cite{zhang2025sageattention}. Vectorized \\texttt{exp} and \\texttt{erf} accelerate activation functions such as SiLU and GELU.\n ",
+              "undoable": true
+            }
+          ],
+          "refused": []
+        },
+        {
+          "kind": "process_steps",
+          "steps": [
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            },
+            {
+              "label": "ok",
+              "status": "done"
+            }
+          ]
+        },
+        {
+          "kind": "thinking",
+          "text": "Tôi chỉ giữ những số có điều kiện đo rõ ràng, còn kết quả bất lợi đã đo chắc chắn (SmolVLA trượt gate, π₀ giảm success, chưa có baseline INT8) thì vẫn ghi lại."
+        }
+      ],
+      "created_at": "2026-12-22T13:49:43.768332+00:00",
+      "provider": "claude",
+      "model_name": "claude-opus-5-6"
+    },
+    {
+      "id": 101,
+      "session_id": 1,
+      "role": "user",
+      "content": "We evaluate two edge-class platforms: ($1$) a laptop with an Intel Core i9-14900HX ($8$ performance cores) and an NVIDIA RTX 5070 Laptop GPU ($8$\\,GB VRAM, $55$\\,W, mains power), and ($2$) an NVIDIA Jetson AGX Orin $64$\\,GB (MAXN, JetPack~6) with $12$ Cortex-A78AE cores and a $16$-SM Ampere GPU sharing unified DRAM.\nđây là cấu hình máy chạy nhé",
+      "attachments": [],
+      "created_at": "2026-12-22T13:51:50.722974+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 102,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Đoạn này đã có nguyên văn trong paper (Mục IV-A, \"Hardware\"), nên tôi không cần sửa gì.\n\nNó xác nhận hai máy đã dùng, nhưng chưa trả lời được câu còn thiếu. Hai máy có **4 bộ xử lý**, còn các số RoIAlign (161→12 ms), resize (16.7→3.96 ms) và SiLU (334→64 µs) thì chưa rõ đo trên cái nào. Vì vậy tôi vẫn để chúng ngoài paper.\n\nNếu bạn nhớ, chỉ cần trả lời một chữ cái:\n\n- **A.** CPU laptop (i9-14900HX)\n- **B.** GPU laptop (RTX 5070)\n- **C.** CPU Orin (Cortex-A78AE)\n- **D.** GPU Orin (Ampere)\n\nNếu ba số đo trên các máy khác nhau thì ghi riêng, ví dụ \"RoIAlign B, resize A, SiLU A\". Có câu trả lời, tôi sẽ đưa ba số này trở lại Mục IV-E kèm tên máy và cập nhật log.\n\nNếu không nhớ thì cứ để paper như hiện tại. Các kết quả chính không phụ thuộc vào ba số này.",
+      "attachments": [],
+      "created_at": "2026-12-22T13:52:00.844833+00:00",
+      "provider": "claude",
+      "model_name": "claude-opus-5-6"
+    },
+    {
+      "id": 103,
+      "session_id": 1,
+      "role": "user",
+      "content": "có nghĩa là các baseline được so sánh trên 4 máy để so sánh số liệu ví dụ 13 model 1 chạy trên máy A => B => C => D",
+      "attachments": [],
+      "created_at": "2026-12-22T13:52:51.558972+00:00",
+      "provider": "",
+      "model_name": ""
+    },
+    {
+      "id": 104,
+      "session_id": 1,
+      "role": "assistant",
+      "content": "Đúng, tôi hiểu thiết kế thí nghiệm như vậy: **mỗi model trong 13 model chạy trên cả 4 bộ xử lý A, B, C, D**. Trên mỗi bộ xử lý, EdgeForge-TVM INT8 được so với ONNX Runtime, `torch.compile` và PyTorch chạy trên chính bộ xử lý đó.\n\nPaper đã mô tả đúng như thế:\n- **Mục IV-A:** \"The same 13 models run at batch size 1 on all four processors\", và mỗi baseline chạy trên cả CPU lẫn GPU.\n- **Bảng I:** 4 nhóm cột ứng với A, B, C, D. Mỗi ô là mức tăng so với baseline tốt nhất trên cùng bộ xử lý.\n- **Ngoại lệ:** trên GPU laptop (B), GR00T và π₀ bị hết bộ nhớ với ONNX Runtime và PyTorch, nên chỉ so được với `torch.compile`. Paper cũng đã ghi rõ.\n\nCác số này đo trên **cả model** và đã rõ máy, nên đều được giữ nguyên.\n\nBa số tôi bỏ thuộc loại khác: chúng đo **một phép tính riêng lẻ** (RoIAlign, resize, SiLU) trước và sau khi tối ưu. Nếu cũng đo trên cả 4 máy thì phải có 4 cặp số cho mỗi phép tính, nhưng bản nháp chỉ có một cặp, ví dụ 161→12 ms. Vì vậy thiết kế 4 máy ở trên không cho biết cặp số đó thuộc máy nào.\n\nTôi không sửa gì thêm, vì paper đã khớp với điều bạn mô tả.",
+      "attachments": [],
+      "created_at": "2026-12-22T13:53:01.849781+00:00",
+      "provider": "claude",
+      "model_name": "claude-opus-5-6"
     }
   ]
 }
