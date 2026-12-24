@@ -10,7 +10,6 @@
 \usepackage{siunitx}
 \usepackage[flushleft]{threeparttable}
 \usepackage{microtype}
-\usepackage{flushend}
 \usepackage{placeins}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
@@ -47,6 +46,7 @@
 }
 
 \begin{document}
+\bstctlcite{IEEEcontrol} % IEEE style: more than six authors -> first author et al.
 \maketitle
 
 \input{sections/abstract}
@@ -56,9 +56,10 @@
 \input{sections/experiments}
 \input{sections/conclusion}
 
-% \FloatBarrier
+% Seven pages of content, references alone on page 8 with balanced columns.
+\clearpage
 \balance
 \bibliographystyle{IEEEtran}
-\bibliography{refs}
+\bibliography{IEEEcontrol,refs}
 
 \end{document}
