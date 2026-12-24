@@ -1,0 +1,32 @@
+{
+ "748468261346": {
+  "text": "In the spirit of MLPerf Inference [reddi2020mlperf], we score each model against its published accuracy.",
+  "verdict": "ok",
+  "quote": "we established per-model quality targets. We require that almost all implementations achieve a quality target within 1% of the FP32 reference model’s accuracy.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:37+00:00"
+ },
+ "820dcef36ea9w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "1f94b6d1e0edw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ }
+}

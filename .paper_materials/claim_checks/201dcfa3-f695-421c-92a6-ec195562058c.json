@@ -1,0 +1,82 @@
+{
+ "7f4ab2f797d8": {
+  "text": "TVM [chen2018tvm] obtains them through schedule search with AutoTVM [chen2018learning], Ansor [zheng2020ansor], or MetaSchedule [shao2022tensor], which requires hours of on-device measurement per model and ties the result to specific shapes and hardware.",
+  "verdict": "overstated",
+  "quote": "Typically, it takes several hours for Ansor to generate fully-optimized programs for a DNN on a single machine.",
+  "page": 0,
+  "note": "Ansor does not state that results are tied to shapes and hardware.",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:53:49+00:00"
+ },
+ "26d54b26a668": {
+  "text": "AutoTVM [chen2018learning], Ansor [zheng2020ansor], and MetaSchedule [shao2022tensor] explore this schedule space through hardware measurements.",
+  "verdict": "ok",
+  "quote": "explore a novel search strategy ... generate a large search space ... Good programs have a higher probability to be chosen for measurements",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:53:49+00:00"
+ },
+ "655346dbc3a4": {
+  "text": "Such search is costly: Zheng et al. [zheng2020ansor] measured 10.9 h for tuning ResNet-50 with AutoTVM on an Intel CPU and reported several hours per network for Ansor.",
+  "verdict": "unproven",
+  "quote": "ResNet-50 | 39,250 | 4,540 ... Wall-clock time (seconds) ... on the Intel CPU (batch size=1). Typically, it takes several hours for Ansor to generate fully-optimized programs for a DNN",
+  "page": 0,
+  "note": "The paper does not contain 10.9.",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:53:50+00:00"
+ },
+ "0c85f2f0dc5cw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "bb595f0e4a78w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "760ea72b6d77w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "6011ddcff1f6": {
+  "text": "Ansor typically needs several hours per network [zheng2020ansor].",
+  "verdict": "ok",
+  "quote": "Typically, it takes several hours for Ansor to generate fully-optimized programs for a DNN on a single machine.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T07:01:26+00:00"
+ },
+ "09341d6f19e2": {
+  "text": "Such search is costly: in the measurements of Zheng et al. [zheng2020ansor], AutoTVM spent 39,250 s, almost 11 hours, on ResNet-50 for an Intel CPU.",
+  "verdict": "ok",
+  "quote": "ResNet-50 | 39,250 | 4,540 ... (b) Wall-clock time (seconds) Table 3: The number of measurements and wall-clock time used for Ansor to match the performance of AutoTVM on the Intel CPU (batch size=1).",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T07:01:26+00:00"
+ }
+}

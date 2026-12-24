@@ -1,0 +1,11 @@
+{
+ "title": "Gr00t n1: An open foundation model for generalist humanoid robots",
+ "summary": "The source outlines GR00T N1, an advanced open foundation model designed for generalist humanoid robots. The architecture uniquely combines a VLM-based reasoning module with a Diffusion Transformer action module, bridging high-level task understanding with low-level motor execution. To overcome the scarcity of physical robotics data, the framework introduces a hierarchical heterogeneous training corpora structured as a data pyramid, integrating diverse sources ranging from real-robot trajectories and simulation environments to web-scaled human egocentric videos. By leveraging latent-action learning and inverse dynamics models, the system effectively annotates and unifies action-less video datasets to improve cross-embodiment generalization. Ultimately, this comprehensive pre-training and co-training strategy yields robust multi-task policies capable of seamless adaptation across a wide variety of real-world and synthetic robot tasks.",
+ "keywords": [
+  "Robot Foundation Model",
+  "Training Data Pyramid",
+  "Human Video Datasets",
+  "Synthetic Data Generation",
+  "Real-World Manipulation Tasks"
+ ]
+}

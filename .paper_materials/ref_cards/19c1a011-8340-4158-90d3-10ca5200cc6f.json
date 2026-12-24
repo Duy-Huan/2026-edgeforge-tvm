@@ -1,0 +1,11 @@
+{
+ "title": "$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control",
+ "summary": "The source presents $\\pi_0$, a novel vision-language-action flow model designed for general robot control. The text details how the model effectively combines pre-trained vision-language models with flow-matching action generation to enable robots to perform complex physical tasks across diverse embodiments. Furthermore, the study outlines a multi-stage training recipe combining large-scale pre-training with targeted post-tuning, demonstrating that this comprehensive framework achieves state-of-the-art dexterity and generalization on challenging, multi-stage real-world applications.",
+ "keywords": [
+  "Robot foundation models",
+  "Vision language action",
+  "Flow matching model",
+  "Robot control tasks",
+  "Pre-training and fine-tuning"
+ ]
+}

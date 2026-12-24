@@ -1,0 +1,92 @@
+{
+ "98d1bbd25c6a": {
+  "text": "ZeroQuant [yao2022zeroquant] computes activation scales per token at runtime, and SpinQuant [liu2025spinquant] suppresses outliers with learned rotations and online Hadamard transforms.",
+  "verdict": "ok",
+  "quote": "employs learned rotations to mitigate outliers in weight and activation distributions ... incorporate online Hadamard rotation matrices (R3 , R4 ) to address activation outliers",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:34+00:00"
+ },
+ "b1c88509e927": {
+  "text": "EdgeForge-TVM therefore quantizes each activation row at runtime and first rotates the row to spread its outliers [liu2025spinquant].",
+  "verdict": "ok",
+  "quote": "we propose to use optimized rotation to reduce outliers. ... After rotation, this outlier is distributed across all channels",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:37+00:00"
+ },
+ "6f387e6c44a9": {
+  "text": "Let H R^K × K be an orthogonal block Hadamard matrix ( H H^ = I_K, block size 64).",
+  "verdict": "ok",
+  "quote": "A Hadamard matrix H is a special type of rotation matrix, where the entries of the matrix are solely ±1/√n.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:37+00:00"
+ },
+ "3814e527d976w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "7bcb12ab3492w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "c4971c0c2656w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "0b7592a1ba52w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "22cc1c736f29w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "aac572c37187": {
+  "text": "SpinQuant [liu2025spinquant] learns the rotations.",
+  "verdict": "ok",
+  "quote": "we present SpinQuant, a novel quantization technique that utilizes learned rotation to effectively bridge the performance gap between full precision and 4-bit weight, activation, and kv-cache quantization.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T07:01:23+00:00"
+ }
+}

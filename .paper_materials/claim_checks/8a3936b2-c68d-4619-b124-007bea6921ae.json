@@ -1,0 +1,22 @@
+{
+ "8bbb0b2be400": {
+  "text": "FQ-ViT [lin2021fq] quantizes LayerNorm and Softmax, and PTQ4ViT [yuan2022ptq4vit] targets the skewed distributions after Softmax and GELU.",
+  "verdict": "ok",
+  "quote": "to achieve a fully quantized vision transformer, we quantize all modules, including Conv, Linear, MatMul, LayerNorm, Softmax, etc.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:34+00:00"
+ },
+ "9f2b5b54e51aw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ }
+}

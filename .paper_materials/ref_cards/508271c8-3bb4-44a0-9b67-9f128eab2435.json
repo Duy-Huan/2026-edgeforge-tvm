@@ -1,0 +1,11 @@
+{
+ "title": "Tensor program optimization with probabilistic programs",
+ "summary": "To address the growing complexity of deploying deep learning models across diverse hardware, researchers have introduced MetaSchedule, an innovative system designed for automatic tensor program optimization. Traditional methods often rely on rigid, pre-defined search spaces that require cumbersome manual adjustments whenever new hardware or techniques emerge. By leveraging a domain-specific probabilistic programming language, MetaSchedule decouples search space construction from the search algorithm itself, allowing domain experts to easily combine stochastic code transformations in a modular fashion. To discover the most efficient code, the framework utilizes an end-to-end learning-driven search that combines execution tracing, trace validation, and predictive cost modeling to iteratively refine performance. Ultimately, this flexible approach successfully expands optimization possibilities, delivering significant speedups for complex end-to-end machine learning workloads.",
+ "keywords": [
+  "Tensor program optimization",
+  "Probabilistic programming language",
+  "Learning driven search",
+  "Search space construction",
+  "Transformation modules composition"
+ ]
+}

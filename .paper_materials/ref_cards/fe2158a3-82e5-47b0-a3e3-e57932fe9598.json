@@ -1,0 +1,11 @@
+{
+ "title": "Gptq: Accurate post-training quantization for generative pre-trained transformers",
+ "summary": "The source text introduces GPTQ, an innovative and highly efficient post-training quantization technique designed specifically to compress massive generative language models with hundreds of billions of parameters. The primary challenge addressed is the immense computational and storage cost required to execute inference on giant architectures like OPT-175B, which typically demand expensive multi-GPU setups. To solve this without requiring costly model retraining, the authors build upon the Optimal Brain Quantization framework by implementing strategic algorithmic optimizations—including arbitrary order processing, lazy batch-updates, and a Cholesky reformulation—that drastically reduce computational complexity and overcome numerical instability. Consequently, GPTQ successfully compresses models down to 3 or 4 bits per parameter with negligible loss in accuracy, enabling massive networks to run efficiently on a single modern GPU while achieving significant latency reduction during generative tasks.",
+ "keywords": [
+  "Model compression",
+  "Post training quantization",
+  "Large language models",
+  "Efficient GPU kernels",
+  "Model perplexity accuracy"
+ ]
+}

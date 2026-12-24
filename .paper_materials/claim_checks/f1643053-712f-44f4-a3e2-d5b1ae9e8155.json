@@ -1,0 +1,22 @@
+{
+ "5fb52dfee7b8": {
+  "text": "INT8 quantization of CNNs is mature and typically preserves accuracy within 1% of FP32 [wu2020integer, nagel2021white].",
+  "verdict": "ok",
+  "quote": "We observe that for networks without depth-wise separable convolutions (first 3 rows of table 10),\nW8A8 and W4A8 quantization perform on par with and even outperform the floating-point model in\ncertain cases. This could be due to the regularizing effect of training with quantization noise or due to\nthe additional fine-tuning during QAT. For the more aggressive W4A4 case, we notice a small drop\nbut still within 1% of the floating-point accuracy.",
+  "page": 24,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:37+00:00"
+ },
+ "3814e527d976w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ }
+}

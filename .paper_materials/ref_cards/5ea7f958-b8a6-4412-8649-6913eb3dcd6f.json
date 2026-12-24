@@ -1,0 +1,11 @@
+{
+ "title": "Openvla: An open-source vision-language-action model",
+ "summary": "The provided text introduces OpenVLA, an open-source vision-language-action model designed to function as a versatile, generalist control policy for robotic manipulation. The document details the model's architecture—which merges a pretrained vision backbone and a Llama 2 language model—and its training on a massive corpus comprising 970k robot episodes. Furthermore, the source evaluates OpenVLA's superior capacity for generalization and language grounding across diverse environments, while highlighting its compatibility with parameter-efficient fine-tuning via LoRA and quantized inference on standard consumer hardware.",
+ "keywords": [
+  "Vision language action",
+  "Open source model",
+  "Robot manipulation policies",
+  "Parameter efficient finetuning",
+  "Open X Embodiment"
+ ]
+}

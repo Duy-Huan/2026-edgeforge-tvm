@@ -1,0 +1,11 @@
+{
+ "title": "Flashattention: Fast and memory-efficient exact attention with io-awareness",
+ "summary": "Conventional Transformer attention algorithms are severely limited by memory-bound bottlenecks because they frequently read and write massive intermediate matrices to slow high bandwidth memory, ignoring the crucial cost of input-output operations. To overcome this fundamental hardware inefficiency, the authors introduce FlashAttention, an IO-aware exact attention method that strategically uses tiling to process data blocks within fast on-chip SRAM and clever recomputation during the backward pass to bypass storing large matrices. This hardware-friendly design dramatically reduces memory usage and accelerates wall-clock runtime, allowing models to scale effectively to unprecedented sequence lengths and achieve superior performance across diverse natural language processing and computer vision tasks.",
+ "keywords": [
+  "FlashAttention mechanism",
+  "Memory-bound operations",
+  "GPU memory hierarchy",
+  "IO-aware algorithms",
+  "Block-sparse attention"
+ ]
+}

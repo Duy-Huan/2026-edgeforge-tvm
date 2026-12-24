@@ -1,0 +1,42 @@
+{
+ "0f4e72d75315": {
+  "text": "ROLLER [zhu2022roller] constructs kernels from hardware-aligned tiles and ranks them with a performance model, without evaluating them on the device.",
+  "verdict": "overstated",
+  "quote": "The constructed program can be evaluated by a micro performance model, without running on a real device every time.",
+  "page": 0,
+  "note": "Top-10 mode evaluates candidates on target devices; one-time profiling is also used.",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:53:50+00:00"
+ },
+ "bb595f0e4a78w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:30+00:00"
+ },
+ "760ea72b6d77w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:30+00:00"
+ },
+ "00daaa0760db": {
+  "text": "ROLLER [zhu2022roller] constructs kernels from hardware-aligned tiles and relies on a performance model to limit device measurements to a few candidates.",
+  "verdict": "ok",
+  "quote": "leverage hardware specifications to construct rTiles, i.e., a hardware-aligned building block ... until it obtains K (e.g., 5-20) rPrograms ... based on the micro-performance model",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T07:01:26+00:00"
+ }
+}

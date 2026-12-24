@@ -1,0 +1,52 @@
+{
+ "8ec1be56a2ac": {
+  "text": "Static scales suit CNNs, whereas transformer activations contain channel-wise outliers that degrade such quantization [dettmers2022gpt3, xiao2023smoothquant].",
+  "verdict": "overstated",
+  "quote": "unlike CNN models or smaller transformer models like BERT (Devlin et al., 2019), the activations of LLMs are difficult to quantize. ... Outliers persist in fixed channels. ... leading to large quantization errors.",
+  "page": 0,
+  "note": "Does not explicitly state that static scales suit CNNs.",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:17+00:00"
+ },
+ "c6c5f57be7cf": {
+  "text": "LLM.int8() [dettmers2022gpt3] retains the outlier dimensions in FP16, whereas SmoothQuant [xiao2023smoothquant] migrates the difficulty from activations to weights offline.",
+  "verdict": "ok",
+  "quote": "SmoothQuant offline migrates the quantization difficulty from activations to weights (Figure 2).",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:17+00:00"
+ },
+ "0c85f2f0dc5cw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "3814e527d976w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "cf4e970a72c3": {
+  "text": "CNNs tolerate static scales with little accuracy loss [wu2020integer], whereas the activations of large language models contain channel-wise outliers that degrade such quantization [xiao2023smoothquant].",
+  "verdict": "ok",
+  "quote": "Outliers make activation quantization difficult. ... Outliers persist in fixed channels. ... leading to large quantization errors.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T07:01:26+00:00"
+ }
+}

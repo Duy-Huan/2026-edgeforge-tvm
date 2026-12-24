@@ -1,0 +1,11 @@
+{
+ "title": "Relax: Composable abstractions for end-to-end dynamic machine learning",
+ "summary": "Modern artificial intelligence applications require specialized compilers to bridge the gap between high-level machine learning models and diverse hardware deployment targets. To address the complexities introduced by dynamic tensor shapes and fragmented abstraction layers, the researchers introduce Relax, an innovative ahead-of-time compiler framework designed for end-to-end deep learning. Unlike traditional systems that treat computational graphs, loop-level tensor programs, and external libraries in isolation, Relax utilizes a cross-level abstraction to unify these components. Furthermore, the framework integrates first-class symbolic shapes to track and deduce the mathematical relationships between tensor dimensions globally across program boundaries. By combining these unified abstractions with composable optimizations such as operator fusion, static memory planning, and CUDA graph offloading, the system successfully eliminates redundant overhead and significantly enhances performance. Ultimately, this holistic architecture empowers developers to deploy sophisticated large language models and multimodal networks efficiently across a wide variety of emerging platforms, ranging from mobile processors to web browsers.",
+ "keywords": [
+  "Machine Learning Compilers",
+  "Dynamic Shape Handling",
+  "Cross-level Abstractions",
+  "Symbolic Shape Deduction",
+  "End-to-End Optimization"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "title": "Fq-vit: Post-training quantization for fully quantized vision transformer",
+ "summary": "While vision transformers achieve impressive accuracy in computer vision tasks, their massive parameter counts and computational demands create significant hurdles for deployment on resource-limited hardware. To overcome this limitation, the authors introduce FQ-ViT, a post-training quantization framework designed to compress vision transformers into efficient integer-only representations without sacrificing performance. The primary obstacle in quantizing these models stems from severe inter-channel variations in LayerNorm inputs and highly non-uniform distributions within attention maps. To resolve these challenges, the framework utilizes Power-of-Two Factor (PTF) to handle LayerNorm inputs efficiently using layer-wise scales, alongside Log-Int-Softmax (LIS) to compress attention maps down to four bits. Ultimately, these innovative techniques successfully replace heavy multiplication steps with simple BitShift operations, enabling rapid, low-power inference across a variety of vision architectures.",
+ "keywords": [
+  "Vision Transformers",
+  "Post-Training Quantization",
+  "Power-of-Two Factor",
+  "Log-Int-Softmax",
+  "Integer-Only Inference"
+ ]
+}

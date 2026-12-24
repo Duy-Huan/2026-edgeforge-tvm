@@ -1,0 +1,11 @@
+{
+ "title": "Learning to optimize tensor programs",
+ "summary": "The provided source text introduces a learning-based framework for optimizing tensor programs, aiming to replace the traditional reliance on manually tuned libraries for deep learning tasks. To achieve this, the authors develop domain-specific statistical cost models—such as gradient boosted trees and tree-structured neural networks—which effectively evaluate billions of potential low-level program variations without incurring massive engineering costs. Furthermore, the system incorporates an exploration module utilizing simulated annealing and diversity-aware selection to efficiently discover optimal hardware schedules. Finally, the framework successfully accelerates this optimization process by leveraging transfer learning, allowing previously gathered workload data to be shared across different operator types and hardware targets.",
+ "keywords": [
+  "Tensor program optimization",
+  "Statistical cost models",
+  "Transfer learning",
+  "Deep learning systems",
+  "Code generation"
+ ]
+}

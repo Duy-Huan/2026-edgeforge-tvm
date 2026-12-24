@@ -1,0 +1,22 @@
+{
+ "13817a2e9977": {
+  "text": "FlashAttention [dao2022flashattention] reduces the memory traffic of exact attention, and SageAttention [zhang2025sageattention] quantizes queries and keys to 8 bits after smoothing the keys.",
+  "verdict": "ok",
+  "quote": "We show how to compute exact attention with fewer HBM reads/writes and without storing large intermediate matrices for the backward pass.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:26+00:00"
+ },
+ "9f2b5b54e51aw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:23+00:00"
+ }
+}

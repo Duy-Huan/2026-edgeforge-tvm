@@ -1,0 +1,11 @@
+{
+ "title": "Efficient execution of quantized deep learning models: A compiler approach",
+ "summary": "To address the difficulty of running pre-quantized deep learning models efficiently across various hardware platforms and frameworks, researchers introduced a novel graph-level intermediate representation called the QNN dialect. Traditional frameworks struggle with this task because they tightly couple operators with hardware-specific backends, making it cumbersome to deploy models built in tools like Tensorflow, PyTorch, and MXNet. By integrating the QNN dialect into the Apache TVM deep learning compiler, developers can break down complex quantized operators into simpler, manageable components that leverage existing compiler optimizations. This approach introduces quantization-aware graph optimizations that tailor the data types to match specific hardware requirements, such as Intel VNNI or ARMv8 instructions. Ultimately, this framework significantly reduces developer effort while achieving state-of-the-art performance and memory footprint reduction on both cloud servers and resource-constrained edge devices.",
+ "keywords": [
+  "Deep learning quantization",
+  "Deep learning compilers",
+  "QNN dialect design",
+  "Hardware platform execution",
+  "Performance and evaluation"
+ ]
+}

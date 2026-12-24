@@ -1,0 +1,11 @@
+{
+ "title": "Ansor: Generating $\\{$High-Performance$\\}$ tensor programs for deep learning",
+ "summary": "The provided text introduces Ansor, an automated framework designed to construct high-performance tensor programs for accelerating deep learning workloads across a wide variety of hardware architectures. Traditional methods for optimizing these computational graphs rely either on rigid, manually crafted templates that demand extensive expert labor or on sequential construction search strategies that struggle with accurate early performance estimation. To overcome these limitations, Ansor implements a hierarchical search space that neatly decouples broad structural designs from granular low-level configurations. By leveraging random program sampling combined with an intelligent evolutionary fine-tuning tuner guided by a learned cost model, the system efficiently discovers superior execution plans. Furthermore, Ansor incorporates a dedicated task scheduler powered by gradient descent to intelligently allocate optimization resources across multiple subgraphs, ultimately achieving significantly faster and more portable execution compared to existing state-of-the-art compilers and vendor libraries.",
+ "keywords": [
+  "Tensor programs",
+  "Deep learning",
+  "Program optimization",
+  "Machine learning",
+  "Performance tuning"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "title": "Smoothquant: Accurate and efficient post-training quantization for large language models",
+ "summary": "Large-scale language models deliver impressive capabilities, but operating them is budget and energy-consuming due to their massive footprints, making quantization an essential technique to map high-precision values into discrete levels and shrink model storage. However, LLMs are notoriously hard to quantize because input activations contain extreme outliers concentrated in specific channels, which severely stretch the quantization range and leave insufficient effective bits for most values. To solve this dilemma, SmoothQuant migrates the quantization difficulty from activations to weights by introducing a per-channel scaling factor, successfully smoothing out activation outliers while keeping weights straightforward to process. By balancing the quantization difficulty between weights and activations, this method enables efficient 8-bit integer operations that dramatically accelerate inference and halve memory footprints, ultimately democratizing the deployment of colossal AI models.",
+ "keywords": [
+  "Large language models",
+  "Model quantization",
+  "SmoothQuant method",
+  "Activation outliers",
+  "Inference acceleration"
+ ]
+}

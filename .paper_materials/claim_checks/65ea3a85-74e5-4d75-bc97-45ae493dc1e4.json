@@ -1,0 +1,82 @@
+{
+ "3fbafa279c51": {
+  "text": "Robots additionally execute vision-language-action (VLA) policies [kawaharazuka2025vision], which often pair a vision-language backbone with a flow-matching action expert [black2025pi0, shukor2025smolvla, bjorck2025gr00t].",
+  "verdict": "ok",
+  "quote": "SmolVLA is a lightweight VLA composed of a compact pretrained VLM, and an action expert trained with flow matching.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:14+00:00"
+ },
+ "79308319ad54": {
+  "text": "SmolVLA [shukor2025smolvla] skips the upper layers of a compact backbone, and TurboVLA [xie2026turbovla] replaces the language-model backbone with a single-pass decoder.",
+  "verdict": "ok",
+  "quote": "Before starting to train, we discard the top L − N layers of the VLM. As shown in Table 8, using only the first half of the VLM layers gives a good trade-off",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:14+00:00"
+ },
+ "9ac3c46dd413w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "d97f5ce02166w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "e62ae83f4a46w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "e9cd7db88bc0w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "820dcef36ea9w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "1f94b6d1e0edw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "title": "Zeroquant: Efficient and affordable post-training quantization for large-scale transformers",
+ "summary": "The provided text introduces ZeroQuant, an innovative end-to-end framework designed to solve the heavy memory footprint and computational bottlenecks associated with deploying large-scale natural language models. To address the accuracy degradation and high overhead typically caused by traditional quantization methods, the authors propose fine-grained hardware-friendly quantization schemes, utilizing group-wise quantization for weights and token-wise quantization for activations. Furthermore, the pipeline incorporates a novel layer-by-layer knowledge distillation method (LKD), which successfully enables extreme mixed-precision quantization (such as INT4 and INT8) without requiring heavy computing resources, full models in memory, or access to original training data. By developing a highly optimized inference backend that integrates operation fusion and custom dequantization scales, the framework effectively eliminates data movement overhead. Ultimately, the empirical findings demonstrate that ZeroQuant substantially improves inference latency and throughput across prominent transformer models like BERT and GPT-3 without sacrificing prediction accuracy.",
+ "keywords": [
+  "Post-training quantization",
+  "Knowledge distillation",
+  "Transformer models",
+  "Inference latency",
+  "Model compression"
+ ]
+}

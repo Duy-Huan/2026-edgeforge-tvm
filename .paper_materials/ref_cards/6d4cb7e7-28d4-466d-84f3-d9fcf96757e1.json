@@ -1,0 +1,11 @@
+{
+ "title": "Pytorch 2: Faster machine learning through dynamic python bytecode transformation and graph compilation",
+ "summary": "PyTorch 2 revolutionizes machine learning performance by introducing TorchDynamo and TorchInductor, two core extensions that bridge the gap between flexible eager mode programming and high-speed graph compilation. TorchDynamo acts as a Python-level just-in-time compiler that safely extracts computational graphs by dynamically altering bytecode without breaking standard Python behavior. Operating seamlessly alongside this framework, TorchInductor serves as the default compiler backend to translate these extracted graphs into highly optimized Triton and C++ code for GPUs and CPUs. Together, these innovations achieve substantial training and inference speedups across diverse real-world models while strictly preserving the usability and dynamic nature that developers prefer.",
+ "keywords": [
+  "TorchDynamo",
+  "TorchInductor",
+  "Graph compilation",
+  "Python bytecode",
+  "Machine learning"
+ ]
+}

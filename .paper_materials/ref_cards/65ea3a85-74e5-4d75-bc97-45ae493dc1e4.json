@@ -1,0 +1,11 @@
+{
+ "title": "Smolvla: A vision-language-action model for affordable and efficient robotics",
+ "summary": "The provided document introduces SmolVLA, a lightweight and resource-efficient vision-language-action foundation model designed to make robotic learning more affordable and accessible to the broader research community. By combining a compact pretrained vision-language model for environmental perception with a flow matching action expert, the system processes visual observations and language instructions to generate precise physical movements. To overcome the scarcity of large-scale robotic training data, the authors utilize a diverse collection of open-source community datasets, standardized through automated task re-annotation and camera viewpoint alignment. Furthermore, the work highlights an asynchronous inference stack that successfully decouples action execution from policy prediction, eliminating robotic idle lags and drastically improving operational speed and environmental responsiveness. Through extensive evaluations in both simulated and real-world environments, the authors demonstrate that this compact architecture matches or even surpasses the performance of significantly larger, proprietary robotic models.",
+ "keywords": [
+  "Vision language models",
+  "Robotic foundation models",
+  "Flow matching expert",
+  "Asynchronous inference stack",
+  "Community dataset pretraining"
+ ]
+}

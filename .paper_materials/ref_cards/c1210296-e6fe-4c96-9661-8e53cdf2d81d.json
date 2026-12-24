@@ -1,0 +1,11 @@
+{
+ "title": "Ptq4vit: Post-training quantization for vision transformers with twin uniform quantization",
+ "summary": "The source text introduces PTQ4ViT, a novel post-training quantization method specifically engineered to compress vision transformers efficiently while preserving their predictive accuracy. Traditional uniform quantization techniques struggle with the asymmetrical value distributions found in transformer activations like post-softmax and post-GELU layers, leading to significant performance degradation. To resolve this, the authors propose twin uniform quantization, which divides value ranges into two separate segments managed by distinct scaling factors optimized for hardware execution. Furthermore, the framework replaces rudimentary distance metrics with a sophisticated Hessian guided metric to accurately evaluate quantization errors without requiring extensive retraining datasets. Through these innovations, PTQ4ViT successfully minimizes memory consumption and computational overhead, achieving state-of-the-art compression results for image classification models in a fraction of the time required by traditional quantization-aware training.",
+ "keywords": [
+  "Vision transformers",
+  "Twin uniform quantization",
+  "Post-training quantization",
+  "Hessian guided metric",
+  "ImageNet classification task"
+ ]
+}

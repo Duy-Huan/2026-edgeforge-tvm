@@ -1,0 +1,62 @@
+{
+ "cb01af7f4085": {
+  "text": "Within TVM, the Relay QNN dialect compiles models that another framework has already quantized with static scales [jain2020efficient].",
+  "verdict": "ok",
+  "quote": "implemented QNN dialect on top of the open-source deep learning compiler Apache TVM. ... compile pre-quantized models from TFLite, MXNet and PyTorch ... quantization attributes - scale (scaleA) and zero point (zpA)",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:27+00:00"
+ },
+ "03247cb4b188": {
+  "text": "Within TVM, Jain et al. [jain2020efficient] introduced the QNN dialect of Relay, which compiles pre-quantized models with static scales for x86, Arm, and NVIDIA targets.",
+  "verdict": "ok",
+  "quote": "compile pre-quantized models from TFLite, MXNet and PyTorch on Intel CPUs, Nvidia GPUs and ARM CPUs ... Intel x86 ... ARM CPU ... Nvidia GPU",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:27+00:00"
+ },
+ "0c85f2f0dc5cw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:23+00:00"
+ },
+ "9b2111e7abaew": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:23+00:00"
+ },
+ "0e7331f50be0w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:23+00:00"
+ },
+ "a93eb76140faw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:23+00:00"
+ }
+}

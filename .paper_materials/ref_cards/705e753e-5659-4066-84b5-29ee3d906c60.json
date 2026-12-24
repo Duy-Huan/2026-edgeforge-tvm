@@ -1,0 +1,11 @@
+{
+ "title": "Spinquant: Llm quantization with learned rotations, 2024",
+ "summary": "Large Language Models often suffer from a severe drop in performance and efficiency when their weights and activations are compressed into lower-bit representations, primarily because extreme values known as outliers distort the quantization range. To solve this challenge, the source introduces SpinQuant, a novel framework that integrates and optimizes rotation matrices within the model architecture to effectively flatten these outlier distributions without altering the underlying full-precision performance. By employing efficient Cayley optimization on the Stiefel manifold, the framework learns task-loss-aware rotations that significantly minimize quantization error and signal-to-noise ratios. Ultimately, this approach delivers state-of-the-art performance across various low-bit configurations, achieving remarkable accuracy retention and substantial processing speedups with minimal architectural overhead.",
+ "keywords": [
+  "Large language models",
+  "Model quantization",
+  "Rotation learning",
+  "Cayley optimization",
+  "Outlier reduction"
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "3fbafa279c51": {
+  "text": "Robots additionally execute vision-language-action (VLA) policies [kawaharazuka2025vision], which often pair a vision-language backbone with a flow-matching action expert [black2025pi0, shukor2025smolvla, bjorck2025gr00t].",
+  "verdict": "ok",
+  "quote": "train our flow matching VLA model, which consists of a larger VLM backbone and a smaller action expert for processing robot states and actions.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:23+00:00"
+ },
+ "fdb5579da9c1": {
+  "text": "We evaluate SmolVLA, TurboVLA, [black2025pi0], and GR00T N1.6, a later release of GR00T N1 [bjorck2025gr00t].",
+  "verdict": "ok",
+  "quote": "The resulting π0 model can be used to control multiple robot embodiments with differing action spaces to accomplish a wide variety of tasks.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:26+00:00"
+ },
+ "9ac3c46dd413w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:23+00:00"
+ },
+ "d97f5ce02166w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:23+00:00"
+ },
+ "e62ae83f4a46w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:23+00:00"
+ },
+ "e9cd7db88bc0w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:23+00:00"
+ },
+ "820dcef36ea9w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:23+00:00"
+ },
+ "1f94b6d1e0edw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:23+00:00"
+ }
+}

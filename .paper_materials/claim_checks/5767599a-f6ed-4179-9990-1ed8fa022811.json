@@ -1,0 +1,32 @@
+{
+ "b3bf87431f33": {
+  "text": "Gensor [liu2025gensor] builds tensor programs with a graph-based construction method, and Hidet [ding2023hidet] expresses schedules inside the tensor program through task mappings.",
+  "verdict": "ok",
+  "quote": "Gensor is a graph-based construction tensor compilation method.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:34+00:00"
+ },
+ "bb595f0e4a78w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "760ea72b6d77w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ }
+}

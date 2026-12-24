@@ -1,0 +1,11 @@
+{
+ "title": "Integer quantization for deep learning inference: Principles and empirical evaluation",
+ "summary": "Neural network quantization reduces the numerical precision of deep learning models to integers, typically 8-bit integers (int8), to drastically improve computational speed and memory efficiency. The text thoroughly explores the trade-offs between model accuracy and computational performance, explaining how converting floating-point values to lower-precision formats can sometimes lead to accuracy degradation. To counteract this, the authors examine various calibration methods for mapping data ranges and discuss advanced strategies like partial quantization and quantization-aware training (QAT) to recover any lost precision. Ultimately, the study provides a recommended workflow that outlines the best practices for successfully compressing diverse network architectures while keeping accuracy nearly identical to their original floating-point baselines.",
+ "keywords": [
+  "Integer Quantization",
+  "Neural Networks",
+  "Model Accuracy",
+  "Quantization Aware Training",
+  "Post Training Quantization"
+ ]
+}

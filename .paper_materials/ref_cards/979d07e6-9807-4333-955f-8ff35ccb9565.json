@@ -1,0 +1,11 @@
+{
+ "title": "Tensorir: An abstraction for automatic tensorized program optimization",
+ "summary": "The provided text introduces TensorIR, a novel programming abstraction designed to automatically optimize tensorized computations for modern hardware accelerators like Tensor Cores and NPUs. The authors address the major challenge of efficiently mapping complex deep learning workloads onto specialized hardware instructions, which traditionally requires immense manual engineering effort from domain experts to craft specialized libraries. To solve this, TensorIR separates high-level tensor computations from external loop transformations by introducing a specialized component called a block, complete with buffer access signatures that enable rigorous dependency analysis and correctness validation. Building upon this abstraction, the framework implements a tensorization-aware automatic scheduler that leverages evolutionary search and learned cost models to generate highly optimized programs. Ultimately, this approach successfully bridges the gap between high-level machine learning frameworks and low-level hardware constraints, dramatically reducing tuning time while outperforming existing compilation solutions.",
+ "keywords": [
+  "Tensorized program optimization",
+  "Machine learning compiler",
+  "TensorIR abstraction design",
+  "Automatic scheduling techniques",
+  "Program validation mechanism"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "title": "Gensor: A graph-based construction tensor compilation method for deep learning",
+ "summary": "To accelerate deep neural network inference, researchers have introduced Gensor, an innovative graph-based tensor compilation framework designed to overcome the limitations of traditional manual tuning and rigid tree-structured approaches. By modeling tensor program construction as a state space and applying Markov analysis, the system evaluates multiple objectives simultaneously while accounting for the physical constraints of target hardware architectures. Furthermore, Gensor integrates advanced features like Enhanced Tensor Program IR (ETIR) and virtual thread scheduling to drastically improve data locality, reduce memory conflicts, and achieve superior parallelism across diverse processors.",
+ "keywords": [
+  "Tensor compilation",
+  "Markov analysis",
+  "Graph traversal",
+  "Code generation",
+  "Deep learning"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "title": "TurboVLA: Real-time vision-language-action model at 32 Hz on an RTX 4090 with< 1 GB VRAM",
+ "summary": "Traditional vision-language-action models rely heavily on massive large language models as a computational bridge between visual perception and robotic execution, introducing significant latency and hardware demands. To overcome these limitations, the research introduces TurboVLA, a lightweight vision-language-action model that bypasses bulky language backbones entirely through direct bidirectional vision-language interaction. By employing compact instruction encoding and seamless cross-modal feature updating, this framework achieves ultra-fast inference and consumes under one gigabyte of VRAM on consumer-grade hardware. Comprehensive evaluations across simulation suites and physical platforms demonstrate that this streamlined design delivers exceptional manipulation success rates while drastically improving real-time responsiveness and accessibility for everyday robotics.",
+ "keywords": [
+  "Real-time VLA model",
+  "Vision-language interaction",
+  "Robotic manipulation policies",
+  "Computational efficiency",
+  "Edge deployment"
+ ]
+}

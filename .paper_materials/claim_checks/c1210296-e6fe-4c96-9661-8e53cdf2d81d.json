@@ -1,0 +1,22 @@
+{
+ "eaec5cf30d25": {
+  "text": "FQ-ViT [lin2021fq] quantizes LayerNorm and Softmax, and PTQ4ViT [yuan2022ptq4vit] targets the skewed distributions after Softmax and GELU.",
+  "verdict": "ok",
+  "quote": "(1) The distribution of activations after softmax is very unbalanced ... (2) The values after the GELU function have a highly asymmetric distribution",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:17+00:00"
+ },
+ "9f2b5b54e51aw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ }
+}

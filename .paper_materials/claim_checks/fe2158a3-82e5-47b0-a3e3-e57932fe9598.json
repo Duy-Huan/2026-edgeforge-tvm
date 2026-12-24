@@ -1,0 +1,22 @@
+{
+ "bfceed7c8476": {
+  "text": "Weight-only methods such as GPTQ [frantar2022gptq] and AWQ [lin2023awq] reduce memory but compute in FP16.",
+  "verdict": "ok",
+  "quote": "developing a quantized-matrix full-precision-vector product kernel which performs a matrix vector product by dynamically dequantizing weights when needed. Most notably, this does not require any activation quantization.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:27+00:00"
+ },
+ "3814e527d976w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:23+00:00"
+ }
+}

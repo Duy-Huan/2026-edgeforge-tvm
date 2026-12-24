@@ -1,0 +1,32 @@
+{
+ "57aa832ddac0": {
+  "text": "TinyVLA [wen2025tinyvla] combines a small backbone with a diffusion head, DeeR-VLA [yue2024deer] exits early, and OpenVLA [kim2024openvla] supports 4-bit weights.",
+  "verdict": "ok",
+  "quote": "4-bit quantization matches the performance of bfloat16 inference (our default approach) while reducing the GPU memory footprint by more than half.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:34+00:00"
+ },
+ "820dcef36ea9w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "1f94b6d1e0edw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ }
+}

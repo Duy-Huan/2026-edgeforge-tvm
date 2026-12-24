@@ -1,0 +1,32 @@
+{
+ "51912fe27385": {
+  "text": "SmolVLA [shukor2025smolvla] skips the upper layers of a compact backbone, and TurboVLA [xie2026turbovla] replaces the language-model backbone with a single-pass decoder.",
+  "verdict": "ok",
+  "quote": "Instead of using a large language model as the central interface between perception and action, TurboVLA independently encodes visual observations and language instructions ... and predicts continuous action chunks with a compact decoder.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:17+00:00"
+ },
+ "820dcef36ea9w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "1f94b6d1e0edw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ }
+}

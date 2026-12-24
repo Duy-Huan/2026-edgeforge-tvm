@@ -1,0 +1,11 @@
+{
+ "title": "$\\{$TVM$\\}$: An automated $\\{$End-to-End$\\}$ optimizing compiler for deep learning",
+ "summary": "Modern deep learning frameworks often struggle to achieve performance portability across a wide variety of hardware platforms, such as mobile phones, embedded devices, and specialized accelerators, because they rely heavily on manual tuning and vendor-specific operator libraries. To address this limitation, the authors introduce TVM, an automated end-to-end optimizing compiler designed to bridge the gap between high-level machine learning models and diverse hardware back-ends. The system operates by transforming computational graphs through high-level graph rewrites—such as operator fusion and data layout transformation—while simultaneously utilizing a decoupled tensor expression language to generate hardware-aware schedule optimizations. Furthermore, TVM automates the complex search for optimal code configurations by employing a machine learning-based cost model driven by a distributed device pool, successfully delivering competitive, portable performance across CPUs, GPUs, and custom FPGA accelerators.",
+ "keywords": [
+  "Automated deep learning compiler",
+  "Computational graph optimization",
+  "Hardware-aware optimization primitives",
+  "Machine learning cost model",
+  "Tensor expression language"
+ ]
+}

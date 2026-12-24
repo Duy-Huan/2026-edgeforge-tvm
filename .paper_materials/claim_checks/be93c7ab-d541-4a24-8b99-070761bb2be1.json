@@ -1,0 +1,42 @@
+{
+ "bdcd5412fd75": {
+  "text": "MNN [jiang2020mnn], for example, selects backends and Winograd tile sizes in a pre-inference step on mobile devices.",
+  "verdict": "ok",
+  "quote": "Based on the cost, we choose the optimal output tile size nˆ that minimizes the cost C ... choose the backend with the minimal cost",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:34+00:00"
+ },
+ "9b2111e7abaew": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "0e7331f50be0w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "a93eb76140faw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ }
+}

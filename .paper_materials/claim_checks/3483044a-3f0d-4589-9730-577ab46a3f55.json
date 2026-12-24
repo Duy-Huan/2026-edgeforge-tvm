@@ -1,0 +1,52 @@
+{
+ "fa03f2104262": {
+  "text": "FlashAttention [dao2022flashattention] reduces the memory traffic of exact attention, and SageAttention [zhang2025sageattention] quantizes queries and keys to 8 bits after smoothing the keys.",
+  "verdict": "ok",
+  "quote": "quantize the tensors in attention to INT8 ... INT8 quantization for matrices (Q, K) ... we propose a method to smooth the K matrix.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:17+00:00"
+ },
+ "4c7bda0b3ee0": {
+  "text": "INT8 attention applies to layers with at least 256 queries and centers the keys per head, following the key smoothing of SageAttention [zhang2025sageattention].",
+  "verdict": "ok",
+  "quote": "γ(K) = K − mean(K) ... where mean(K) = 1/N Σ K[t, :] is the average key, with a shape 1 × d.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:17+00:00"
+ },
+ "9f2b5b54e51aw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "1e377cddcacfw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "b04905236f7ew": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "fd1ecfef5e47": {
+  "text": "We present EdgeForge-TVM, a compiler built on TVM's Relax IR [lai2025relax] that generates INT8 builds without per-model search.",
+  "verdict": "ok",
+  "quote": "we present Relax, a compiler abstraction for optimizing end-to-end dynamic machine learning workloads. ... Relax is incorporated into a major open-source project",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:34+00:00"
+ },
+ "ec68300f9b8e": {
+  "text": "TensorIR [feng2023tensorir] isolates tensorized blocks for hardware intrinsics, and Relax [lai2025relax] introduces symbolic shapes and cross-level optimization.",
+  "verdict": "ok",
+  "quote": "Relax also introduces first-class symbolic shape annotations to track dynamic shape computations globally across the program, enabling dynamic shape–aware cross-level optimizations.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:34+00:00"
+ },
+ "e814694ad6b4": {
+  "text": "As Fig. illustrates, the compiler imports an ONNX model into TVM's Relax IR [lai2025relax], lowers it to INT8, and schedules the resulting kernels with deterministic rules.",
+  "verdict": "ok",
+  "quote": "We construct Relax IR with a PyTorch-like nn.Module interface.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:34+00:00"
+ },
+ "27d29314bb86w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "bdf8736da26cw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "375069a928a9w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "deabab9a4ed5w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "bb595f0e4a78w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "760ea72b6d77w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "375f0a52518dw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "7d2a8bfc7239w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "ba52c91912b2w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "976718881987w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ }
+}

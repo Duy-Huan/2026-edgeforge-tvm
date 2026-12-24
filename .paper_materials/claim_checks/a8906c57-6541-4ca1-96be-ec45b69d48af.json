@@ -1,0 +1,82 @@
+{
+ "14ef1e65691c": {
+  "text": "The evaluation covers latency, energy, memory, and artifact size, together with benchmark accuracy and closed-loop success on LIBERO-Object [liu2023libero].",
+  "verdict": "ok",
+  "quote": "LIBERO has four task suites: LIBERO-SPATIAL, LIBERO-OBJECT, LIBERO-GOAL, and LIBERO-100.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:34+00:00"
+ },
+ "df7d8e72d53b": {
+  "text": "VLA policies are evaluated in closed loop on LIBERO-Object [liu2023libero] with 10 tasks of 5 episodes each (N=50), using identical initial states and noise for every framework.",
+  "verdict": "ok",
+  "quote": "LIBERO-SPATIAL, LIBERO-OBJECT, and LIBERO-GOAL all have 10 tasks",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:34+00:00"
+ },
+ "c3e2dfdb7171w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "bd59c27cfe17w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "ba2db2c36fd4w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "55d715dbadbbw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "754f7ac2048cw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ },
+ "97298f902c03w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:24+00:00"
+ }
+}

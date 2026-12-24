@@ -1,0 +1,22 @@
+{
+ "040c940e296a": {
+  "text": "ZeroQuant [yao2022zeroquant] computes activation scales per token at runtime, and SpinQuant [liu2025spinquant] suppresses outliers with learned rotations and online Hadamard transforms.",
+  "verdict": "ok",
+  "quote": "adopt finer-grained token-wise quantization and dynamically calculate the min/max range for each token to reduce the quantization error from activations.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:17+00:00"
+ },
+ "3814e527d976w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ }
+}

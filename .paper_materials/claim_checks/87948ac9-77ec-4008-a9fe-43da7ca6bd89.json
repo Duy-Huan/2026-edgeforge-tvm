@@ -1,0 +1,32 @@
+{
+ "d3a394b4a601": {
+  "text": "TinyVLA [wen2025tinyvla] combines a small backbone with a diffusion head, DeeR-VLA [yue2024deer] exits early, and OpenVLA [kim2024openvla] supports 4-bit weights.",
+  "verdict": "ok",
+  "quote": "initializing the policy backbone with robust, high-speed multimodal models, and (2) integrating a diffusion policy decoder during fine-tuning ... trained a more compact vision-language model with parameters ranging from 70 million to 1.4 billion.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:14+00:00"
+ },
+ "820dcef36ea9w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "1f94b6d1e0edw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ }
+}

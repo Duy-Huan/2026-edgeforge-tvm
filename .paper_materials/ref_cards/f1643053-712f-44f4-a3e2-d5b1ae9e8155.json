@@ -1,0 +1,11 @@
+{
+ "title": "A white paper on neural network quantization",
+ "summary": "This white paper explores neural network quantization as a vital technique for lowering the computational cost, energy usage, and latency of deep learning models when deploying them onto resource-constrained edge hardware. The text details foundational mathematical concepts such as uniform affine quantization, contrasting standard rounding-to-nearest strategies with advanced optimization methods like AdaRound to minimize performance degradation. Furthermore, it outlines comprehensive engineering solutions—including cross-layer equalization and bias correction—to resolve distributional imbalances that typically harm quantized models. Finally, the paper compares post-training quantization with quantization-aware training, providing standardized pipelines and debugging workflows that enable engineers to successfully compress complex networks into low-bit representations while preserving high accuracy.",
+ "keywords": [
+  "Neural network quantization",
+  "Post training quantization",
+  "Quantization aware training",
+  "Cross layer equalization",
+  "Weight and activation"
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "3fbafa279c51": {
+  "text": "Robots additionally execute vision-language-action (VLA) policies [kawaharazuka2025vision], which often pair a vision-language backbone with a flow-matching action expert [black2025pi0, shukor2025smolvla, bjorck2025gr00t].",
+  "verdict": "ok",
+  "quote": "use the Eagle-2 model (Li et al., 2025) as our base Vision Language Model (VLM). We fine-tune our VLM together with a flow-matching ... action generation model with action chunking",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:23+00:00"
+ },
+ "81a1e781db7a": {
+  "text": "We evaluate SmolVLA, TurboVLA, [black2025pi0], and GR00T N1.6, a later release of GR00T N1 [bjorck2025gr00t].",
+  "verdict": "ok",
+  "quote": "With a unified model and single set of weights, GR00T N1 can generate diverse manipulation behaviors ... Our GR00T-N1-2B model checkpoint",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:54:23+00:00"
+ },
+ "9ac3c46dd413w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:20+00:00"
+ },
+ "d97f5ce02166w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:20+00:00"
+ },
+ "e62ae83f4a46w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:20+00:00"
+ },
+ "e9cd7db88bc0w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:20+00:00"
+ },
+ "820dcef36ea9w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:20+00:00"
+ },
+ "1f94b6d1e0edw": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:20+00:00"
+ }
+}

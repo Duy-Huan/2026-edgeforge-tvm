@@ -1,0 +1,92 @@
+{
+ "0d4d96c1f12f": {
+  "text": "It also exposes integer hardware that FP32 execution leaves idle: the AVX-VNNI and Arm sdot instructions of CPUs and the INT8 tensor cores of NVIDIA GPUs [wu2020integer].",
+  "verdict": "overstated",
+  "quote": "NVIDIA Turing Graphics Processing Unit (GPU) architecture ... Other processors, such as TPUv1, Intel CPUs with VNNI instructions ... provide significant acceleration for int8 operations.",
+  "page": 0,
+  "note": "Mentions Intel VNNI and Turing GPU, not AVX-VNNI or Arm sdot.",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:16+00:00"
+ },
+ "5fb52dfee7b8": {
+  "text": "INT8 quantization of CNNs is mature and typically preserves accuracy within 1% of FP32 [wu2020integer, nagel2021white].",
+  "verdict": "ok",
+  "quote": "present a workflow for 8-bit quantization that is able to maintain accuracy within 1% of the floating-point baseline on all networks studied",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:16+00:00"
+ },
+ "9ac3c46dd413w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "d97f5ce02166w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "e62ae83f4a46w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "e9cd7db88bc0w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "3814e527d976w": {
+  "text": "",
+  "verdict": "ok",
+  "quote": "",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T06:56:27+00:00"
+ },
+ "a18afb3fe609": {
+  "text": "INT8 operations are accelerated by GPU tensor cores and by the VNNI instructions of Intel CPUs [wu2020integer], and Arm cores provide the comparable sdot instruction.",
+  "verdict": "ok",
+  "quote": "tensor operations on the NVIDIA Turing Graphics Processing Unit (GPU) architecture ... Intel CPUs with VNNI instructions ... provide significant acceleration for int8 operations.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T07:01:25+00:00"
+ },
+ "4279a2b5dfca": {
+  "text": "CNNs tolerate static scales with little accuracy loss [wu2020integer], whereas the activations of large language models contain channel-wise outliers that degrade such quantization [xiao2023smoothquant].",
+  "verdict": "ok",
+  "quote": "all models we studied can be quantized to int8 with accuracy that either matches or is within 1% of the floating-point model accuracy.",
+  "page": 0,
+  "note": "",
+  "closest": "",
+  "accepted": "",
+  "checked_at": "2026-12-24T07:01:25+00:00"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "title": "{ROLLER}: Fast and efficient tensor compilation for deep learning",
+ "summary": "The provided text introduces ROLLER, an innovative system designed to drastically accelerate tensor compilation for deep learning by bypassing the sluggish machine learning search algorithms traditionally used by existing compilers. Instead of treating tensor operations as massive unconstrained combinatorial optimization problems that take hours to resolve, ROLLER utilizes a scale-up-then-scale-out recursive construction algorithm to build hardware-aligned data processing pipelines in mere seconds. By defining building blocks known as rTiles that strictly conform to underlying hardware features like memory banks and execution units, the framework maximizes pipeline throughput and data reuse while effectively managing memory constraints. Ultimately, this approach achieves up to three orders of magnitude improvement in compilation time while generating highly-optimized custom kernels that perform comparably to, or better than, state-of-the-art compilers across diverse hardware accelerators such as GPUs and IPUs.",
+ "keywords": [
+  "Tensor compilation",
+  "Deep learning",
+  "Hardware alignment",
+  "Program construction",
+  "Performance optimization"
+ ]
+}
