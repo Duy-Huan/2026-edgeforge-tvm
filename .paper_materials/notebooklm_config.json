@@ -12,7 +12,9 @@
       "remote_id": "f1643053-712f-44f4-a3e2-d5b1ae9e8155",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453018+00:00"
+      "synced_at": "2026-12-18T15:45:26.453018+00:00",
+      "cite_key": "nagel2021white",
+      "doi": ""
     },
     {
       "source": "AWQ- Activation-aware weight quantization for on-device LLM compression and acceleration.pdf",
@@ -30,7 +32,9 @@
       "remote_id": "201dcfa3-f695-421c-92a6-ec195562058c",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453037+00:00"
+      "synced_at": "2026-12-18T15:45:26.453037+00:00",
+      "cite_key": "zheng2020ansor",
+      "doi": ""
     },
     {
       "source": "DeeR-VLA- Dynamic inference of multimodal large language models for efficient robot execution.pdf",
@@ -39,7 +43,9 @@
       "remote_id": "21bb556d-0137-404d-85ee-e7fe06d3f98a",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453039+00:00"
+      "synced_at": "2026-12-18T15:45:26.453039+00:00",
+      "cite_key": "yue2024deer",
+      "doi": ""
     },
     {
       "source": "Efficient execution of quantized deep learning models- A compiler approach.pdf",
@@ -48,7 +54,9 @@
       "remote_id": "961c4b81-b303-4937-addf-872ad94f02a1",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453041+00:00"
+      "synced_at": "2026-12-18T15:45:26.453041+00:00",
+      "cite_key": "jain2020efficient",
+      "doi": ""
     },
     {
       "source": "FQ-ViT- Post-training quantization for fully quantized vision transformer.pdf",
@@ -57,7 +65,9 @@
       "remote_id": "8a3936b2-c68d-4619-b124-007bea6921ae",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453043+00:00"
+      "synced_at": "2026-12-18T15:45:26.453043+00:00",
+      "cite_key": "lin2021fq",
+      "doi": ""
     },
     {
       "source": "FlashAttention- Fast and memory-efficient exact attention with IO-awareness.pdf",
@@ -66,7 +76,9 @@
       "remote_id": "fedc6812-2cb6-4963-a329-a5c88d5578cd",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453045+00:00"
+      "synced_at": "2026-12-18T15:45:26.453045+00:00",
+      "cite_key": "dao2022flashattention",
+      "doi": ""
     },
     {
       "source": "GPTQ- Accurate post-training quantization for generative pre-trained transformers.pdf",
@@ -75,7 +87,9 @@
       "remote_id": "fe2158a3-82e5-47b0-a3e3-e57932fe9598",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453046+00:00"
+      "synced_at": "2026-12-18T15:45:26.453046+00:00",
+      "cite_key": "frantar2022gptq",
+      "doi": ""
     },
     {
       "source": "GR00T N1- An open foundation model for generalist humanoid robots.pdf",
@@ -84,7 +98,9 @@
       "remote_id": "3faca5ad-5877-4d26-b59e-9208b5f7475a",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453048+00:00"
+      "synced_at": "2026-12-18T15:45:26.453048+00:00",
+      "cite_key": "bjorck2025gr00t",
+      "doi": ""
     },
     {
       "source": "Integer quantization for deep learning inference- Principles and empirical evaluation.pdf",
@@ -93,7 +109,9 @@
       "remote_id": "327b0e4f-392a-41d1-a4b0-ba8c674dbed6",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453050+00:00"
+      "synced_at": "2026-12-18T15:45:26.453050+00:00",
+      "cite_key": "wu2020integer",
+      "doi": ""
     },
     {
       "source": "LIBERO- Benchmarking knowledge transfer for lifelong robot learning.pdf",
@@ -102,7 +120,9 @@
       "remote_id": "a8906c57-6541-4ca1-96be-ec45b69d48af",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453052+00:00"
+      "synced_at": "2026-12-18T15:45:26.453052+00:00",
+      "cite_key": "liu2023libero",
+      "doi": ""
     },
     {
       "source": "LLM.int8()- 8-bit matrix multiplication for transformers at scale.pdf",
@@ -120,7 +140,9 @@
       "remote_id": "547697ca-88ec-48f0-b3dd-5386548ccdb7",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453055+00:00"
+      "synced_at": "2026-12-18T15:45:26.453055+00:00",
+      "cite_key": "chen2018learning",
+      "doi": ""
     },
     {
       "source": "MLPerf inference benchmark.pdf",
@@ -129,7 +151,9 @@
       "remote_id": "14b103ec-1a31-43bb-85bd-0cab7e6dc24b",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453057+00:00"
+      "synced_at": "2026-12-18T15:45:26.453057+00:00",
+      "cite_key": "reddi2020mlperf",
+      "doi": ""
     },
     {
       "source": "MNN- A universal and efficient inference engine.pdf",
@@ -138,7 +162,9 @@
       "remote_id": "be93c7ab-d541-4a24-8b99-070761bb2be1",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453058+00:00"
+      "synced_at": "2026-12-18T15:45:26.453058+00:00",
+      "cite_key": "jiang2020mnn",
+      "doi": ""
     },
     {
       "source": "OpenVLA- An open-source vision-language-action model.pdf",
@@ -147,7 +173,9 @@
       "remote_id": "5ea7f958-b8a6-4412-8649-6913eb3dcd6f",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453060+00:00"
+      "synced_at": "2026-12-18T15:45:26.453060+00:00",
+      "cite_key": "kim2024openvla",
+      "doi": ""
     },
     {
       "source": "PTQ4ViT- Post-training quantization for vision transformers with twin uniform quantization.pdf",
@@ -156,7 +184,9 @@
       "remote_id": "c1210296-e6fe-4c96-9661-8e53cdf2d81d",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453061+00:00"
+      "synced_at": "2026-12-18T15:45:26.453061+00:00",
+      "cite_key": "yuan2022ptq4vit",
+      "doi": ""
     },
     {
       "source": "PyTorch 2- Faster machine learning through dynamic Python bytecode transformation and graph compilation.pdf",
@@ -165,7 +195,9 @@
       "remote_id": "6d4cb7e7-28d4-466d-84f3-d9fcf96757e1",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453063+00:00"
+      "synced_at": "2026-12-18T15:45:26.453063+00:00",
+      "cite_key": "ansel2024pytorch",
+      "doi": ""
     },
     {
       "source": "QuaRot- Outlier-free 4-bit inference in rotated LLMs.pdf",
@@ -174,7 +206,9 @@
       "remote_id": "11e7ad00-307e-4675-b2d2-cc5f13833090",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453065+00:00"
+      "synced_at": "2026-12-18T15:45:26.453065+00:00",
+      "cite_key": "ashkboos2024quarot",
+      "doi": ""
     },
     {
       "source": "Quantization and training of neural networks for efficient integer-arithmetic-only inference.pdf",
@@ -192,7 +226,9 @@
       "remote_id": "87c91604-3af3-41f5-bd94-ce5e0ab8e030",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453069+00:00"
+      "synced_at": "2026-12-18T15:45:26.453069+00:00",
+      "cite_key": "zhu2022roller",
+      "doi": ""
     },
     {
       "source": "Relax- Composable abstractions for end-to-end dynamic machine learning.pdf",
@@ -201,7 +237,9 @@
       "remote_id": "ed08afcd-6d92-48dc-a06b-d7f5aa04f9b0",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453071+00:00"
+      "synced_at": "2026-12-18T15:45:26.453071+00:00",
+      "cite_key": "lai2025relax",
+      "doi": ""
     },
     {
       "source": "SageAttention- Accurate 8-bit attention for plug-and-play inference acceleration.pdf",
@@ -210,7 +248,9 @@
       "remote_id": "3483044a-3f0d-4589-9730-577ab46a3f55",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453073+00:00"
+      "synced_at": "2026-12-18T15:45:26.453073+00:00",
+      "cite_key": "zhang2025sageattention",
+      "doi": ""
     },
     {
       "source": "SmolVLA- A vision-language-action model for affordable and efficient robotics.pdf",
@@ -219,7 +259,9 @@
       "remote_id": "65ea3a85-74e5-4d75-bc97-45ae493dc1e4",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453074+00:00"
+      "synced_at": "2026-12-18T15:45:26.453074+00:00",
+      "cite_key": "shukor2025smolvla",
+      "doi": ""
     },
     {
       "source": "SmoothQuant- Accurate and efficient post-training quantization for large language models.pdf",
@@ -228,7 +270,9 @@
       "remote_id": "4b0c6d4b-f4e7-4e6a-ae4d-d0d0b6e7dc84",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453076+00:00"
+      "synced_at": "2026-12-18T15:45:26.453076+00:00",
+      "cite_key": "xiao2023smoothquant",
+      "doi": ""
     },
     {
       "source": "SpinQuant- LLM quantization with learned rotations.pdf",
@@ -237,7 +281,9 @@
       "remote_id": "705e753e-5659-4066-84b5-29ee3d906c60",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453077+00:00"
+      "synced_at": "2026-12-18T15:45:26.453077+00:00",
+      "cite_key": "liu2025spinquant",
+      "doi": ""
     },
     {
       "source": "TVM- An automated end-to-end optimizing compiler for deep learning.pdf",
@@ -246,7 +292,9 @@
       "remote_id": "6ffe1cca-4da5-4bc3-b4fa-d8ba019881bb",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453079+00:00"
+      "synced_at": "2026-12-18T15:45:26.453079+00:00",
+      "cite_key": "chen2018tvm",
+      "doi": ""
     },
     {
       "source": "Tensor program optimization with probabilistic programs.pdf",
@@ -255,7 +303,9 @@
       "remote_id": "508271c8-3bb4-44a0-9b67-9f128eab2435",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453080+00:00"
+      "synced_at": "2026-12-18T15:45:26.453080+00:00",
+      "cite_key": "shao2022tensor",
+      "doi": ""
     },
     {
       "source": "TensorIR- An abstraction for automatic tensorized program optimization.pdf",
@@ -264,7 +314,9 @@
       "remote_id": "979d07e6-9807-4333-955f-8ff35ccb9565",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453082+00:00"
+      "synced_at": "2026-12-18T15:45:26.453082+00:00",
+      "cite_key": "feng2023tensorir",
+      "doi": ""
     },
     {
       "source": "TinyVLA- Toward fast, data-efficient vision-language-action models for robotic manipulation.pdf",
@@ -273,7 +325,9 @@
       "remote_id": "87948ac9-77ec-4008-a9fe-43da7ca6bd89",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453083+00:00"
+      "synced_at": "2026-12-18T15:45:26.453083+00:00",
+      "cite_key": "wen2025tinyvla",
+      "doi": ""
     },
     {
       "source": "TurboVLA- Real-time vision-language-action model at 32 Hz on an RTX 4090 with under 1GB VRAM.pdf",
@@ -282,7 +336,9 @@
       "remote_id": "40975bc9-d4ad-44bb-b938-a81276c32ce4",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453084+00:00"
+      "synced_at": "2026-12-18T15:45:26.453084+00:00",
+      "cite_key": "xie2026turbovla",
+      "doi": ""
     },
     {
       "source": "ZeroQuant- Efficient and affordable post-training quantization for large-scale transformers.pdf",
@@ -291,7 +347,9 @@
       "remote_id": "98ed662a-e9ab-4710-9e0a-09eb1a9ee3ef",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453086+00:00"
+      "synced_at": "2026-12-18T15:45:26.453086+00:00",
+      "cite_key": "yao2022zeroquant",
+      "doi": ""
     },
     {
       "source": "\u03c00- A vision-language-action flow model for general robot control.pdf",
@@ -300,8 +358,21 @@
       "remote_id": "19c1a011-8340-4158-90d3-10ca5200cc6f",
       "type": "pdf",
       "origin": "remote",
-      "synced_at": "2026-12-18T15:45:26.453087+00:00"
+      "synced_at": "2026-12-18T15:45:26.453087+00:00",
+      "cite_key": "black2025pi0",
+      "doi": "10.15607/rss.2025.xxi.010"
+    },
+    {
+      "source": ".ref/pdfs/liu2025gensor.pdf",
+      "title": "[liu2025gensor] Gensor: A graph-based construction tensor compilation method for deep learning",
+      "url": "",
+      "remote_id": "5767599a-f6ed-4179-9990-1ed8fa022811",
+      "origin": "local",
+      "type": "file",
+      "cite_key": "liu2025gensor",
+      "doi": "",
+      "synced_at": "2026-12-24T03:32:46.844321+00:00"
     }
   ],
-  "updated_at": "2026-12-18T15:45:26.453215+00:00"
+  "updated_at": "2026-12-24T07:06:15.259316+00:00"
 }

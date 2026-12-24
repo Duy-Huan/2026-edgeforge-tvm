@@ -35,3 +35,4 @@
 | remote | TurboVLA- Real-time vision-language-action model at 32 Hz on an RTX 4090 with under 1GB VRAM.pdf | pdf | 40975bc9-d4ad-44bb-b938-a81276c32ce4 |
 | remote | ZeroQuant- Efficient and affordable post-training quantization for large-scale transformers.pdf | pdf | 98ed662a-e9ab-4710-9e0a-09eb1a9ee3ef |
 | remote | π0- A vision-language-action flow model for general robot control.pdf | pdf | 19c1a011-8340-4158-90d3-10ca5200cc6f |
+| local | [liu2025gensor] Gensor: A graph-based construction tensor compilation method for deep learning | file | 5767599a-f6ed-4179-9990-1ed8fa022811 |
